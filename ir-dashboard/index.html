@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pWlAdRqlPE4o5nHw88qymdz5AadtL5Z9zHQvYJfqjH8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; frame-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B0v+V2dONNC6XsYPaS8D0EkeDMgjcpNYOaSuErKoYeI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; frame-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
@@ -22,11 +22,13 @@ main{flex:1;display:flex;flex-direction:column}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;max-width:460px;margin:40px auto;width:calc(100% - 32px)}
 .card h2{margin:0 0 6px;font-size:22px}.card p{margin:6px 0 14px;color:var(--mute)}
 label{font-size:13px;color:var(--mute);display:block}
-input{font:inherit;font-size:16px;color:var(--ink);width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);margin:4px 0 12px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);margin:4px 0 12px}
 button.p{min-height:44px;padding:0 16px;border-radius:6px;border:2px solid var(--blue);background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
 button.alt{min-height:44px;padding:0 16px;border-radius:6px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 button:disabled{opacity:.5}.row{display:flex;gap:10px;flex-wrap:wrap}
-#log{font-weight:600;min-height:1.5em;margin:10px 0 0}#log.bad{color:var(--bad)}#log.ok{color:var(--ok)}
+#log,.log{font-weight:600;min-height:1.5em;margin:10px 0 0}#log.bad,.log.bad{color:var(--bad)}#log.ok,.log.ok{color:var(--ok)}
+button.link{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .note{font-size:13px;color:var(--mute)}a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 [hidden]{display:none!important}
@@ -41,15 +43,26 @@ button:disabled{opacity:.5}.row{display:flex;gap:10px;flex-wrap:wrap}
 <main>
 <section class="card" id="gate">
 <h2>Sign in to view</h2>
-<p>This dashboard is private. Enter the email you were given access with and we'll send a 6-digit code.</p>
+<p>This dashboard is private. Enter your approved email and we'll send a 6-digit code.</p>
 <form id="g1"><label for="gemail">Email</label><input type="email" id="gemail" required autocomplete="email" maxlength="254"><button class="p" type="submit" id="g1b">Email me a code</button></form>
 <form id="g2" hidden><label for="gcode">6-digit code</label><input type="text" id="gcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required><div class="row"><button class="p" type="submit" id="g2b">Sign in</button><button class="alt" type="button" id="gback">Use a different email</button></div></form>
 <p id="log" role="status"></p>
-<p class="note">Need access? Email <a href="mailto:tysondjoseph@icloud.com?subject=FVSU%20dashboard%20access">tysondjoseph@icloud.com</a>. Back to <a href="/">R &amp; S Technologies</a>.</p>
+<p class="note">Don't have access yet? <button class="link" type="button" id="toreq">Request access</button>. Back to <a href="/">R &amp; S Technologies</a>.</p>
+</section>
+<section class="card" id="reqcard" hidden>
+<h2>Request access</h2>
+<p>Tyson Joseph reviews every request. You'll get an email once yours is approved, and then you can sign in with that email.</p>
+<form id="g3"><label for="rname">Name</label><input type="text" id="rname" required maxlength="80" autocomplete="name">
+<label for="remail">Email</label><input type="email" id="remail" required maxlength="254" autocomplete="email">
+<label for="rorg">Organization or office</label><input type="text" id="rorg" required maxlength="120" autocomplete="organization">
+<label for="rwhy">Why you need access (optional)</label><textarea id="rwhy" maxlength="600" rows="3"></textarea>
+<div class="hp" aria-hidden="true"><label for="rweb">Leave this empty</label><input type="text" id="rweb" tabindex="-1" autocomplete="off"></div>
+<div class="row"><button class="p" type="submit" id="g3b">Send request</button><button class="alt" type="button" id="reqback">Back to sign in</button></div></form>
+<p id="rlog" role="status" class="log"></p>
 </section>
 <section class="card" id="noaccess" hidden>
 <h2>No dashboard access yet</h2>
-<p>You're signed in, but your account hasn't been given access to the dashboard. Ask Tyson Joseph to add the "View the FVSU dashboard" privilege.</p>
+<p>You're signed in, but your account hasn't been approved for the dashboard yet. <button class="link" type="button" id="toreq2">Request access</button> and Tyson Joseph will review it.</p>
 <div class="row"><a class="alt" id="na-admin" href="/admin/" hidden style="display:inline-flex;align-items:center;text-decoration:none;padding:0 16px;min-height:44px;border:2px solid var(--line);border-radius:6px;font-weight:600">Go to admin portal</a></div>
 </section>
 <iframe id="frame" title="FVSU Institutional Research Dashboard" hidden referrerpolicy="no-referrer"></iframe>
@@ -68,7 +81,7 @@ async function api(path,method='GET',body){
  catch(e){throw new Error('Could not reach the server. Check your connection.')}
  const j=await r.json().catch(()=>({}));if(!r.ok){const er=new Error(j.message||('Server error '+r.status));er.status=r.status;throw er}return j}
 const ADMIN=['requests.view','requests.update','data.publish','users.manage'];
-function end(msg){token=null;try{SS?.removeItem('irdm-session')}catch(e){}$('#who').hidden=true;$('#frame').hidden=true;$('#frame').removeAttribute('src');$('#noaccess').hidden=true;$('#gate').hidden=false;$('#g1').hidden=false;$('#g2').hidden=true;log(msg,msg?false:null)}
+function end(msg){token=null;try{SS?.removeItem('irdm-session')}catch(e){}$('#who').hidden=true;$('#frame').hidden=true;$('#frame').removeAttribute('src');$('#noaccess').hidden=true;$('#reqcard').hidden=true;$('#gate').hidden=false;$('#g1').hidden=false;$('#g2').hidden=true;log(msg,msg?false:null)}
 async function open(user){
  $('#whoname').textContent=user.name||user.email;$('#who').hidden=false;$('#gate').hidden=true;
  const admin=user.perms.some(p=>ADMIN.includes(p));$('#toadmin').hidden=!admin;$('#na-admin').hidden=!admin;
@@ -77,8 +90,14 @@ async function open(user){
  catch(e){if(e.status===401)end('Your session ended. Please sign in again.');else{$('#gate').hidden=false;log(e.message,false)}}}
 $('#signout').onclick=async()=>{try{await api('/api/admin?a=logout','POST')}catch(e){}end('Signed out.')};
 $('#g1').onsubmit=async e=>{e.preventDefault();EM=$('#gemail').value.trim().toLowerCase();$('#g1b').disabled=true;log('Sending…');
- try{const j=await api('/api/admin?a=login','POST',{email:EM});log(j.message,true);$('#g1').hidden=true;$('#g2').hidden=false;$('#gcode').value='';$('#gcode').focus()}
+ try{const j=await api('/api/admin?a=login','POST',{email:EM,portal:'dashboard'});log(j.message,true);$('#g1').hidden=true;$('#g2').hidden=false;$('#gcode').value='';$('#gcode').focus()}
  catch(err){log(err.message,false)}finally{$('#g1b').disabled=false}};
+const showReq=()=>{$('#gate').hidden=true;$('#noaccess').hidden=true;$('#reqcard').hidden=false;$('#rlog').textContent='';$('#g3').hidden=false;if(!$('#remail').value)$('#remail').value=$('#gemail').value;$('#rname').focus()};
+$('#toreq').onclick=showReq;$('#toreq2').onclick=showReq;
+$('#reqback').onclick=()=>{$('#reqcard').hidden=true;if(token&&!$('#who').hidden)$('#noaccess').hidden=false;else $('#gate').hidden=false};
+$('#g3').onsubmit=async e=>{e.preventDefault();const L=$('#rlog');$('#g3b').disabled=true;L.className='log';L.textContent='Sending…';
+ try{const j=await api('/api/access?a=request','POST',{name:$('#rname').value,email:$('#remail').value,org:$('#rorg').value,reason:$('#rwhy').value,website:$('#rweb').value});L.className='log ok';L.textContent=j.message;$('#g3').reset();$('#g3').hidden=true}
+ catch(err){L.className='log bad';L.textContent=err.message}finally{$('#g3b').disabled=false}};
 $('#gback').onclick=()=>{$('#g2').hidden=true;$('#g1').hidden=false;log('')};
 $('#g2').onsubmit=async e=>{e.preventDefault();$('#g2b').disabled=true;log('Checking…');
  try{const j=await api('/api/admin?a=verify','POST',{email:EM,code:$('#gcode').value.trim()});token=j.token;try{SS?.setItem('irdm-session',token)}catch(e){}log('');open(j.user)}
