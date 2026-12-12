@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IR Admin Portal</title>
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FI4rm/vPWB+zjmXqiyOdeTdvaEYiJDD2VC6QJIWO4FI=' 'sha256-KpD79D/ioxjdbVWOzBvBOss500EW2Xye/iDu/yq46pE=' 'sha256-fUK5RLKh75qHDj4uBnyCoBlpJ18RsulQ/ISHl/UwASw=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gwp2DQjiftR58Q9oqab7ZBrNbmTxrXTWXc2mp4KJiLw=' 'sha256-KpD79D/ioxjdbVWOzBvBOss500EW2Xye/iDu/yq46pE=' 'sha256-fUK5RLKh75qHDj4uBnyCoBlpJ18RsulQ/ISHl/UwASw=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -68,8 +68,9 @@ dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:
 
 <main id="gate">
 <section class="card">
-<h2>Sign in</h2>
-<p class="mute" id="g1t">Only emails on the admin list can sign in here. Enter yours and we'll send a 6-digit code.</p>
+<h2>Admin verification</h2>
+<p class="mute" id="g1t">The admin portal needs its own verification, even if you're already signed in to the dashboard. Only emails the owner has authorized for admin access receive a code.</p>
+<p class="note">Looking for the FVSU dashboard? <a href="/ir-dashboard/">Sign in to the dashboard</a>.</p>
 <form id="g1"><label class="note" for="gemail">Email</label><input type="email" id="gemail" required autocomplete="email" maxlength="254"><button type="submit" id="g1b">Email me a code</button></form>
 <form id="g2" hidden><label class="note" for="gcode">6-digit code</label><input type="text" id="gcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required><div class="row"><button type="submit" id="g2b">Sign in</button><button type="button" class="alt" id="gback">Use a different email</button></div></form>
 <p id="glog" role="status" style="font-weight:600;min-height:1.5em"></p>
@@ -207,12 +208,11 @@ IR.start=(user)=>{IR.user=user;$('#whoname').textContent=user.name||user.email;$
  document.querySelectorAll('#tabs button[data-perm]').forEach(b=>b.hidden=!IR.can(b.dataset.perm));
  $('#pubwho').textContent=`Publishing updates the private dashboard immediately. Each publish is recorded as ${user.email}, and the version it replaces is kept below.`;
  $('#todash').hidden=!IR.can('dashboard.view');
- const ADMIN=['requests.view','requests.update','data.publish','users.manage'];
- if(!user.perms.some(p=>ADMIN.includes(p))&&IR.can('dashboard.view')&&location.protocol!=='file:'){location.replace('/ir-dashboard/');return}
+ if(user.portal!=='admin'){IR.end('Admin verification is required. Enter your email to get an admin code.');return}
  const first=[...document.querySelectorAll('#tabs button')].find(b=>!b.hidden);
  if(!first){IR.show('gate');glog("You're signed in, but your account has no privileges yet. Ask the owner to add some.",false);$('#g1').hidden=true;return}
  IR.show(first.dataset.pane);document.dispatchEvent(new CustomEvent('ir-ready'))};
-IR.end=(msg)=>{IR.user=null;IR.token=null;try{SS?.removeItem('irdm-session')}catch(e){}$('#who').hidden=true;$('#tabs').hidden=true;$('#g1').hidden=false;$('#g2').hidden=true;IR.show('gate');glog(msg||'',msg?false:null)};
+IR.end=(msg)=>{IR.user=null;IR.token=null;try{SS?.removeItem('irdm-admin-session')}catch(e){}$('#who').hidden=true;$('#tabs').hidden=true;$('#g1').hidden=false;$('#g2').hidden=true;IR.show('gate');glog(msg||'',msg?false:null)};
 $('#signout').onclick=async()=>{try{await IR.api('/api/admin?a=logout','POST')}catch(e){}IR.end('Signed out.')};
 let EM='';
 $('#g1').onsubmit=async e=>{e.preventDefault();EM=$('#gemail').value.trim().toLowerCase();if(!hosted)try{LS?.setItem('irdm-api',IR.base())}catch(e){}
@@ -221,9 +221,9 @@ $('#g1').onsubmit=async e=>{e.preventDefault();EM=$('#gemail').value.trim().toLo
  catch(err){glog(err.message,false)}finally{$('#g1b').disabled=false}};
 $('#gback').onclick=()=>{$('#g2').hidden=true;$('#g1').hidden=false;glog('')};
 $('#g2').onsubmit=async e=>{e.preventDefault();$('#g2b').disabled=true;glog('Checking…');
- try{const j=await IR.api('/api/admin?a=verify','POST',{email:EM,code:$('#gcode').value.trim()});IR.token=j.token;IR.perms=j.perms;try{SS?.setItem('irdm-session',j.token)}catch(e){}glog('');IR.start(j.user)}
+ try{const j=await IR.api('/api/admin?a=verify','POST',{email:EM,code:$('#gcode').value.trim()});IR.token=j.token;IR.perms=j.perms;try{SS?.setItem('irdm-admin-session',j.token)}catch(e){}glog('');IR.start(j.user)}
  catch(err){glog(err.message,false)}finally{$('#g2b').disabled=false}};
-(async()=>{const t=SS?.getItem('irdm-session');if(!t){IR.show('gate');return}IR.token=t;
+(async()=>{const t=SS?.getItem('irdm-admin-session');if(!t){IR.show('gate');return}IR.token=t;
  try{const j=await IR.api('/api/admin?a=me');IR.perms=j.perms;IR.start(j.user)}catch(e){IR.end()}})();
 }
 </script>
