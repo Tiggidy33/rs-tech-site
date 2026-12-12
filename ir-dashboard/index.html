@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B0v+V2dONNC6XsYPaS8D0EkeDMgjcpNYOaSuErKoYeI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; frame-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8JEDBAZvLrNsDHoEfcH7UOl59FNHxXbpCv6clAuoLOs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; frame-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
@@ -38,7 +38,7 @@ button.link{background:none;border:0;padding:0;font:inherit;color:inherit;text-d
 <body>
 <header>
 <h1>Fort Valley State Institutional Research Dashboard<small>Private · built by Tyson Joseph · public IPEDS, NSF HERD and related data</small></h1>
-<div class="who" id="who" hidden><span>Signed in as <b id="whoname"></b></span><a id="toadmin" href="/admin/" hidden>Admin portal</a><button id="signout" type="button">Sign out</button></div>
+<div class="who" id="who" hidden><span>Signed in as <b id="whoname"></b></span><a id="toadmin" href="/admin/" hidden title="Needs a separate admin verification code">Admin portal</a><button id="signout" type="button">Sign out</button></div>
 </header>
 <main>
 <section class="card" id="gate">
@@ -74,17 +74,16 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','p','u']
 {
 const API='https://rs-tech-api.vercel.app',$=q=>document.querySelector(q);
 const SS=(()=>{try{return window.sessionStorage}catch(e){return null}})();
-let token=SS?.getItem('irdm-session')||null,EM='';
+let token=SS?.getItem('irdm-session')||SS?.getItem('irdm-admin-session')||null,EM='';
 const log=(t,ok)=>{$('#log').textContent=t||'';$('#log').className=ok===false?'bad':ok?'ok':''};
 async function api(path,method='GET',body){
  let r;try{r=await fetch(API+path,{method,headers:{Authorization:'Bearer '+(token||''),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'})}
  catch(e){throw new Error('Could not reach the server. Check your connection.')}
  const j=await r.json().catch(()=>({}));if(!r.ok){const er=new Error(j.message||('Server error '+r.status));er.status=r.status;throw er}return j}
-const ADMIN=['requests.view','requests.update','data.publish','users.manage'];
-function end(msg){token=null;try{SS?.removeItem('irdm-session')}catch(e){}$('#who').hidden=true;$('#frame').hidden=true;$('#frame').removeAttribute('src');$('#noaccess').hidden=true;$('#reqcard').hidden=true;$('#gate').hidden=false;$('#g1').hidden=false;$('#g2').hidden=true;log(msg,msg?false:null)}
+function end(msg){token=null;try{SS?.removeItem('irdm-session');SS?.removeItem('irdm-admin-session')}catch(e){}$('#who').hidden=true;$('#frame').hidden=true;$('#frame').removeAttribute('src');$('#noaccess').hidden=true;$('#reqcard').hidden=true;$('#gate').hidden=false;$('#g1').hidden=false;$('#g2').hidden=true;log(msg,msg?false:null)}
 async function open(user){
  $('#whoname').textContent=user.name||user.email;$('#who').hidden=false;$('#gate').hidden=true;
- const admin=user.perms.some(p=>ADMIN.includes(p));$('#toadmin').hidden=!admin;$('#na-admin').hidden=!admin;
+ const admin=!!user.canAdmin;$('#toadmin').hidden=!admin;$('#na-admin').hidden=!admin;
  if(!user.perms.includes('dashboard.view')){$('#noaccess').hidden=false;return}
  try{const j=await api('/api/dashboard?a=ticket','POST');const f=$('#frame');f.src=API+'/api/dashboard?a=view&t='+encodeURIComponent(j.ticket);f.hidden=false}
  catch(e){if(e.status===401)end('Your session ended. Please sign in again.');else{$('#gate').hidden=false;log(e.message,false)}}}
