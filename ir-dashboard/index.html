@@ -2,12 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-0B6Gg8uMwpu6DBo0DkC9Fa/iwDpqC2pYbDGKFOjYEw0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tyson Joseph | Institutional Research Portfolio</title>
 <meta name="description" content="Tyson Joseph's institutional research portfolio: a Fort Valley State University fact book and benchmarking section built on public IPEDS, NSF HERD, U.S. News, Peterson's and College Scorecard data, plus working tools for data requests, accreditation, assessment, reporting and strategic planning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
+@media print{body>*{display:none!important}body::after{content:"This portfolio is view-only. Visit randstechnology.tech/ir-dashboard to see it.";display:block;padding:48px;font:16px/1.5 sans-serif;color:#000}}
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1630);--sea:light-dark(#e6edf8,#13264d);--ink:light-dark(#0f2347,#e8eef9);--mute:light-dark(#4a5a75,#a3b3cc);--line:light-dark(#d5ddea,#25395f);--br:light-dark(#205097,#7fa6e8);--mg:#f2c442;--mgt:light-dark(#8a6400,#f2c442);--card:light-dark(#fff,#10203f);--fvblue:#205097}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -89,7 +93,7 @@ header nav{display:flex;gap:4px}header nav a{color:var(--ink);text-decoration:no
 <h2>Fact book: enrollment, admissions, persistence and degrees</h2>
 <p class="mute">Fort Valley State University's IPEDS figures, organized the way an IR office publishes them and ready to paste into a report.</p>
 <div class="two">
-<div class="panel" style="grid-column:1/-1"><div class="hd"><h3>Fall headcount by level</h3><button class="alt" id="cp1">Copy CSV</button></div>
+<div class="panel" style="grid-column:1/-1"><div class="hd"><h3>Fall headcount by level</h3></div>
 <div class="scroll"><table id="t1"></table></div></div>
 <div class="panel"><h3>Cohort outcomes</h3>
 <div class="key"><span><i style="background:var(--br)"></i>First-year retention, full-time</span></div>
@@ -97,7 +101,7 @@ header nav{display:flex;gap:4px}header nav a{color:var(--ink);text-decoration:no
 <div class="key" style="margin-top:16px"><span><i style="background:var(--mg)"></i>Six-year graduation rate</span></div>
 <div class="cb" id="gbars"></div>
 <p class="note">Bars are labeled by entering cohort. Graduation is the federal rate within 150% of normal time.</p></div>
-<div class="panel"><div class="hd"><h3>Admissions funnel, first-time undergraduates</h3><button class="alt" id="cp2">Copy CSV</button></div>
+<div class="panel"><div class="hd"><h3>Admissions funnel, first-time undergraduates</h3></div>
 <table class="stack" id="t2"></table></div>
 <div class="panel" style="grid-column:1/-1"><h3>Degrees awarded: <span id="dgt"></span></h3>
 <div class="bars" id="dg"></div>
@@ -199,11 +203,11 @@ td select{min-height:36px;padding:4px 6px;font-size:14px}
 <div class="two">
 <div class="panel">
 <form id="rf">
-<label for="rq-name">Your name<input id="rq-name" required autocomplete="name"></label>
-<label for="rq-unit">Department or office<input id="rq-unit" required></label>
+<label for="rq-name">Your name<input id="rq-name" required autocomplete="name" maxlength="80"></label>
+<label for="rq-unit">Department or office<input id="rq-unit" required maxlength="80"></label>
 <label for="rq-type">Topic<select id="rq-type"><option>Enrollment</option><option>Retention and graduation</option><option>Courses and grades</option><option>Faculty and workload</option><option>Survey results</option><option>Other</option></select></label>
 <label for="rq-use">Intended use<select id="rq-use"><option>Internal planning</option><option>Accreditation or program review</option><option>Grant or external report</option><option>Research or publication</option></select></label>
-<label class="f" for="rq-desc">What do you need?<textarea id="rq-desc" rows="3" required placeholder="Terms, populations, fields and format"></textarea></label>
+<label class="f" for="rq-desc">What do you need?<textarea id="rq-desc" rows="3" required maxlength="500" placeholder="Terms, populations, fields and format"></textarea></label>
 <label for="rq-due">Needed by<input id="rq-due" type="date" required></label>
 <label for="rq-fmt">Format<select id="rq-fmt"><option>Summary table</option><option>Chart or dashboard</option><option>De-identified file</option></select></label>
 <label class="chk f" for="rq-ferpa"><input type="checkbox" id="rq-ferpa" required>I will use any student data only for the stated purpose, in line with FERPA.</label>
@@ -211,7 +215,7 @@ td select{min-height:36px;padding:4px 6px;font-size:14px}
 </form></div>
 <div class="panel">
 <div class="stats"><div><strong id="s1"></strong><span>Open</span></div><div><strong id="s2"></strong><span>Due within 7 days</span></div><div><strong id="s3"></strong><span>Delivered</span></div></div>
-<div class="ctl"><label for="qf">Show<select id="qf"><option value="">All requests</option><option>New</option><option>In progress</option><option>Delivered</option></select></label><label for="qs">Search<input id="qs" placeholder="Name, office or topic"></label></div>
+<div class="ctl"><label for="qf">Show<select id="qf"><option value="">All requests</option><option>New</option><option>In progress</option><option>Delivered</option></select></label><label for="qs">Search<input id="qs" maxlength="80" placeholder="Name, office or topic"></label></div>
 <table class="stack" id="q"></table>
 <p class="note">Sample requests are pre-loaded; nothing here is sent anywhere. <button class="alt" id="qr" style="min-height:36px;padding:0 10px;font-size:14px">Reset queue</button></p>
 </div></div>
@@ -242,9 +246,9 @@ td select{min-height:36px;padding:4px 6px;font-size:14px}
 <div class="stats"><div><strong id="m1"></strong><span>Outcomes met</span></div><div><strong id="m2"></strong><span>Need an action plan</span></div></div>
 <table class="stack" id="sl"></table>
 <form id="af">
-<label for="a-prog">Program<input id="a-prog" required></label>
-<label for="a-out">Outcome<input id="a-out" required></label>
-<label for="a-meas">Measure<input id="a-meas" required></label>
+<label for="a-prog">Program<input id="a-prog" required maxlength="120"></label>
+<label for="a-out">Outcome<input id="a-out" required maxlength="120"></label>
+<label for="a-meas">Measure<input id="a-meas" required maxlength="120"></label>
 <label for="a-tgt">Target %<input id="a-tgt" type="number" min="0" max="100" required></label>
 <label for="a-res">Result %<input id="a-res" type="number" min="0" max="100" required></label>
 <label style="align-self:end"><button type="submit">Add outcome</button></label>
@@ -311,6 +315,11 @@ footer a{color:var(--bg);font-weight:600;text-underline-offset:3px}
 </div></footer>
 
 <script>
+if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(e){}document.documentElement.style.display='none'}
+// View-only: no right-click menu, image or table dragging, or save/print/view-source shortcuts
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('a,input,textarea,select'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['s','p','u'].includes(e.key.toLowerCase()))e.preventDefault()});
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -381,9 +390,6 @@ function render(data){
  $('#dgn').textContent=S('degrees_note')+' Tuition is full-time, academic year.';
  $('#tuh').textContent=`Tuition and fees, ${S('tuition_year')}`;
  $('#tu').innerHTML='<thead><tr><th>Level</th><th class="n">In-state</th><th class="n">Out-of-state</th></tr></thead><tbody>'+D.tuition.map(t=>`<tr><td>${esc(t.level)}</td><td class="n">${money(t.in_state)}</td><td class="n">${money(t.out_of_state)}</td></tr>`).join('')+'</tbody>';
- const copy=(btn,txt)=>{navigator.clipboard.writeText(txt).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy CSV',1500)}).catch(()=>{btn.textContent='Copy blocked'})};
- $('#cp1').onclick=e=>copy(e.target,['Level,'+Y.join(','),...ROWS.map(([n,k])=>`"${n.trim()}",`+E[k].join(','))].join('\n'));
- $('#cp2').onclick=e=>copy(e.target,['Fall,Applied,Admitted,Admit rate,Enrolled,Yield',...ADM.map(a=>`${a[0]},${a[1]},${a[2]},${pct(a[2],a[1])}%,${a[3]},${pct(a[3],a[2])}%`)].join('\n'));
  // Benchmarking
  HERD=[...D.herd].sort(byNum('fiscal_year')).map(r=>[num(r.fiscal_year),num(r.total),r.federal===''?null:num(r.federal),r.state_local===''?null:num(r.state_local)]);
  const hf=HERD[0],hl=HERD.at(-1);
