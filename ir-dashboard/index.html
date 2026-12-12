@@ -36,7 +36,7 @@ header b{font-weight:800;white-space:nowrap}
 header nav{display:flex;gap:4px}header nav a{color:var(--ink);text-decoration:none;padding:10px 10px;border-radius:6px;font-weight:600;font-size:15px;white-space:nowrap}header nav a:hover{background:var(--sea)}
 </style>
 <header><div class="wrap"><b>Tyson Joseph</b><nav class="scroll">
-<a href="#fact-book">Fact book</a><a href="#benchmarking">Benchmarking</a><a href="#requests">Data requests</a><a href="#accreditation">Accreditation</a><a href="#assessment">Assessment</a><a href="#reporting">Reporting</a><a href="#surveys">Surveys</a><a href="#planning">Strategic plan</a><a href="#contact">Contact</a></nav></div></header>
+<a href="#fact-book">Fact book</a><a href="#benchmarking">Benchmarking</a><a href="#focus">Focus areas</a><a href="#requests">Data requests</a><a href="#accreditation">Accreditation</a><a href="#assessment">Assessment</a><a href="#reporting">Reporting</a><a href="#surveys">Surveys</a><a href="#planning">Strategic plan</a><a href="#contact">Contact</a></nav></div></header>
 
 <style>
 #hero{background:var(--fvblue);color:#fff}#hero .legend .note{color:#d6e1f3}#hero .kp em{color:var(--mg)}#hero .kp div{border-bottom-color:rgba(255,255,255,.35)}
@@ -61,7 +61,7 @@ header nav{display:flex;gap:4px}header nav a{color:var(--ink);text-decoration:no
 <div class="kp">
 <div><span id="k1l"></span><span><strong id="k1"></strong><em id="k1d"></em></span></div>
 <div><span>First-year retention</span><span><strong id="k2"></strong><em id="k2d"></em></span></div>
-<div><span>Six-year graduation rate</span><span><strong id="k3"></strong><em id="k3d"></em></span></div>
+<div><span id="k3l"></span><span><strong id="k3"></strong><em id="k3d"></em></span></div>
 </div>
 <p class="note" id="dnote"></p>
 </div>
@@ -162,6 +162,24 @@ header nav{display:flex;gap:4px}header nav a{color:var(--ink);text-decoration:no
 <div id="pet"></div>
 <p class="src">Peterson's profile of the College of Graduate Studies and Extended Education; program count and enrollment from IPEDS.</p></div>
 </div>
+</div></section>
+
+<style>
+#focus{background:var(--bg)}
+.fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2vw,24px);margin-top:14px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.fcard h3{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.fcard .tag{background:color-mix(in srgb,var(--mg) 30%,var(--card));color:var(--ink)}
+.fcard .big{font-size:36px;font-weight:800;line-height:1;margin-top:6px}.fcard .big span{display:block;font-size:15px;font-weight:600;color:var(--mute);margin-top:6px}
+.fcard .was{font-size:14px;color:var(--mute);margin-top:4px}
+.fcard p.q{font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 4px}
+.fcard ul{margin:0;padding-left:18px;font-size:15px}.fcard li{margin:4px 0}
+</style>
+<section class="band" id="focus"><div class="wrap">
+<h2>Where to focus next: three measures with the most room to grow</h2>
+<p class="mute" style="max-width:72ch">The strengths above are a base to build on. These measures sit furthest from their targets or have moved the wrong way, so they are where focused analysis and action would pay off most.</p>
+<div class="fc" id="fc"></div>
+<p class="note">Figures from IPEDS. The questions under each are starting points for analysis, not conclusions.</p>
 </div></section>
 
 <style>
@@ -272,9 +290,9 @@ td select{min-height:36px;padding:4px 6px;font-size:14px}
 </style>
 <section class="band" id="planning"><div class="wrap">
 <h2 id="ph2"></h2>
-<p class="mute">Each indicator measured from its baseline toward a target, using Fort Valley State's IPEDS figures.</p>
+<p class="mute">Each indicator measured from its baseline toward a target, using Fort Valley State's IPEDS figures, strongest first.</p>
 <div id="sp"></div>
-<p class="note">Baselines and current values are IPEDS figures; targets are illustrative, not Fort Valley State's published goals.</p>
+<p class="note">Baselines and current values are IPEDS figures; targets are illustrative, not Fort Valley State's published goals. A focus area is an indicator whose current value is below its baseline.</p>
 </div></section>
 
 <style>footer{background:var(--ink);color:var(--bg)}footer p{max-width:none}footer h2{color:var(--bg)}
@@ -338,10 +356,12 @@ function render(data){
  const grd=[...D.graduation].sort(byNum('cohort')),G6={c:grd.map(r=>num(r.cohort)),v:grd.map(r=>num(r.rate))};
  const sgn=v=>v>=0?'+':'';
  const grCh=(E.gr.at(-1)/E.gr[0]-1)*100,retCh=RET.v.at(-1)-RET.v.at(-2),gCh=G6.v.at(-1)-G6.v.at(-2);
- $('#h1').textContent=`Fort Valley State by the numbers: retention is ${retCh>=0?'up':'down'}, graduate enrollment is ${grCh>=0?'up':'down'} ${Math.abs(Math.round(grCh))}% since Fall ${Y[0]}.`;
  $('#k1l').textContent=`Fall ${Y.at(-1)} headcount`;$('#k1').textContent=fmt(E.all.at(-1));const ch=(E.all.at(-1)/E.all.at(-2)-1)*100;$('#k1d').textContent=`${sgn(ch)}${ch.toFixed(1)}% vs Fall ${Y.at(-2)}`;
  $('#k2').textContent=RET.v.at(-1)+'%';$('#k2d').textContent=`${sgn(retCh)}${retCh} pts, Fall ${RET.c.at(-1)} cohort`;
- $('#k3').textContent=G6.v.at(-1)+'%';$('#k3d').textContent=`${sgn(gCh)}${gCh} pts, Fall ${G6.c.at(-1)} cohort`;
+ const hh=[...D.herd].sort(byNum('fiscal_year')),h0=hh[0],h9=hh.at(-1),rr=num(h9.total)/num(h0.total);
+ $('#k3l').textContent=`FY${h9.fiscal_year} research spending`;$('#k3').textContent=money(h9.total);$('#k3d').textContent=`${rr>=1?'up':'down'} from ${money(h0.total)} in FY${h0.fiscal_year}`;
+ const pos=[];if(retCh>=0)pos.push(`retention reached ${RET.v.at(-1)}%`);if(ch>0)pos.push(`enrollment grew ${ch.toFixed(1)}%`);if(rr>=2)pos.push('research spending more than doubled');else if(rr>1)pos.push(`research spending grew ${Math.round((rr-1)*100)}%`);
+ $('#h1').textContent=pos.length?`Fort Valley State by the numbers: ${pos.length>1?pos.slice(0,-1).join(', ')+' and '+pos.at(-1):pos[0]}.`:'Fort Valley State by the numbers.';
  $('#dnote').textContent=S('data_note')+' Independent portfolio; not affiliated with Fort Valley State University.';
  const race=[...D.demographics].sort((a,b)=>num(b.count)-num(a.count)),ugT=race.reduce((s,r)=>s+num(r.count),0),rmx=num(race[0]?.count)||1;
  $('#brk').innerHTML=`<div class="note">${esc(S('demographics_term'))} undergraduates by race/ethnicity (${fmt(ugT)} students)</div>`+race.slice(0,5).map(r=>`<div class="bar"><span>${esc(r.group)}</span><i style="width:${Math.max(num(r.count)/rmx*100,.8)}%"></i><b>${pct(num(r.count),ugT)}%</b></div>`).join('');
@@ -391,12 +411,19 @@ function render(data){
  $('#oms').textContent=S('outcomes_source');
  $('#alum').innerHTML=D.alumni.map(r=>tile([show(r.value),r.label])).join('');$('#alumn').textContent=S('alumni_note');$('#alums').textContent=S('alumni_source');
  $('#pet').innerHTML=`<div class="tiles">${tile([S('grad_programs'),"master's programs"])}${tile([fmt(E.gr.at(-1)),`graduate students, Fall ${Y.at(-1)}`])}</div><p><b>Degrees listed:</b> Master of Science (MS), Master of Public Health (MPH).</p><p><b>Financial support:</b> graduate assistantships, Federal Work-Study, and support for part-time students.</p>`;
+ // Focus areas
+ const yld=a=>a[3]/a[2]*100,al=ADM.at(-1),ap=ADM.at(-2),prior=G6.v.slice(-4,-1);
+ const FC=[
+  {t:'Graduate enrollment',v:fmt(E.gr.at(-1)),u:`students, Fall ${Y.at(-1)}`,w:`${fmt(E.gr[0])} in Fall ${Y[0]}`,q:["Which master's programs lost the most students, and in which years?","How many FVSU bachelor's graduates go on to an FVSU master's program?","Would online or part-time formats widen who applies?"]},
+  {t:'Six-year graduation',v:G6.v.at(-1)+'%',u:`Fall ${G6.c.at(-1)} cohort`,w:prior.length?`${Math.min(...prior)}${Math.min(...prior)===Math.max(...prior)?'':'–'+Math.max(...prior)}% for the ${['','one','two','three','four'].at(prior.length)||prior.length} cohorts before`:'',q:[S('outcomes_transfer_rate')?`${S('outcomes_transfer_rate')}% of entrants transfer out: where do they go, and after which year?`:'Where do students who leave go, and after which year?','Which gateway courses and terms show the sharpest drop-off after the first year?','How do outcomes differ for Pell recipients, transfer students and part-time students?']},
+  {t:'Admissions yield',v:yld(al).toFixed(1)+'%',u:`of admitted students enrolled, Fall ${al[0]}`,w:`${yld(ap).toFixed(1)}% in Fall ${ap[0]}`,q:['How soon after admission do students receive aid and housing offers?','Which counties and high schools convert admits to enrollees best?','Where do admitted students who decline enroll instead?']}];
+ $('#fc').innerHTML=FC.map(f=>`<div class="fcard"><h3><span>${esc(f.t)}</span><span class="tag">Focus area</span></h3><div class="big">${esc(f.v)}<span>${esc(f.u)}</span></div>${f.w?`<div class="was">Compared with ${esc(f.w)}</div>`:''}<p class="q">Where to look</p><ul>${f.q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
  // Strategic plan
  const fv=(v,u)=>u?num(v)+u:fmt(num(v));
  const SP=D.plan.map(g=>{const raw=(num(g.current)-num(g.baseline))/(num(g.target)-num(g.baseline))*100;return {...g,raw}});
- const past=SP.filter(g=>g.raw>=50).length,below=SP.filter(g=>g.raw<0).length;
- $('#ph2').textContent=`Strategic plan: ${past} of ${SP.length} indicators are past the halfway mark${below?`, ${below} below baseline`:''}`;
- $('#sp').innerHTML='<div class="goal h"><span>Indicator</span><span class="n">Baseline</span><span class="n">Current</span><span class="n">Target</span><span>Progress</span></div>'+SP.map(g=>{const p=Math.max(0,Math.min(100,Math.round(g.raw))),neg=g.raw<0;return `<div class="goal"><b>${esc(g.indicator)}</b><span class="n">${fv(g.baseline,g.unit)}<div class="note">${esc(g.baseline_label)}</div></span><span class="n"><b>${fv(g.current,g.unit)}</b><div class="note">${esc(g.current_label)}</div></span><span class="n">${fv(g.target,g.unit)}</span><div class="bar" style="grid-template-columns:minmax(0,1fr) 92px"><div class="track" style="height:12px"><i style="width:${p}%;${p>=50?'':'background:var(--mg)'}"></i></div><b style="${neg?'color:var(--mgt)':''}">${neg?'Below baseline':p+'%'}</b></div></div>`}).join('');
+ SP.sort((a,b)=>b.raw-a.raw);const best=SP[0],focusN=SP.filter(g=>g.raw<50).length;
+ $('#ph2').textContent=`Strategic plan: ${best.indicator.toLowerCase()} is ${Math.min(100,Math.round(best.raw))}% of the way to its target${focusN?`, with ${focusN} indicator${focusN>1?'s':''} marked for focus`:''}`;
+ $('#sp').innerHTML='<div class="goal h"><span>Indicator</span><span class="n">Baseline</span><span class="n">Current</span><span class="n">Target</span><span>Progress</span></div>'+SP.map(g=>{const p=Math.max(0,Math.min(100,Math.round(g.raw))),neg=g.raw<0;return `<div class="goal"><b>${esc(g.indicator)}</b><span class="n">${fv(g.baseline,g.unit)}<div class="note">${esc(g.baseline_label)}</div></span><span class="n"><b>${fv(g.current,g.unit)}</b><div class="note">${esc(g.current_label)}</div></span><span class="n">${fv(g.target,g.unit)}</span><div class="bar" style="grid-template-columns:minmax(0,1fr) 92px"><div class="track" style="height:12px"><i style="width:${p}%;${p>=50?'':'background:var(--mg)'}"></i></div><b style="${neg?'color:var(--mgt)':''}">${neg?'Focus area':p+'%'}</b></div></div>`}).join('');
  draw();drawHerd();
 }
 const roA=new ResizeObserver(draw);roA.observe($('#ch'));
