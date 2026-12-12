@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#16323f);--ink:light-dark(#13242e,#e6eff2);--mute:light-dark(#4b5d66,#9fb3bc);--line:light-dark(#d6d9cc,#28434f);--br:light-dark(#a8551b,#e39159);--mg:light-dark(#d6127e,#ff62b2);--card:light-dark(#fff,#112631)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1630);--sea:light-dark(#e6edf8,#13264d);--ink:light-dark(#0f2347,#e8eef9);--mute:light-dark(#4a5a75,#a3b3cc);--line:light-dark(#d5ddea,#25395f);--br:light-dark(#205097,#7fa6e8);--mg:#f2c442;--mgt:light-dark(#8a6400,#f2c442);--card:light-dark(#fff,#10203f);--fvblue:#205097}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -20,7 +20,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}
 button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
 button{min-height:44px;padding:0 18px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:6px;font-weight:600;cursor:pointer}button.alt{background:transparent;color:var(--ink)}
 select,input,textarea{min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);width:100%}
-:focus-visible{outline:3px solid var(--mg);outline-offset:2px}
+:focus-visible{outline:3px solid var(--mg);outline-offset:2px;box-shadow:0 0 0 5px var(--fvblue)}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
@@ -30,7 +30,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--mg)}
 header .wrap{display:flex;gap:20px;align-items:center;padding:10px max(5vw,16px)}
 header b{font-weight:800;white-space:nowrap}
 header nav{display:flex;gap:4px}header nav a{color:var(--ink);text-decoration:none;padding:10px 10px;border-radius:6px;font-weight:600;font-size:15px;white-space:nowrap}header nav a:hover{background:var(--sea)}
@@ -39,15 +39,15 @@ header nav{display:flex;gap:4px}header nav a{color:var(--ink);text-decoration:no
 <a href="#fact-book">Fact book</a><a href="#benchmarking">Benchmarking</a><a href="#requests">Data requests</a><a href="#accreditation">Accreditation</a><a href="#assessment">Assessment</a><a href="#reporting">Reporting</a><a href="#surveys">Surveys</a><a href="#planning">Strategic plan</a><a href="#contact">Contact</a></nav></div></header>
 
 <style>
-#hero{background:var(--sea)}
+#hero{background:var(--fvblue);color:#fff}#hero .legend .note{color:#d6e1f3}#hero .kp em{color:var(--mg)}#hero .kp div{border-bottom-color:rgba(255,255,255,.35)}
 #hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);align-items:stretch}
 @media(max-width:900px){#hero .wrap{grid-template-columns:minmax(0,1fr)}}
 #hero h1{font-size:clamp(34px,4.4vw,52px)}
-.legend{border-left:3px solid var(--br);padding-left:16px}
+.legend{border-left:4px solid var(--mg);padding-left:16px}
 .kp{display:grid;gap:14px;margin-top:22px}
 .kp div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px dashed color-mix(in srgb,var(--ink) 30%,transparent);padding-bottom:8px}
 .kp span{font-size:15px}.kp strong{font-size:30px;font-weight:800;line-height:1}.kp em{font-style:normal;font-size:13px;color:var(--br);display:block;text-align:right}
-.map{background:var(--bg);border-radius:10px;padding:clamp(14px,2vw,24px);box-shadow:0 12px 0 -6px color-mix(in srgb,var(--ink) 12%,transparent)}
+.map{background:var(--bg);color:var(--ink);border-radius:10px;padding:clamp(14px,2vw,24px);box-shadow:0 12px 0 -6px color-mix(in srgb,var(--ink) 12%,transparent)}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.ctl label{flex:1 1 180px;font-size:14px;color:var(--mute)}
 #ch{width:100%;height:280px;display:block}
 .bars{display:grid;gap:8px;margin-top:14px}
@@ -214,7 +214,7 @@ td select{min-height:36px;padding:4px 6px;font-size:14px}
 
 <style>
 #assessment{background:var(--sea)}
-.met{color:var(--br);font-weight:800}.miss{color:var(--mg);font-weight:800}
+.met{color:var(--br);font-weight:800}.miss{color:var(--mgt);font-weight:800}
 #af{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px}
 </style>
 <section class="band" id="assessment"><div class="wrap">
@@ -317,8 +317,8 @@ function draw(){
  let g='';for(let k=0;k<=4;k++){const d=lo+(hi-lo)*k/4;g+=`<line x1="${L}" x2="${w-R}" y1="${y(d)}" y2="${y(d)}" stroke="var(--line)"/><text x="${L-8}" y="${y(d)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${fmt(Math.round(d))}</text>`}
  const pts=v.map((d,i)=>`${x(i)},${y(d)}`).join(' ');
  g+=`<polygon points="${x(0)},${h-B} ${pts} ${x(v.length-1)},${h-B}" fill="var(--sea)" opacity=".7"/>`;
- g+=`<polyline points="${pts}" fill="none" stroke="var(--mg)" stroke-width="3" stroke-linejoin="round"/>`;
- g+=v.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d)}" r="4.5" fill="var(--bg)" stroke="var(--mg)" stroke-width="2.5"/><text x="${x(i)}" y="${h-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${w<480?"'"+String(Y[i]).slice(2):Y[i]}</text>`).join('');
+ g+=`<polyline points="${pts}" fill="none" stroke="var(--br)" stroke-width="3" stroke-linejoin="round"/>`;
+ g+=v.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d)}" r="5" fill="var(--mg)" stroke="var(--br)" stroke-width="2"/><text x="${x(i)}" y="${h-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${w<480?"'"+String(Y[i]).slice(2):Y[i]}</text>`).join('');
  g+=`<text x="${x(v.length-1)+8}" y="${y(v.at(-1))+5}" font-size="15" font-weight="800" fill="var(--ink)">${fmt(v.at(-1))}</text>`;
  const mx=Math.max(...v),mi=v.indexOf(mx);if(mi<v.length-1)g+=`<text x="${x(mi)}" y="${y(mx)-10}" text-anchor="middle" font-size="12" fill="var(--br)">peak ${fmt(mx)}</text>`;
  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=g;
@@ -389,7 +389,7 @@ function renderQ(){
  const open=Q.filter(r=>r.st!=='Delivered');
  $('#s1').textContent=open.length;$('#s2').textContent=open.filter(r=>r.due<=wk).length;$('#s3').textContent=Q.length-open.length;
  const rows=Q.filter(r=>(!f||r.st===f)&&(!s||(r.name+r.unit+r.type+r.desc).toLowerCase().includes(s)));
- $('#q').innerHTML='<thead><tr><th>Request</th><th>Requester</th><th>Due</th><th>Status</th></tr></thead><tbody>'+(rows.length?rows.map(r=>`<tr><td><b>${esc(r.id)}</b> · ${esc(r.type)}<div class="note">${esc(r.desc)}</div></td><td>${esc(r.name)}<div class="note">${esc(r.unit)}</div></td><td${r.st!=='Delivered'&&r.due<t?' style="color:var(--mg);font-weight:600"':''}>${esc(new Date(r.due+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</td><td><select data-id="${esc(r.id)}" aria-label="Status for ${esc(r.id)}">${['New','In progress','Delivered'].map(o=>`<option${o===r.st?' selected':''}>${o}</option>`).join('')}</select></td></tr>`).join(''):'<tr><td colspan="4" class="mute">No requests match.</td></tr>')+'</tbody>';
+ $('#q').innerHTML='<thead><tr><th>Request</th><th>Requester</th><th>Due</th><th>Status</th></tr></thead><tbody>'+(rows.length?rows.map(r=>`<tr><td><b>${esc(r.id)}</b> · ${esc(r.type)}<div class="note">${esc(r.desc)}</div></td><td>${esc(r.name)}<div class="note">${esc(r.unit)}</div></td><td${r.st!=='Delivered'&&r.due<t?' style="color:var(--mgt);font-weight:600"':''}>${esc(new Date(r.due+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</td><td><select data-id="${esc(r.id)}" aria-label="Status for ${esc(r.id)}">${['New','In progress','Delivered'].map(o=>`<option${o===r.st?' selected':''}>${o}</option>`).join('')}</select></td></tr>`).join(''):'<tr><td colspan="4" class="mute">No requests match.</td></tr>')+'</tbody>';
 }
 $('#q').addEventListener('change',e=>{const r=Q.find(x=>x.id===e.target.dataset.id);if(r){r.st=e.target.value;save();renderQ()}});
 $('#qf').addEventListener('change',renderQ);$('#qs').addEventListener('input',renderQ);
@@ -425,14 +425,14 @@ $('#cal').innerHTML=`<span></span><div class="mo">${M.map(m=>`<span>${m}</span>`
 
 // Surveys
 const SV=[['Classroom instruction',4.2,4.1],['Campus safety',4.0,3.9],['Library and study space',4.1,4.0],['Registration process',3.7,3.5],['Academic advising',3.4,3.5],['Financial aid services',3.2,3.3]];
-$('#sv').innerHTML=SV.map(s=>{const d=(s[1]-s[2]).toFixed(1);return `<div><span>${esc(s[0])}</span><div class="t"><i style="width:${s[1]/5*100}%"></i><u style="left:${s[2]/5*100}%"></u></div><b>${s[1].toFixed(1)}<em style="color:${d<0?'var(--mg)':'var(--br)'}">${d>0?'+':''}${d}</em></b></div>`}).join('');
+$('#sv').innerHTML=SV.map(s=>{const d=(s[1]-s[2]).toFixed(1);return `<div><span>${esc(s[0])}</span><div class="t"><i style="width:${s[1]/5*100}%"></i><u style="left:${s[2]/5*100}%"></u></div><b>${s[1].toFixed(1)}<em style="color:${d<0?'var(--mgt)':'var(--br)'}">${d>0?'+':''}${d}</em></b></div>`}).join('');
 const RR=[['Graduating senior',62],['First-year experience',41],['Alumni (1 year out)',23],['Faculty climate',55],['Advising',34]];
 $('#rr').innerHTML=RR.map(r=>`<div class="bar"><span>${esc(r[0])}</span><i style="width:${r[1]}%"></i><b>${r[1]}%</b></div>`).join('');
 
 // Strategic plan: IPEDS baselines and current values, illustrative targets
 const SP=[['First-year retention','%',67,'Fall 2021 cohort',79,'Fall 2023 cohort',80],['Six-year graduation rate','%',45,'Fall 2017 cohort',41,'Fall 2018 cohort',50],['Undergraduate enrollment','',2360,'Fall 2022',2699,'Fall 2024',3000],['Graduate enrollment','',245,'Fall 2022',198,'Fall 2024',300],['First-year applications','',5080,'Fall 2023',5201,'Fall 2024',6000],['Admissions yield','%',23.3,'Fall 2023',22.8,'Fall 2024',28]];
 const fv=(v,u)=>u?v+u:fmt(v);
-$('#sp').innerHTML='<div class="goal h"><span>Indicator</span><span class="n">Baseline</span><span class="n">Current</span><span class="n">Target</span><span>Progress</span></div>'+SP.map(g=>{const raw=(g[4]-g[2])/(g[6]-g[2])*100,p=Math.max(0,Math.min(100,Math.round(raw))),neg=raw<0;return `<div class="goal"><b>${esc(g[0])}</b><span class="n">${fv(g[2],g[1])}<div class="note">${g[3]}</div></span><span class="n"><b>${fv(g[4],g[1])}</b><div class="note">${g[5]}</div></span><span class="n">${fv(g[6],g[1])}</span><div class="bar" style="grid-template-columns:minmax(0,1fr) 92px"><div class="track" style="height:12px"><i style="width:${p}%;${p>=50?'':'background:var(--mg)'}"></i></div><b style="${neg?'color:var(--mg)':''}">${neg?'Below baseline':p+'%'}</b></div></div>`}).join('');
+$('#sp').innerHTML='<div class="goal h"><span>Indicator</span><span class="n">Baseline</span><span class="n">Current</span><span class="n">Target</span><span>Progress</span></div>'+SP.map(g=>{const raw=(g[4]-g[2])/(g[6]-g[2])*100,p=Math.max(0,Math.min(100,Math.round(raw))),neg=raw<0;return `<div class="goal"><b>${esc(g[0])}</b><span class="n">${fv(g[2],g[1])}<div class="note">${g[3]}</div></span><span class="n"><b>${fv(g[4],g[1])}</b><div class="note">${g[5]}</div></span><span class="n">${fv(g[6],g[1])}</span><div class="bar" style="grid-template-columns:minmax(0,1fr) 92px"><div class="track" style="height:12px"><i style="width:${p}%;${p>=50?'':'background:var(--mg)'}"></i></div><b style="${neg?'color:var(--mgt)':''}">${neg?'Below baseline':p+'%'}</b></div></div>`}).join('');
 }
 </script>
 </body>
