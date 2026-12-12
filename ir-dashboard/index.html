@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tyson Joseph | Institutional Research Portfolio</title>
-<meta name="description" content="Tyson Joseph's portfolio of working institutional research, planning and effectiveness tools: fact book dashboard, data request portal, accreditation tracker, outcomes assessment, reporting calendar, surveys and strategic plan scorecard.">
+<meta name="description" content="Tyson Joseph's institutional research portfolio: a Fort Valley State University fact book built on public IPEDS data, plus working tools for data requests, accreditation readiness, outcomes assessment, reporting and strategic planning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -56,21 +56,20 @@ header nav{display:flex;gap:4px}header nav a{color:var(--ink);text-decoration:no
 </style>
 <section class="band" id="hero"><div class="wrap">
 <div class="legend">
-<h1>Institutional data that answers the question being asked.</h1>
-<p>A working demonstration of an institutional research, planning and effectiveness office: fact book, data requests, accreditation evidence, outcomes assessment, external reporting and strategic planning — each built as a tool, not a static report.</p>
+<h1>Fort Valley State by the numbers: retention is up, graduate enrollment is down by half.</h1>
+<p>An institutional research office in one page, built on Fort Valley State University's public IPEDS data: fact book, data requests, accreditation evidence, outcomes assessment, external reporting and strategic planning — each built as a tool, not a static report.</p>
 <div class="kp">
-<div><span>Fall headcount</span><span><strong id="k1"></strong><em id="k1d"></em></span></div>
+<div><span>Fall 2024 headcount</span><span><strong id="k1"></strong><em id="k1d"></em></span></div>
 <div><span>First-year retention</span><span><strong id="k2"></strong><em id="k2d"></em></span></div>
 <div><span>Six-year graduation rate</span><span><strong id="k3"></strong><em id="k3d"></em></span></div>
 </div>
-<p class="note">All figures on this site are sample data for a fictional university, created to demonstrate the tools.</p>
+<p class="note">Fact book figures: IPEDS (National Center for Education Statistics), via the Urban Institute Education Data Portal. Independent portfolio; not affiliated with Fort Valley State University.</p>
 </div>
 <div class="map" id="fact-book">
 <div class="ctl">
-<label for="lv">Student level<select id="lv"><option value="all">All students</option><option value="ug">Undergraduate</option><option value="gr">Graduate</option></select></label>
-<label for="co">College<select id="co"></select></label>
+<label for="lv">Show<select id="lv"><option value="all">Total headcount</option><option value="ug">Undergraduate</option><option value="ft">Undergraduate full-time</option><option value="pt">Undergraduate part-time</option><option value="fy">First-time freshmen</option><option value="gr">Graduate</option></select></label>
 </div>
-<h3 id="cht">Fall headcount, 2019–2025</h3>
+<h3 id="cht">Fall total headcount, 2018–2024</h3>
 <svg id="ch" role="img" aria-label="Enrollment trend chart"></svg>
 <div class="bars" id="brk"></div>
 </div>
@@ -87,19 +86,25 @@ header nav{display:flex;gap:4px}header nav a{color:var(--ink);text-decoration:no
 .key{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:6px 0 10px}.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
 </style>
 <section class="band"><div class="wrap">
-<h2>Fact book: enrollment, persistence and course productivity</h2>
-<p class="mute">The standard tables behind the dashboard above, ready to paste into a report or a federal survey worksheet.</p>
+<h2>Fact book: enrollment, admissions, persistence and degrees</h2>
+<p class="mute">Fort Valley State University's IPEDS figures, organized the way an IR office publishes them and ready to paste into a report.</p>
 <div class="two">
-<div class="panel"><div class="hd"><h3>Headcount by college</h3><button class="alt" id="cp1">Copy CSV</button></div>
+<div class="panel" style="grid-column:1/-1"><div class="hd"><h3>Fall headcount by level</h3><button class="alt" id="cp1">Copy CSV</button></div>
 <div class="scroll"><table id="t1"></table></div></div>
 <div class="panel"><h3>Cohort outcomes</h3>
-<div class="key"><span><i style="background:var(--br)"></i>First-year retention</span><span><i style="background:var(--mg)"></i>Six-year graduation</span></div>
-<div class="cb" id="cbars"></div>
-<p class="note">Retention cohorts entered Fall 2018–2024; graduation cohorts entered Fall 2013–2019.</p></div>
+<div class="key"><span><i style="background:var(--br)"></i>First-year retention, full-time</span></div>
+<div class="cb" id="rbars"></div>
+<div class="key" style="margin-top:16px"><span><i style="background:var(--mg)"></i>Six-year graduation rate</span></div>
+<div class="cb" id="gbars"></div>
+<p class="note">Bars are labeled by entering cohort. Graduation is the federal rate within 150% of normal time.</p></div>
+<div class="panel"><div class="hd"><h3>Admissions funnel, first-time undergraduates</h3><button class="alt" id="cp2">Copy CSV</button></div>
+<table class="stack" id="t2"></table></div>
+<div class="panel" style="grid-column:1/-1"><h3>Degrees awarded: <span id="dgt"></span></h3>
+<div class="bars" id="dg"></div>
+<h3 style="margin-top:22px">Tuition and fees, 2023–24</h3>
+<table id="tu"></table>
+<p class="note">Degrees from the most recent IPEDS completions file available; largest fields shown. Tuition is full-time, academic year.</p></div>
 </div>
-<div class="panel" style="margin-top:clamp(20px,3vw,40px)"><div class="hd"><h3>Course productivity and grade analysis, Fall 2025</h3><button class="alt" id="cp2">Copy CSV</button></div>
-<table class="stack" id="t2"></table>
-<p class="note">Credit hours per FTE faculty and DFW rate (share of D, F and withdrawal grades). Rows above 20% DFW are flagged for the grade-analysis review.</p></div>
 </div></section>
 
 <style>
@@ -133,7 +138,7 @@ td select{min-height:36px;padding:4px 6px;font-size:14px}
 <div class="stats"><div><strong id="s1"></strong><span>Open</span></div><div><strong id="s2"></strong><span>Due within 7 days</span></div><div><strong id="s3"></strong><span>Delivered</span></div></div>
 <div class="ctl"><label for="qf">Show<select id="qf"><option value="">All requests</option><option>New</option><option>In progress</option><option>Delivered</option></select></label><label for="qs">Search<input id="qs" placeholder="Name, office or topic"></label></div>
 <table class="stack" id="q"></table>
-<p class="note">Sample requests are pre-loaded. <button class="alt" id="qr" style="min-height:36px;padding:0 10px;font-size:14px">Reset queue</button></p>
+<p class="note">Sample requests are pre-loaded; nothing here is sent anywhere. <button class="alt" id="qr" style="min-height:36px;padding:0 10px;font-size:14px">Reset queue</button></p>
 </div></div>
 </div></section>
 
@@ -147,7 +152,7 @@ td select{min-height:36px;padding:4px 6px;font-size:14px}
 <p class="mute">A compliance-certification tracker for selected SACSCOC Principles of Accreditation standards tied to institutional effectiveness. Change a status and readiness updates.</p>
 <div class="ready"><strong id="rd"></strong><div class="track"><i id="rdb"></i></div><span class="mute" id="rdt"></span></div>
 <table class="stack" id="ac"></table>
-<p class="note">Owners, evidence counts and statuses are sample entries.</p>
+<p class="note">Owners, evidence counts and statuses are sample entries that show how the tracker works; they are not any institution's actual status.</p>
 </div></section>
 
 <style>
@@ -169,7 +174,7 @@ td select{min-height:36px;padding:4px 6px;font-size:14px}
 <label for="a-res">Result %<input id="a-res" type="number" min="0" max="100" required></label>
 <label style="align-self:end"><button type="submit">Add outcome</button></label>
 </form>
-<p class="note">Programs and results are sample entries.</p>
+<p class="note">Programs and results are sample entries that show how the tracker works.</p>
 </div>
 </div></section>
 
@@ -193,13 +198,13 @@ td select{min-height:36px;padding:4px 6px;font-size:14px}
 .sv b{text-align:right}.sv em{font-style:normal;font-size:12px;display:block;text-align:right}
 </style>
 <section class="band" id="surveys"><div class="wrap">
-<h2>Surveys: advising and financial aid trail the rest of the student experience</h2>
+<h2>Surveys: a satisfaction report that flags where scores slipped</h2>
 <div class="two">
 <div class="panel"><h3>Student satisfaction, spring 2026</h3>
 <p class="note">Mean on a 5-point scale; the magenta tick marks spring 2025.</p>
 <div class="sv" id="sv"></div></div>
 <div class="panel"><h3>Survey response rates</h3><div class="bars" id="rr"></div>
-<p class="note">Survey items and rates are sample data.</p></div>
+<p class="note">Survey items, scores and rates are sample data, not Fort Valley State results.</p></div>
 </div>
 </div></section>
 
@@ -209,10 +214,10 @@ td select{min-height:36px;padding:4px 6px;font-size:14px}
 @media(max-width:700px){.goal{grid-template-columns:repeat(3,minmax(0,1fr))}.goal>:first-child,.goal>:last-child{grid-column:1/-1}.goal.h{display:none}}
 </style>
 <section class="band" id="planning"><div class="wrap">
-<h2>Strategic plan: four of six goals are past the halfway mark</h2>
-<p class="mute">Each key performance indicator measured from its baseline toward the plan's target.</p>
+<h2>Strategic plan: retention is near target, while graduation and graduate enrollment have slipped</h2>
+<p class="mute">Each indicator measured from its baseline toward a target, using Fort Valley State's IPEDS figures.</p>
 <div id="sp"></div>
-<p class="note">Goals, baselines and targets are sample data.</p>
+<p class="note">Baselines and current values are IPEDS figures; targets are illustrative, not Fort Valley State's published goals.</p>
 </div></section>
 
 <style>footer{background:var(--ink);color:var(--bg)}footer p{max-width:none}footer h2{color:var(--bg)}
@@ -227,7 +232,7 @@ footer a{color:var(--bg);font-weight:600;text-underline-offset:3px}
 <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/tyson-j-916b02170/" rel="noopener">linkedin.com/in/tyson-j-916b02170</a></div>
 </div>
 <p><b>Tyson Joseph</b> — institutional research, planning and effectiveness portfolio.</p>
-<p style="opacity:.8;font-size:14px">Every tool on this site runs on sample data for a fictional university and was designed and built by Tyson Joseph to show how an IRPE office's data, reporting and assessment work can be delivered.</p>
+<p style="opacity:.8;font-size:14px">Designed and built by Tyson Joseph as an independent portfolio; not affiliated with or endorsed by Fort Valley State University. Fact book figures are public IPEDS data from the National Center for Education Statistics, retrieved through the Urban Institute Education Data Portal. The data request, accreditation, assessment and survey tools use sample entries.</p>
 </div></footer>
 
 <script>
@@ -235,54 +240,55 @@ footer a{color:var(--bg);font-weight:600;text-underline-offset:3px}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n.toLocaleString('en-US');
-const Y=[2019,2020,2021,2022,2023,2024,2025];
-const C=[
-{n:'Arts & Sciences',ug:[980,955,920,925,960,995,1010],gr:[60,62,58,61,66,70,72]},
-{n:'Business',ug:[520,510,495,505,540,575,590],gr:[85,88,90,96,104,112,118]},
-{n:'Education',ug:[310,300,290,288,296,305,312],gr:[120,118,112,110,115,121,126]},
-{n:'Health Sciences',ug:[340,345,350,362,388,410,428],gr:[40,44,48,52,58,64,70]},
-{n:'Engineering & Technology',ug:[245,238,226,230,238,250,262],gr:[15,16,18,20,22,24,26]}];
-const RET=[64,62,61,66,68,71,73],G6=[37,38,40,41,43,44,46];
-const val=(c,lv,i)=>lv==='ug'?c.ug[i]:lv==='gr'?c.gr[i]:c.ug[i]+c.gr[i];
-
-const co=$('#co');co.innerHTML='<option value="all">All colleges</option>'+C.map((c,i)=>`<option value="${i}">${esc(c.n)}</option>`).join('');
-const series=()=>{const lv=$('#lv').value,ci=co.value;return Y.map((_,i)=>(ci==='all'?C:[C[+ci]]).reduce((s,c)=>s+val(c,lv,i),0))};
+const Y=[2018,2019,2020,2021,2022,2023,2024];
+// IPEDS fall enrollment, Fort Valley State University (UnitID 139719)
+const E={ug:[2359,2293,2794,2666,2360,2558,2699],ft:[2148,2059,2419,2236,2081,2288,2433],pt:[211,234,375,430,279,270,266],fy:[480,388,1002,756,552,728,781],gr:[417,331,285,257,245,205,198]};
+E.all=E.ug.map((v,i)=>v+E.gr[i]);
+const LBL={all:'total headcount',ug:'undergraduate headcount',ft:'undergraduate full-time headcount',pt:'undergraduate part-time headcount',fy:'first-time freshmen',gr:'graduate headcount'};
+const RACE=[['Black or African American',2490],['Hispanic or Latino',82],['Two or more races',72],['White',35],['Asian',6],['Nonresident',5],['Unknown',4],['American Indian or Alaska Native',3],['Native Hawaiian or Pacific Islander',2]];
+const RET={c:[2017,2018,2019,2020,2021,2022,2023],v:[75,73,73,67,67,73,79]};
+const G6={c:[2013,2014,2015,2016,2017,2018],v:[35,43,45,46,45,41],n:[515,217,410,494,509,467],k:[180,94,184,225,230,192]};
+const ADM=[[2018,3217,1971,467],[2019,3059,1585,382],[2020,5693,4117,1002],[2021,5403,3904,756],[2022,6247,2692,552],[2023,5080,3190,742],[2024,5201,3426,781]];
+const DEG={b:374,m:66,top:[['Agriculture',65,'b'],['Psychology',55,'b'],['Business',54,'b'],['Biology',46,'b'],['Criminal justice and homeland security',37,'b'],['Education',28,'m'],['Health professions',22,'m']]};
+const TU=[['Undergraduate',5392,16114],['Graduate',6052,17836]];
+const pct=(a,b)=>(a/b*100).toFixed(1);
 
 function draw(){
- const svg=$('#ch'),w=svg.clientWidth||600,h=280,L=48,R=56,T=14,B=28,v=series();
- const lo=Math.floor(Math.min(...v)*0.9/50)*50,hi=Math.ceil(Math.max(...v)*1.05/50)*50||50;
+ const svg=$('#ch'),w=svg.clientWidth||600,h=280,L=48,R=56,T=14,B=28,v=E[$('#lv').value];
+ const mn=Math.min(...v),mxv=Math.max(...v),st=[25,50,100,200,250,500].find(s=>s*4>=(mxv-mn)*1.25)||1000,lo=Math.max(0,Math.floor((mn-(mxv-mn)*.1)/st)*st),hi=lo+st*4;
  const x=i=>L+i*(w-L-R)/(Y.length-1),y=d=>T+(h-T-B)*(1-(d-lo)/(hi-lo||1));
  let g='';for(let k=0;k<=4;k++){const d=lo+(hi-lo)*k/4;g+=`<line x1="${L}" x2="${w-R}" y1="${y(d)}" y2="${y(d)}" stroke="var(--line)"/><text x="${L-8}" y="${y(d)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${fmt(Math.round(d))}</text>`}
  const pts=v.map((d,i)=>`${x(i)},${y(d)}`).join(' ');
  g+=`<polygon points="${x(0)},${h-B} ${pts} ${x(v.length-1)},${h-B}" fill="var(--sea)" opacity=".7"/>`;
  g+=`<polyline points="${pts}" fill="none" stroke="var(--mg)" stroke-width="3" stroke-linejoin="round"/>`;
  g+=v.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d)}" r="4.5" fill="var(--bg)" stroke="var(--mg)" stroke-width="2.5"/><text x="${x(i)}" y="${h-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${w<480?"'"+String(Y[i]).slice(2):Y[i]}</text>`).join('');
- const lx=x(v.length-1);g+=`<text x="${lx+8}" y="${y(v.at(-1))+5}" font-size="15" font-weight="800" fill="var(--ink)">${fmt(v.at(-1))}</text>`;
- const mn=Math.min(...v),mi=v.indexOf(mn);if(mi>0&&mi<v.length-1)g+=`<text x="${x(mi)}" y="${y(mn)+20}" text-anchor="middle" font-size="12" fill="var(--br)">low point</text>`;
+ g+=`<text x="${x(v.length-1)+8}" y="${y(v.at(-1))+5}" font-size="15" font-weight="800" fill="var(--ink)">${fmt(v.at(-1))}</text>`;
+ const mx=Math.max(...v),mi=v.indexOf(mx);if(mi<v.length-1)g+=`<text x="${x(mi)}" y="${y(mx)-10}" text-anchor="middle" font-size="12" fill="var(--br)">peak ${fmt(mx)}</text>`;
  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=g;
 }
 function update(){
- const lv=$('#lv').value,v=series(),lvl={all:'',ug:'undergraduate ',gr:'graduate '}[lv];
- const ci=co.value;$('#cht').textContent=`Fall ${lvl}headcount${ci==='all'?'':' — '+C[+ci].n}, 2019–2025`;
- $('#k1').textContent=fmt(v.at(-1));const ch=(v.at(-1)/v.at(-2)-1)*100;$('#k1d').textContent=`${ch>=0?'+':''}${ch.toFixed(1)}% vs Fall 2024`;
- const lat=C.map(c=>({n:c.n,v:val(c,lv,6)})).sort((a,b)=>b.v-a.v),mx=lat[0].v||1;
- $('#brk').innerHTML=`<div class="note">Fall 2025 ${lvl}headcount by college</div>`+lat.map(r=>`<div class="bar"><span>${esc(r.n)}</span><i style="width:${r.v/mx*100}%"></i><b>${fmt(r.v)}</b></div>`).join('');
- draw();
+ const k=$('#lv').value;$('#cht').textContent=`Fall ${LBL[k]}, 2018–2024`;draw();
 }
-$('#k2').textContent=RET.at(-1)+'%';$('#k2d').textContent=`+${RET.at(-1)-RET.at(-2)} pts, Fall 2024 cohort`;
-$('#k3').textContent=G6.at(-1)+'%';$('#k3d').textContent=`+${G6.at(-1)-G6.at(-2)} pts, Fall 2019 cohort`;
-$('#lv').addEventListener('change',update);co.addEventListener('change',update);
+const tv=E.all;$('#k1').textContent=fmt(tv.at(-1));const ch=(tv.at(-1)/tv.at(-2)-1)*100;$('#k1d').textContent=`${ch>=0?'+':''}${ch.toFixed(1)}% vs Fall 2023`;
+$('#k2').textContent=RET.v.at(-1)+'%';$('#k2d').textContent=`+${RET.v.at(-1)-RET.v.at(-2)} pts, Fall 2023 cohort`;
+$('#k3').textContent=G6.v.at(-1)+'%';$('#k3d').textContent=`${G6.v.at(-1)-G6.v.at(-2)} pts, Fall 2018 cohort`;
+const ugT=RACE.reduce((s,r)=>s+r[1],0),rmx=RACE[0][1];
+$('#brk').innerHTML=`<div class="note">Fall 2024 undergraduates by race/ethnicity (${fmt(ugT)} students)</div>`+RACE.slice(0,5).map(r=>`<div class="bar"><span>${esc(r[0])}</span><i style="width:${Math.max(r[1]/rmx*100,.8)}%"></i><b>${pct(r[1],ugT)}%</b></div>`).join('');
+$('#lv').addEventListener('change',update);
 const ro=new ResizeObserver(draw);ro.observe($('#ch'));update();
 
 // Fact book tables
-const tot=Y.map((_,i)=>C.reduce((s,c)=>s+val(c,'all',i),0));
-$('#t1').innerHTML=`<thead><tr><th>College</th>${Y.map(y=>`<th class="n">${y}</th>`).join('')}</tr></thead><tbody>`+C.map(c=>`<tr><td>${esc(c.n)}</td>${Y.map((_,i)=>`<td class="n">${fmt(val(c,'all',i))}</td>`).join('')}</tr>`).join('')+`<tr><td><b>Total</b></td>${tot.map(t=>`<td class="n"><b>${fmt(t)}</b></td>`).join('')}</tr></tbody>`;
-$('#cbars').innerHTML=Y.map((y,i)=>`<span>${y-1}/${y-6}</span><div style="display:grid;gap:3px"><div class="t"><i style="width:${RET[i]}%"></i><span>${RET[i]}%</span></div><div class="t"><i class="g" style="width:${G6[i]}%"></i><span>${G6[i]}%</span></div></div>`).join('');
-const CP=[['Biology','Arts & Sciences',2850,9.5,18],['English','Arts & Sciences',3120,11,14],['Mathematics','Arts & Sciences',3480,10,27],['Accounting','Business',1640,6,22],['Management','Business',1980,7,12],['Teacher Education','Education',1210,6.5,8],['Nursing','Health Sciences',1890,9,11],['Computer Science','Engineering & Technology',1420,5.5,24]];
-$('#t2').innerHTML=`<thead><tr><th>Department</th><th>College</th><th class="n">Credit hours</th><th class="n">FTE faculty</th><th class="n">Hours per FTE</th><th class="n">DFW rate</th></tr></thead><tbody>`+CP.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${fmt(r[2])}</td><td class="n">${r[3]}</td><td class="n">${fmt(Math.round(r[2]/r[3]))}</td><td class="n"${r[4]>20?' style="color:var(--mg);font-weight:800"':''}>${r[4]}%</td></tr>`).join('')+'</tbody>';
+const ROWS=[['Undergraduate','ug'],['  Full-time','ft'],['  Part-time','pt'],['  First-time freshmen','fy'],['Graduate','gr'],['Total','all']];
+$('#t1').innerHTML=`<thead><tr><th>Fall</th>${Y.map(y=>`<th class="n">${y}</th>`).join('')}</tr></thead><tbody>`+ROWS.map(([n,k])=>{const b=k==='all'||k==='ug'||k==='gr';return `<tr><td${n.startsWith(' ')?' style="padding-left:20px"':''}>${b?'<b>'+esc(n.trim())+'</b>':esc(n.trim())}</td>${E[k].map(v=>`<td class="n">${b?'<b>'+fmt(v)+'</b>':fmt(v)}</td>`).join('')}</tr>`}).join('')+'</tbody>';
+const cb=(o,cls)=>o.c.map((c,i)=>`<span>Fall ${c}</span><div class="t"><i class="${cls}" style="width:${o.v[i]}%"></i><span>${o.v[i]}%</span></div>`).join('');
+$('#rbars').innerHTML=cb(RET,'');$('#gbars').innerHTML=cb(G6,'g');
+$('#t2').innerHTML='<thead><tr><th>Fall</th><th class="n">Applied</th><th class="n">Admitted</th><th class="n">Admit rate</th><th class="n">Enrolled</th><th class="n">Yield</th></tr></thead><tbody>'+ADM.map(a=>`<tr><td>${a[0]}</td><td class="n">${fmt(a[1])}</td><td class="n">${fmt(a[2])}</td><td class="n">${pct(a[2],a[1])}%</td><td class="n">${fmt(a[3])}</td><td class="n">${pct(a[3],a[2])}%</td></tr>`).join('')+'</tbody>';
+$('#dgt').textContent=`${fmt(DEG.b+DEG.m)} total — ${DEG.b} bachelor's, ${DEG.m} master's`;
+const dmx=DEG.top[0][1];$('#dg').innerHTML=DEG.top.map(d=>`<div class="bar"><span>${esc(d[0])} <span class="note">${d[2]==='b'?"bachelor's":"master's"}</span></span><i style="width:${d[1]/dmx*100}%;${d[2]==='m'?'background:var(--mg)':''}"></i><b>${d[1]}</b></div>`).join('');
+$('#tu').innerHTML='<thead><tr><th>Level</th><th class="n">In-state</th><th class="n">Out-of-state</th></tr></thead><tbody>'+TU.map(t=>`<tr><td>${t[0]}</td><td class="n">$${fmt(t[1])}</td><td class="n">$${fmt(t[2])}</td></tr>`).join('')+'</tbody>';
 const copy=(btn,txt)=>{navigator.clipboard.writeText(txt).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy CSV',1500)}).catch(()=>{btn.textContent='Copy blocked'})};
-$('#cp1').addEventListener('click',e=>copy(e.target,['College,'+Y.join(','),...C.map(c=>`"${c.n}",`+Y.map((_,i)=>val(c,'all',i)).join(',')),'Total,'+tot.join(',')].join('\n')));
-$('#cp2').addEventListener('click',e=>copy(e.target,['Department,College,Credit hours,FTE faculty,Hours per FTE,DFW rate',...CP.map(r=>`"${r[0]}","${r[1]}",${r[2]},${r[3]},${Math.round(r[2]/r[3])},${r[4]}%`)].join('\n')));
+$('#cp1').addEventListener('click',e=>copy(e.target,['Level,'+Y.join(','),...ROWS.map(([n,k])=>`"${n.trim()}",`+E[k].join(','))].join('\n')));
+$('#cp2').addEventListener('click',e=>copy(e.target,['Fall,Applied,Admitted,Admit rate,Enrolled,Yield',...ADM.map(a=>`${a[0]},${a[1]},${a[2]},${pct(a[2],a[1])}%,${a[3]},${pct(a[3],a[2])}%`)].join('\n')));
 
 // Data requests
 const today=new Date();const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -313,7 +319,7 @@ $('#rf').addEventListener('submit',e=>{e.preventDefault();
 renderQ();
 
 // Accreditation
-const AC=[['6.2.a','Faculty qualifications documented for each program','Academic Affairs',41,'Complete'],['7.1','Ongoing, research-based planning and evaluation','OIRPE',18,'Complete'],['7.2','Quality Enhancement Plan','QEP Director',9,'Drafting'],['7.3','Effectiveness of administrative support services','OIRPE',14,'Drafting'],['8.1','Student achievement goals and outcomes','OIRPE',11,'Complete'],['8.2.a','Student learning outcomes in educational programs','Assessment Committee',36,'Drafting'],['8.2.b','General education competencies','General Education Council',7,'Not started'],['8.2.c','Academic and student services outcomes','Student Affairs',5,'Not started']];
+const AC=[['6.2.a','Faculty qualifications documented for each program','Academic Affairs',41,'Complete'],['7.1','Ongoing, research-based planning and evaluation','Institutional Research',18,'Complete'],['7.2','Quality Enhancement Plan','QEP Director',9,'Drafting'],['7.3','Effectiveness of administrative support services','Institutional Research',14,'Drafting'],['8.1','Student achievement goals and outcomes','Institutional Research',11,'Complete'],['8.2.a','Student learning outcomes in educational programs','Assessment Committee',36,'Drafting'],['8.2.b','General education competencies','General Education Council',7,'Not started'],['8.2.c','Academic and student services outcomes','Student Affairs',5,'Not started']];
 function renderA(){
  const done=AC.filter(a=>a[4]==='Complete').length,pct=Math.round((done+AC.filter(a=>a[4]==='Drafting').length*.5)/AC.length*100);
  $('#rd').textContent=pct+'%';$('#rdb').style.width=pct+'%';$('#rdt').textContent=`${done} of ${AC.length} narratives complete`;
@@ -340,9 +346,10 @@ $('#sv').innerHTML=SV.map(s=>{const d=(s[1]-s[2]).toFixed(1);return `<div><span>
 const RR=[['Graduating senior',62],['First-year experience',41],['Alumni (1 year out)',23],['Faculty climate',55],['Advising',34]];
 $('#rr').innerHTML=RR.map(r=>`<div class="bar"><span>${esc(r[0])}</span><i style="width:${r[1]}%"></i><b>${r[1]}%</b></div>`).join('');
 
-// Strategic plan
-const SP=[['Raise first-year retention','%',66,73,78],['Raise six-year graduation rate','%',41,46,50],['Grow graduate enrollment','',350,412,450],['Increase externally funded research ($M)','',4.2,5.1,6.0],['Cut median data-request turnaround (days)','',14,8,5],['Programs with complete assessment cycles','%',58,72,100]];
-$('#sp').innerHTML='<div class="goal h"><span>Goal</span><span class="n">Baseline</span><span class="n">Current</span><span class="n">Target</span><span>Progress</span></div>'+SP.map(g=>{const p=Math.max(0,Math.min(100,Math.round((g[3]-g[2])/(g[4]-g[2])*100)));return `<div class="goal"><b>${esc(g[0])}</b><span class="n">${g[2]}${g[1]}</span><span class="n"><b>${g[3]}${g[1]}</b></span><span class="n">${g[4]}${g[1]}</span><div class="bar" style="grid-template-columns:minmax(0,1fr) 44px"><div class="track" style="height:12px"><i style="width:${p}%;${p>=50?'':'background:var(--mg)'}"></i></div><b>${p}%</b></div></div>`}).join('');
+// Strategic plan: IPEDS baselines and current values, illustrative targets
+const SP=[['First-year retention','%',67,'Fall 2021 cohort',79,'Fall 2023 cohort',80],['Six-year graduation rate','%',45,'Fall 2017 cohort',41,'Fall 2018 cohort',50],['Undergraduate enrollment','',2360,'Fall 2022',2699,'Fall 2024',3000],['Graduate enrollment','',245,'Fall 2022',198,'Fall 2024',300],['First-year applications','',5080,'Fall 2023',5201,'Fall 2024',6000],['Admissions yield','%',23.3,'Fall 2023',22.8,'Fall 2024',28]];
+const fv=(v,u)=>u?v+u:fmt(v);
+$('#sp').innerHTML='<div class="goal h"><span>Indicator</span><span class="n">Baseline</span><span class="n">Current</span><span class="n">Target</span><span>Progress</span></div>'+SP.map(g=>{const raw=(g[4]-g[2])/(g[6]-g[2])*100,p=Math.max(0,Math.min(100,Math.round(raw))),neg=raw<0;return `<div class="goal"><b>${esc(g[0])}</b><span class="n">${fv(g[2],g[1])}<div class="note">${g[3]}</div></span><span class="n"><b>${fv(g[4],g[1])}</b><div class="note">${g[5]}</div></span><span class="n">${fv(g[6],g[1])}</span><div class="bar" style="grid-template-columns:minmax(0,1fr) 92px"><div class="track" style="height:12px"><i style="width:${p}%;${p>=50?'':'background:var(--mg)'}"></i></div><b style="${neg?'color:var(--mg)':''}">${neg?'Below baseline':p+'%'}</b></div></div>`}).join('');
 }
 </script>
 </body>
