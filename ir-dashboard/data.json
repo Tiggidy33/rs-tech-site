@@ -1,0 +1,655 @@
+{
+ "enrollment": [
+  {
+   "fall": 2018,
+   "undergraduate": 2359,
+   "ug_full_time": 2148,
+   "ug_part_time": 211,
+   "first_time": 480,
+   "graduate": 417
+  },
+  {
+   "fall": 2019,
+   "undergraduate": 2293,
+   "ug_full_time": 2059,
+   "ug_part_time": 234,
+   "first_time": 388,
+   "graduate": 331
+  },
+  {
+   "fall": 2020,
+   "undergraduate": 2794,
+   "ug_full_time": 2419,
+   "ug_part_time": 375,
+   "first_time": 1002,
+   "graduate": 285
+  },
+  {
+   "fall": 2021,
+   "undergraduate": 2666,
+   "ug_full_time": 2236,
+   "ug_part_time": 430,
+   "first_time": 756,
+   "graduate": 257
+  },
+  {
+   "fall": 2022,
+   "undergraduate": 2360,
+   "ug_full_time": 2081,
+   "ug_part_time": 279,
+   "first_time": 552,
+   "graduate": 245
+  },
+  {
+   "fall": 2023,
+   "undergraduate": 2558,
+   "ug_full_time": 2288,
+   "ug_part_time": 270,
+   "first_time": 728,
+   "graduate": 205
+  },
+  {
+   "fall": 2024,
+   "undergraduate": 2699,
+   "ug_full_time": 2433,
+   "ug_part_time": 266,
+   "first_time": 781,
+   "graduate": 198
+  }
+ ],
+ "demographics": [
+  {
+   "group": "Black or African American",
+   "count": 2490
+  },
+  {
+   "group": "Hispanic or Latino",
+   "count": 82
+  },
+  {
+   "group": "Two or more races",
+   "count": 72
+  },
+  {
+   "group": "White",
+   "count": 35
+  },
+  {
+   "group": "Asian",
+   "count": 6
+  },
+  {
+   "group": "Nonresident",
+   "count": 5
+  },
+  {
+   "group": "Unknown",
+   "count": 4
+  },
+  {
+   "group": "American Indian or Alaska Native",
+   "count": 3
+  },
+  {
+   "group": "Native Hawaiian or Pacific Islander",
+   "count": 2
+  }
+ ],
+ "retention": [
+  {
+   "cohort": 2017,
+   "rate": 75
+  },
+  {
+   "cohort": 2018,
+   "rate": 73
+  },
+  {
+   "cohort": 2019,
+   "rate": 73
+  },
+  {
+   "cohort": 2020,
+   "rate": 67
+  },
+  {
+   "cohort": 2021,
+   "rate": 67
+  },
+  {
+   "cohort": 2022,
+   "rate": 73
+  },
+  {
+   "cohort": 2023,
+   "rate": 79
+  }
+ ],
+ "graduation": [
+  {
+   "cohort": 2013,
+   "cohort_size": 515,
+   "completers": 180,
+   "rate": 35
+  },
+  {
+   "cohort": 2014,
+   "cohort_size": 217,
+   "completers": 94,
+   "rate": 43
+  },
+  {
+   "cohort": 2015,
+   "cohort_size": 410,
+   "completers": 184,
+   "rate": 45
+  },
+  {
+   "cohort": 2016,
+   "cohort_size": 494,
+   "completers": 225,
+   "rate": 46
+  },
+  {
+   "cohort": 2017,
+   "cohort_size": 509,
+   "completers": 230,
+   "rate": 45
+  },
+  {
+   "cohort": 2018,
+   "cohort_size": 467,
+   "completers": 192,
+   "rate": 41
+  }
+ ],
+ "admissions": [
+  {
+   "fall": 2018,
+   "applied": 3217,
+   "admitted": 1971,
+   "enrolled": 467
+  },
+  {
+   "fall": 2019,
+   "applied": 3059,
+   "admitted": 1585,
+   "enrolled": 382
+  },
+  {
+   "fall": 2020,
+   "applied": 5693,
+   "admitted": 4117,
+   "enrolled": 1002
+  },
+  {
+   "fall": 2021,
+   "applied": 5403,
+   "admitted": 3904,
+   "enrolled": 756
+  },
+  {
+   "fall": 2022,
+   "applied": 6247,
+   "admitted": 2692,
+   "enrolled": 552
+  },
+  {
+   "fall": 2023,
+   "applied": 5080,
+   "admitted": 3190,
+   "enrolled": 742
+  },
+  {
+   "fall": 2024,
+   "applied": 5201,
+   "admitted": 3426,
+   "enrolled": 781
+  }
+ ],
+ "degrees": [
+  {
+   "level": "Bachelor's",
+   "field": "Total",
+   "awards": 374
+  },
+  {
+   "level": "Master's",
+   "field": "Total",
+   "awards": 66
+  },
+  {
+   "level": "Bachelor's",
+   "field": "Agriculture",
+   "awards": 65
+  },
+  {
+   "level": "Bachelor's",
+   "field": "Psychology",
+   "awards": 55
+  },
+  {
+   "level": "Bachelor's",
+   "field": "Business",
+   "awards": 54
+  },
+  {
+   "level": "Bachelor's",
+   "field": "Biology",
+   "awards": 46
+  },
+  {
+   "level": "Bachelor's",
+   "field": "Criminal justice and homeland security",
+   "awards": 37
+  },
+  {
+   "level": "Master's",
+   "field": "Education",
+   "awards": 28
+  },
+  {
+   "level": "Master's",
+   "field": "Health professions",
+   "awards": 22
+  }
+ ],
+ "tuition": [
+  {
+   "level": "Undergraduate",
+   "in_state": 5392,
+   "out_of_state": 16114
+  },
+  {
+   "level": "Graduate",
+   "in_state": 6052,
+   "out_of_state": 17836
+  }
+ ],
+ "herd": [
+  {
+   "fiscal_year": 2014,
+   "total": 4547000,
+   "federal": 4249000,
+   "state_local": 0
+  },
+  {
+   "fiscal_year": 2016,
+   "total": 5138000,
+   "federal": 4844000,
+   "state_local": 0
+  },
+  {
+   "fiscal_year": 2017,
+   "total": 5374000,
+   "federal": 5068000,
+   "state_local": 0
+  },
+  {
+   "fiscal_year": 2018,
+   "total": 3916000,
+   "federal": "",
+   "state_local": ""
+  },
+  {
+   "fiscal_year": 2020,
+   "total": 4921000,
+   "federal": 4806000,
+   "state_local": 0
+  },
+  {
+   "fiscal_year": 2022,
+   "total": 9969000,
+   "federal": 7265000,
+   "state_local": 2704000
+  },
+  {
+   "fiscal_year": 2023,
+   "total": 15536000,
+   "federal": 7505000,
+   "state_local": 8031000
+  },
+  {
+   "fiscal_year": 2024,
+   "total": 11727000,
+   "federal": "",
+   "state_local": ""
+  }
+ ],
+ "finance": [
+  {
+   "section": "expense",
+   "label": "Institutional support",
+   "amount": 21866502
+  },
+  {
+   "section": "expense",
+   "label": "Auxiliary enterprises",
+   "amount": 16116273
+  },
+  {
+   "section": "expense",
+   "label": "Instruction",
+   "amount": 15047461
+  },
+  {
+   "section": "expense",
+   "label": "Academic support",
+   "amount": 13986912
+  },
+  {
+   "section": "expense",
+   "label": "Research",
+   "amount": 10147965
+  },
+  {
+   "section": "expense",
+   "label": "Other",
+   "amount": 10099582
+  },
+  {
+   "section": "expense",
+   "label": "Public service",
+   "amount": 7401769
+  },
+  {
+   "section": "expense",
+   "label": "Net grant aid to students",
+   "amount": 5482459
+  },
+  {
+   "section": "expense",
+   "label": "Student services",
+   "amount": 4816879
+  },
+  {
+   "section": "highlight",
+   "label": "state appropriations",
+   "amount": 31397766
+  },
+  {
+   "section": "highlight",
+   "label": "federal grants and contracts",
+   "amount": 44387868
+  },
+  {
+   "section": "highlight",
+   "label": "instruction spending per FTE student",
+   "amount": 5830
+  },
+  {
+   "section": "highlight",
+   "label": "endowment, end of year",
+   "amount": 13249095
+  }
+ ],
+ "salaries": [
+  {
+   "rank": "Professor",
+   "faculty": 34,
+   "average_salary": 83446
+  },
+  {
+   "rank": "Associate professor",
+   "faculty": 25,
+   "average_salary": 80104
+  },
+  {
+   "rank": "Assistant professor",
+   "faculty": 37,
+   "average_salary": 68492
+  },
+  {
+   "rank": "Lecturer",
+   "faculty": 5,
+   "average_salary": 64749
+  },
+  {
+   "rank": "No academic rank",
+   "faculty": 5,
+   "average_salary": 49793
+  },
+  {
+   "rank": "Instructor",
+   "faculty": 10,
+   "average_salary": 48079
+  },
+  {
+   "rank": "All ranks",
+   "faculty": 116,
+   "average_salary": 72651
+  }
+ ],
+ "library": [
+  {
+   "label": "items in the collection, physical and electronic",
+   "value": 701933
+  },
+  {
+   "label": "e-books",
+   "value": 298138
+  },
+  {
+   "label": "electronic databases",
+   "value": 301
+  },
+  {
+   "label": "library spending, up 28% on the prior year",
+   "value": "$599,831"
+  },
+  {
+   "label": "library staff, including 3 librarians",
+   "value": "6 FTE"
+  },
+  {
+   "label": "interlibrary loans provided",
+   "value": 149
+  }
+ ],
+ "outcomes": [
+  {
+   "group": "Full-time, transfer-in",
+   "rate": 52
+  },
+  {
+   "group": "Full-time, first-time",
+   "rate": 46
+  },
+  {
+   "group": "Part-time, transfer-in",
+   "rate": 46
+  },
+  {
+   "group": "Part-time, first-time",
+   "rate": 19
+  },
+  {
+   "group": "All entrants",
+   "rate": 47
+  }
+ ],
+ "alumni": [
+  {
+   "label": "median earnings, 10 years after entry",
+   "value": "$35,877"
+  },
+  {
+   "label": "middle half of earners (25th to 75th percentile)",
+   "value": "$21,851–$48,876"
+  },
+  {
+   "label": "former students working in the measured cohort",
+   "value": 1044
+  }
+ ],
+ "rankings": [
+  {
+   "rank": "#1",
+   "list": "Public HBCU in Georgia",
+   "note": "eighth straight year"
+  },
+  {
+   "rank": "#1",
+   "list": "Regional university in Georgia for social mobility",
+   "note": ""
+  },
+  {
+   "rank": "#3",
+   "list": "Top performers on social mobility, Regional Universities South",
+   "note": "up from #8"
+  },
+  {
+   "rank": "#24",
+   "list": "Top public schools, Regional Universities South",
+   "note": "up from #30"
+  },
+  {
+   "rank": "#28",
+   "list": "Historically Black Colleges and Universities",
+   "note": "up from #35"
+  },
+  {
+   "rank": "#50",
+   "list": "Regional Universities South, overall",
+   "note": "up from #62"
+  }
+ ],
+ "plan": [
+  {
+   "indicator": "First-year retention",
+   "unit": "%",
+   "baseline": 67,
+   "baseline_label": "Fall 2021 cohort",
+   "current": 79,
+   "current_label": "Fall 2023 cohort",
+   "target": 80
+  },
+  {
+   "indicator": "Six-year graduation rate",
+   "unit": "%",
+   "baseline": 45,
+   "baseline_label": "Fall 2017 cohort",
+   "current": 41,
+   "current_label": "Fall 2018 cohort",
+   "target": 50
+  },
+  {
+   "indicator": "Undergraduate enrollment",
+   "unit": "",
+   "baseline": 2360,
+   "baseline_label": "Fall 2022",
+   "current": 2699,
+   "current_label": "Fall 2024",
+   "target": 3000
+  },
+  {
+   "indicator": "Graduate enrollment",
+   "unit": "",
+   "baseline": 245,
+   "baseline_label": "Fall 2022",
+   "current": 198,
+   "current_label": "Fall 2024",
+   "target": 300
+  },
+  {
+   "indicator": "First-year applications",
+   "unit": "",
+   "baseline": 5080,
+   "baseline_label": "Fall 2023",
+   "current": 5201,
+   "current_label": "Fall 2024",
+   "target": 6000
+  },
+  {
+   "indicator": "Admissions yield",
+   "unit": "%",
+   "baseline": 23.3,
+   "baseline_label": "Fall 2023",
+   "current": 22.8,
+   "current_label": "Fall 2024",
+   "target": 28
+  }
+ ],
+ "settings": [
+  {
+   "key": "demographics_term",
+   "value": "Fall 2024"
+  },
+  {
+   "key": "degrees_note",
+   "value": "Degrees from the most recent IPEDS completions file available; largest fields shown."
+  },
+  {
+   "key": "tuition_year",
+   "value": "2023–24"
+  },
+  {
+   "key": "herd_source",
+   "value": "NSF NCSES Higher Education Research and Development Survey, HBCU tables."
+  },
+  {
+   "key": "herd_rank",
+   "value": "#17"
+  },
+  {
+   "key": "herd_rank_label",
+   "value": "among HBCUs in R&D, FY2023"
+  },
+  {
+   "key": "usnews_edition",
+   "value": "2026 edition"
+  },
+  {
+   "key": "usnews_note",
+   "value": "The 2027 edition (September 2026) lists FVSU tied for No. 29 among HBCUs, per the Atlanta Journal-Constitution."
+  },
+  {
+   "key": "usnews_source",
+   "value": "U.S. News & World Report, as published by FVSU on September 23, 2025."
+  },
+  {
+   "key": "finance_year",
+   "value": "2023"
+  },
+  {
+   "key": "salaries_source",
+   "value": "IPEDS, full-time instructional staff, 2023 file"
+  },
+  {
+   "key": "library_source",
+   "value": "IPEDS Academic Libraries component, 2023 file; prior-year comparison from the 2022 file."
+  },
+  {
+   "key": "outcomes_cohort",
+   "value": "Fall 2016 entrants"
+  },
+  {
+   "key": "outcomes_transfer_rate",
+   "value": "31"
+  },
+  {
+   "key": "outcomes_source",
+   "value": "IPEDS Outcome Measures, 2023 file."
+  },
+  {
+   "key": "alumni_note",
+   "value": "FVSU's alumni and advising surveys are internal. The federal College Scorecard is the public measure of alumni earnings; its latest institution-level figure covers students who entered in 2008."
+  },
+  {
+   "key": "alumni_source",
+   "value": "U.S. Department of Education College Scorecard, measured 2018."
+  },
+  {
+   "key": "grad_programs",
+   "value": "13"
+  },
+  {
+   "key": "data_note",
+   "value": "Fact book figures: IPEDS (National Center for Education Statistics), via the Urban Institute Education Data Portal."
+  }
+ ],
+ "_meta": {
+  "updated": "2026-12-11",
+  "updated_by": "initial public-records load"
+ }
+}
