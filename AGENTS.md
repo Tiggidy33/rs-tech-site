@@ -12,6 +12,7 @@ You are helping build a website for R & S Technologies.
 - Software and hardware support
 - User training
 - Microsoft 365 and Google Workspace help
+- Data portals and dashboards (added December 2026 at the owner's request: private sign-in dashboards, request tracking with email updates, user privileges). No prices.
 
 ## Rules
 - Use the PRD document as the source of truth.
