@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tyson Joseph | Institutional Research Portfolio</title>
-<meta name="description" content="Tyson Joseph's institutional research portfolio: a Fort Valley State University fact book built on public IPEDS data, plus working tools for data requests, accreditation readiness, outcomes assessment, reporting and strategic planning.">
+<meta name="description" content="Tyson Joseph's institutional research portfolio: a Fort Valley State University fact book and benchmarking section built on public IPEDS, NSF HERD, U.S. News, Peterson's and College Scorecard data, plus working tools for data requests, accreditation, assessment, reporting and strategic planning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,7 @@ header b{font-weight:800;white-space:nowrap}
 header nav{display:flex;gap:4px}header nav a{color:var(--ink);text-decoration:none;padding:10px 10px;border-radius:6px;font-weight:600;font-size:15px;white-space:nowrap}header nav a:hover{background:var(--sea)}
 </style>
 <header><div class="wrap"><b>Tyson Joseph</b><nav class="scroll">
-<a href="#fact-book">Fact book</a><a href="#requests">Data requests</a><a href="#accreditation">Accreditation</a><a href="#assessment">Assessment</a><a href="#reporting">Reporting</a><a href="#surveys">Surveys</a><a href="#planning">Strategic plan</a><a href="#contact">Contact</a></nav></div></header>
+<a href="#fact-book">Fact book</a><a href="#benchmarking">Benchmarking</a><a href="#requests">Data requests</a><a href="#accreditation">Accreditation</a><a href="#assessment">Assessment</a><a href="#reporting">Reporting</a><a href="#surveys">Surveys</a><a href="#planning">Strategic plan</a><a href="#contact">Contact</a></nav></div></header>
 
 <style>
 #hero{background:var(--sea)}
@@ -104,6 +104,63 @@ header nav{display:flex;gap:4px}header nav a{color:var(--ink);text-decoration:no
 <h3 style="margin-top:22px">Tuition and fees, 2023–24</h3>
 <table id="tu"></table>
 <p class="note">Degrees from the most recent IPEDS completions file available; largest fields shown. Tuition is full-time, academic year.</p></div>
+</div>
+</div></section>
+
+<style>
+#benchmarking .lead{max-width:72ch}
+.cov td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--br) 18%,var(--card))}
+.tag.int{background:color-mix(in srgb,var(--mg) 14%,var(--card))}
+.rk{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.rk strong{font-size:30px;font-weight:800;line-height:1}.rk em{font-style:normal;font-size:13px;color:var(--br);display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0}
+.tile{border:1px solid var(--line);border-radius:8px;padding:12px}.tile strong{display:block;font-size:26px;font-weight:800;line-height:1.1}.tile span{font-size:13px;color:var(--mute)}
+#herd{width:100%;height:270px;display:block}
+.wide .bar{grid-template-columns:minmax(110px,200px) minmax(0,1fr) 70px}
+.src{font-size:13px;color:var(--mute);margin-top:10px}.src a{color:var(--mute)}
+</style>
+<section class="band" id="benchmarking"><div class="wrap">
+<h2>Reporting and benchmarking: R&amp;D spending has more than doubled since FY2020</h2>
+<p class="mute lead">The public side of each external report the office produces, pulled for Fort Valley State: federal surveys, rankings and outcome data used by students, parents and outside organizations.</p>
+<div class="panel"><h3>What each report makes public</h3>
+<table class="stack cov" id="cov"></table></div>
+<div class="two" style="margin-top:clamp(20px,3vw,40px)">
+<div class="panel"><h3>NSF HERD: research and development expenditures</h3>
+<svg id="herd" role="img" aria-label="FVSU R&amp;D expenditures by fiscal year"></svg>
+<div class="tiles" id="herdt"></div>
+<p class="src">NSF NCSES Higher Education Research and Development Survey, HBCU tables, FY2014–FY2024. FY2015, FY2019 and FY2021 not shown.</p></div>
+<div class="panel"><h3>U.S. News Best Colleges, 2026 edition</h3>
+<div id="usn"></div>
+<p class="note">The 2027 edition (September 2026) lists FVSU tied for No. 29 among HBCUs, per the Atlanta Journal-Constitution.</p>
+<p class="src">U.S. News &amp; World Report, as published by FVSU on September 23, 2025.</p></div>
+</div>
+<div class="two" style="margin-top:clamp(20px,3vw,40px)">
+<div class="panel wide"><h3>IPEDS Finance: <span id="fint"></span></h3>
+<div class="bars" id="fin"></div>
+<div class="tiles" id="fint2" style="grid-template-columns:repeat(auto-fit,minmax(118px,1fr))"></div>
+<p class="src">IPEDS Finance, fiscal year 2023 (GASB reporting).</p></div>
+<div class="panel wide"><h3>IPEDS Human Resources: average faculty salary by rank</h3>
+<div class="bars" id="sal"></div>
+<p class="src">IPEDS, full-time instructional staff, 2023 file; <span id="saln"></span>.</p></div>
+</div>
+<div class="two" style="margin-top:clamp(20px,3vw,40px)">
+<div class="panel"><h3>Annual library survey: IPEDS Academic Libraries</h3>
+<div class="tiles" id="lib"></div>
+<p class="src">IPEDS Academic Libraries component, 2023 file; prior-year comparison from the 2022 file.</p></div>
+<div class="panel wide"><h3>IPEDS Outcome Measures: degree within 8 years, Fall 2016 entrants</h3>
+<div class="bars" id="om"></div>
+<p class="note">Outcome Measures count transfer-in and part-time students, which the federal graduation rate leaves out. A further 31% of all entrants transferred to another institution.</p>
+<p class="src">IPEDS Outcome Measures, 2023 file.</p></div>
+</div>
+<div class="two" style="margin-top:clamp(20px,3vw,40px)">
+<div class="panel"><h3>Alumni outcomes: earnings 10 years after entry</h3>
+<div class="tiles" id="alum"></div>
+<p class="note">FVSU's alumni and advising surveys are internal. The federal College Scorecard is the public measure of alumni earnings; its latest institution-level figure covers students who entered in 2008.</p>
+<p class="src">U.S. Department of Education College Scorecard, measured 2018.</p></div>
+<div class="panel"><h3>Peterson's Graduate Schools Survey: graduate profile</h3>
+<div id="pet"></div>
+<p class="src">Peterson's profile of the College of Graduate Studies and Extended Education; program count and enrollment from IPEDS.</p></div>
 </div>
 </div></section>
 
@@ -232,7 +289,7 @@ footer a{color:var(--bg);font-weight:600;text-underline-offset:3px}
 <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/tyson-j-916b02170/" rel="noopener">linkedin.com/in/tyson-j-916b02170</a></div>
 </div>
 <p><b>Tyson Joseph</b> — institutional research, planning and effectiveness portfolio.</p>
-<p style="opacity:.8;font-size:14px">Designed and built by Tyson Joseph as an independent portfolio; not affiliated with or endorsed by Fort Valley State University. Fact book figures are public IPEDS data from the National Center for Education Statistics, retrieved through the Urban Institute Education Data Portal. The data request, accreditation, assessment and survey tools use sample entries.</p>
+<p style="opacity:.8;font-size:14px">Designed and built by Tyson Joseph as an independent portfolio; not affiliated with or endorsed by Fort Valley State University. Fact book and benchmarking figures are public records: IPEDS and College Scorecard data (U.S. Department of Education, via the Urban Institute Education Data Portal), the NSF HERD Survey, U.S. News &amp; World Report and Peterson's. The data request, accreditation, assessment and survey tools use sample entries.</p>
 </div></footer>
 
 <script>
@@ -289,6 +346,32 @@ $('#tu').innerHTML='<thead><tr><th>Level</th><th class="n">In-state</th><th clas
 const copy=(btn,txt)=>{navigator.clipboard.writeText(txt).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy CSV',1500)}).catch(()=>{btn.textContent='Copy blocked'})};
 $('#cp1').addEventListener('click',e=>copy(e.target,['Level,'+Y.join(','),...ROWS.map(([n,k])=>`"${n.trim()}",`+E[k].join(','))].join('\n')));
 $('#cp2').addEventListener('click',e=>copy(e.target,['Fall,Applied,Admitted,Admit rate,Enrolled,Yield',...ADM.map(a=>`${a[0]},${a[1]},${a[2]},${pct(a[2],a[1])}%,${a[3]},${pct(a[3],a[2])}%`)].join('\n')));
+
+// Reporting and benchmarking (public records)
+const COV=[['IPEDS','Enrollment, admissions, retention, graduation, completions, finance, salaries, libraries, outcome measures','Fact book and this section','Public'],['NSF HERD Survey','R&D expenditures by year, funding source and field','R&D chart','Public'],['U.S. News reporting','Published rankings built from the institution\'s survey responses','Rankings panel','Public'],["Peterson's GSS",'Graduate school profile: degrees and student support',"Graduate profile",'Public'],['Annual library survey','IPEDS Academic Libraries: collections, circulation, staff, spending','Library panel','Public'],['Faculty and student surveys','Results are internal to the university','Sample survey tool below','Internal'],['Alumni and advising surveys','Internal; College Scorecard earnings are the public alumni measure','Alumni outcomes panel','Internal']];
+$('#cov').innerHTML='<thead><tr><th>Report</th><th>What is public</th><th>Shown here</th><th>Data</th></tr></thead><tbody>'+COV.map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td><span class="tag${c[3]==='Internal'?' int':''}">${c[3]}</span></td></tr>`).join('')+'</tbody>';
+const HERD=[[2014,4547],[2016,5138],[2017,5374],[2018,3916],[2020,4921],[2022,9969],[2023,15536],[2024,11727]];
+const mm=k=>'$'+(k/1000).toFixed(1)+'M';
+function drawHerd(){const svg=$('#herd'),w=svg.clientWidth||600,h=270,L=12,R=12,T=24,B=30,mx=16000,slot=(w-L-R)/11,bw=Math.min(40,slot*.62);const x=y=>L+(y-2014)*slot+(slot-bw)/2,y=v=>T+(h-T-B)*(1-v/mx);let g=`<line x1="${L}" x2="${w-R}" y1="${h-B}" y2="${h-B}" stroke="var(--line)"/>`;for(let yr=2014;yr<=2024;yr++){const d=HERD.find(r=>r[0]===yr);g+=`<text x="${x(yr)+bw/2}" y="${h-10}" text-anchor="middle" font-size="12" fill="var(--mute)">${w<500?"'"+String(yr).slice(2):yr}</text>`;if(d){const hi=d[1]===Math.max(...HERD.map(r=>r[1]));g+=`<rect x="${x(yr)}" y="${y(d[1])}" width="${bw}" height="${h-B-y(d[1])}" rx="3" fill="${hi?'var(--mg)':'var(--br)'}"><title>FY${yr}: ${mm(d[1])}</title></rect><text x="${x(yr)+bw/2}" y="${y(d[1])-6}" text-anchor="middle" font-size="${w<500?10:12}" font-weight="${hi?800:600}" fill="var(--ink)">${mm(d[1])}</text>`}}svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=g}
+const ro2=new ResizeObserver(drawHerd);ro2.observe($('#herd'));drawHerd();
+$('#herdt').innerHTML=[['#17','among HBCUs in R&D, FY2023'],['52%','FY2023 R&D funded by state and local government'],['99%','FY2023 R&D in life sciences, incl. agriculture']].map(t=>`<div class="tile"><strong>${t[0]}</strong><span>${t[1]}</span></div>`).join('');
+const USN=[['#1','Public HBCU in Georgia','eighth straight year'],['#1','Regional university in Georgia for social mobility',''],['#3','Top performers on social mobility, Regional Universities South','up from #8'],['#24','Top public schools, Regional Universities South','up from #30'],['#28','Historically Black Colleges and Universities','up from #35'],['#50','Regional Universities South, overall','up from #62']];
+$('#usn').innerHTML=USN.map(u=>`<div class="rk"><strong>${u[0]}</strong><span>${esc(u[1])}${u[2]?`<em>${esc(u[2])}</em>`:''}</span></div>`).join('');
+const FIN=[['Institutional support',21866502],['Auxiliary enterprises',16116273],['Instruction',15047461],['Academic support',13986912],['Research',10147965],['Other',10099582],['Public service',7401769],['Net grant aid to students',5482459],['Student services',4816879]];
+const ftot=FIN.reduce((s,f)=>s+f[1],0),fmx=FIN[0][1],FTE=2581;
+$('#fint').textContent=`${mm(ftot/1000)} in expenses, fiscal year 2023`;
+$('#fin').innerHTML=FIN.map(f=>`<div class="bar"><span>${esc(f[0])}</span><i style="width:${f[1]/fmx*100}%;${f[0]==='Instruction'||f[0]==='Research'?'background:var(--mg)':''}"></i><b>${mm(f[1]/1000)}</b></div>`).join('');
+$('#fint2').innerHTML=[[mm(31397766/1000),'state appropriations'],[mm(44387868/1000),'federal grants and contracts'],['$'+fmt(Math.round(15047461/FTE)),'instruction spending per FTE student'],[mm(13249095/1000),'endowment, end of year']].map(t=>`<div class="tile"><strong>${t[0]}</strong><span>${t[1]}</span></div>`).join('');
+const SAL=[['Professor',34,83446],['Associate professor',25,80104],['Assistant professor',37,68492],['Lecturer',5,64749],['No academic rank',5,49793],['Instructor',10,48079]];
+const smx=SAL[0][2],sn=SAL.reduce((s,r)=>s+r[1],0);
+$('#sal').innerHTML=SAL.map(s=>`<div class="bar"><span>${esc(s[0])} <span class="note">(${s[1]})</span></span><i style="width:${s[2]/smx*100}%"></i><b>$${(s[2]/1000).toFixed(1)}K</b></div>`).join('')+`<div class="bar"><span><b>All ranks</b> <span class="note">(${sn})</span></span><i style="width:${72651/smx*100}%;background:var(--mg)"></i><b>$72.7K</b></div>`;
+$('#saln').textContent=`${sn} faculty`;
+const L23={coll:701933,eb:298138,db:301,exp:599831,exp22:467227,staff:6,lib:3,ill:149,circ:3642};
+$('#lib').innerHTML=[[fmt(L23.coll),'items in the collection, physical and electronic'],[fmt(L23.eb),'e-books'],[fmt(L23.db),'electronic databases'],['$'+fmt(L23.exp),`library spending, up ${Math.round((L23.exp/L23.exp22-1)*100)}% on the prior year`],[`${L23.staff} FTE`,`library staff, including ${L23.lib} librarians`],[fmt(L23.ill),'interlibrary loans provided']].map(t=>`<div class="tile"><strong>${t[0]}</strong><span>${t[1]}</span></div>`).join('');
+const OM=[['Full-time, transfer-in',52],['Full-time, first-time',46],['Part-time, transfer-in',46],['Part-time, first-time',19],['All entrants',47]];
+$('#om').innerHTML=OM.map(o=>`<div class="bar"><span>${esc(o[0])}</span><i style="width:${o[1]}%;${o[0]==='All entrants'?'background:var(--mg)':''}"></i><b>${o[1]}%</b></div>`).join('');
+$('#alum').innerHTML=[['$'+fmt(35877),'median earnings, 10 years after entry'],['$'+fmt(21851)+'–$'+fmt(48876),'middle half of earners (25th to 75th percentile)'],[fmt(1044),'former students working in the measured cohort']].map(t=>`<div class="tile"><strong>${t[0]}</strong><span>${t[1]}</span></div>`).join('');
+$('#pet').innerHTML=`<div class="tiles"><div class="tile"><strong>13</strong><span>master's programs</span></div><div class="tile"><strong>${fmt(E.gr.at(-1))}</strong><span>graduate students, Fall 2024</span></div></div><p><b>Degrees listed:</b> Master of Science (MS), Master of Public Health (MPH).</p><p><b>Financial support:</b> graduate assistantships, Federal Work-Study, and support for part-time students.</p>`;
 
 // Data requests
 const today=new Date();const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
