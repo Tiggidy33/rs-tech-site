@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IR Admin Portal</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5eAkXspuTwgx/3AYMHOVInBoilesX2FGSRSWMfASWT0=' 'sha256-zsvyQ9rhmBshw7yxzv352S23P16MqmOSzY0wZptaUD0=' 'sha256-eVpNuaGTNbMOfQAz4cplT7ejtPV/Lo3iTKaV3QoR5Tc=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fc,#0a1630);--card:light-dark(#fff,#10203f);--ink:light-dark(#0f2347,#e8eef9);--mute:light-dark(#4a5a75,#a3b3cc);--line:light-dark(#d5ddea,#25395f);--blue:#205097;--gold:#f2c442;--ok:light-dark(#1d7a3e,#6fd394);--bad:light-dark(#b42318,#ff8a80);--warn:light-dark(#8a6400,#f2c442)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+header{background:var(--blue);color:#fff;border-bottom:4px solid var(--gold);padding:18px max(4vw,16px)}
+header h1{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.1}header p{margin:4px 0 0;color:#d6e1f3;font-size:14px}
+main{max-width:1180px;margin:auto;padding:20px max(4vw,16px) 60px;display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2vw,22px)}
+h2{font-size:21px;margin:0 0 6px}h2 small{font-weight:600;color:var(--mute);font-size:14px;margin-left:8px}
+p{margin:6px 0;max-width:75ch}.mute{color:var(--mute)}.note{font-size:13px;color:var(--mute)}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 16px;border-radius:6px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:600;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border-color:var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+select,input[type=text],input[type=password]{min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.status{display:flex;gap:10px;align-items:center;font-weight:600}.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600;font-size:13px}
+.scroll{overflow-x:auto}
+#drop{border:3px dashed var(--blue);border-radius:12px;padding:38px 16px;text-align:center;cursor:pointer;background:color-mix(in srgb,var(--blue) 6%,var(--card))}
+#drop.over{background:color-mix(in srgb,var(--gold) 25%,var(--card));border-color:var(--gold)}
+#drop strong{display:block;font-size:22px}
+.item{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
+.item h3{margin:0;font-size:17px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px}.pill.ok{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}.pill.bad{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}.pill.warn{background:color-mix(in srgb,var(--gold) 25%,var(--card));color:var(--warn)}
+.msgs{margin:8px 0;padding-left:18px;font-size:14px}.msgs li.bad{color:var(--bad)}.msgs li.warn{color:var(--warn)}
+td.new{background:color-mix(in srgb,var(--ok) 14%,transparent)}td.chg{background:color-mix(in srgb,var(--gold) 28%,transparent);font-weight:700}tr.gone td{text-decoration:line-through;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+#log{font-size:14px;font-weight:600;min-height:1.5em}#log.ok{color:var(--ok)}#log.bad{color:var(--bad)}
+details summary{cursor:pointer;font-weight:600}
+code{font-size:13px;background:color-mix(in srgb,var(--blue) 10%,transparent);padding:1px 5px;border-radius:4px}
+.tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.tabs button{background:transparent;border-color:#d6e1f3;color:#fff;min-height:40px}.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#0f2347}
+.who{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px;color:#d6e1f3}.who button{min-height:34px;padding:0 12px;background:transparent;border-color:#d6e1f3;color:#fff}
+#gate{max-width:440px;margin:40px auto}#gate input{margin:4px 0 10px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:4px 0 12px}.stats strong{display:block;font-size:30px;font-weight:800;line-height:1}.stats span{font-size:13px;color:var(--mute)}
+#rq tbody tr{cursor:pointer}#rq tbody tr:hover td{background:color-mix(in srgb,var(--blue) 7%,transparent)}#rq tbody tr.sel td{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.st{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;background:color-mix(in srgb,var(--blue) 14%,var(--card))}.st.New{background:color-mix(in srgb,var(--gold) 40%,var(--card))}.st.Delivered,.st.Closed{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}
+.late{color:var(--bad);font-weight:700}
+textarea,input[type=email]{font:inherit;font-size:16px;color:var(--ink);width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--card)}input[type=email]{min-height:44px}
+.hist{list-style:none;padding:0;margin:8px 0;font-size:14px}.hist li{border-left:3px solid var(--line);padding:2px 0 8px 12px}.hist li b{display:block}
+dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:14px;margin:8px 0}dl.kv dt{color:var(--mute)}dl.kv dd{margin:0}
+.perms{display:flex;flex-wrap:wrap;gap:6px 16px}.perms label{display:flex;gap:6px;align-items:center;font-size:14px}.perms input{width:18px;min-height:18px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>IR Admin Portal</h1><p>Private. Manages the numbers, data requests and users for randstechnology.tech/ir-dashboard.</p>
+<div class="who" id="who" hidden><span>Signed in as <b id="whoname"></b> <span id="whorole"></span></span><button id="signout">Sign out</button></div>
+<div class="tabs" role="tablist" id="tabs" hidden>
+<button role="tab" data-pane="pane-data" aria-selected="true">Website data</button>
+<button role="tab" data-pane="pane-req" data-perm="requests.view" aria-selected="false">Data requests <span id="t-new"></span></button>
+<button role="tab" data-pane="pane-users" data-perm="users.manage" aria-selected="false">Users</button>
+<button role="tab" data-pane="pane-audit" data-perm="users.manage" aria-selected="false">Activity</button>
+</div></header>
+
+<main id="gate">
+<section class="card">
+<h2>Sign in</h2>
+<p class="mute" id="g1t">Enter your email. If it has access, we'll send a 6-digit code.</p>
+<form id="g1"><label class="note" for="gemail">Email</label><input type="email" id="gemail" required autocomplete="email" maxlength="254"><button type="submit" id="g1b">Email me a code</button></form>
+<form id="g2" hidden><label class="note" for="gcode">6-digit code</label><input type="text" id="gcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required><div class="row"><button type="submit" id="g2b">Sign in</button><button type="button" class="alt" id="gback">Use a different email</button></div></form>
+<p id="glog" role="status" style="font-weight:600;min-height:1.5em"></p>
+<details id="gsrv" hidden><summary class="note">Server address</summary><input type="text" id="gurl" value="https://rs-tech-api.vercel.app" autocomplete="off"></details>
+</section>
+</main>
+
+<main id="pane-req" hidden>
+<section class="card">
+<h2>Data request queue <small id="rqwhen"></small></h2>
+<div class="status"><span class="dot" id="rdot"></span><span id="rtext">Loading…</span></div>
+<div class="stats"><div><strong id="r1">–</strong><span>Open</span></div><div><strong id="r2">–</strong><span>Due within 7 days</span></div><div><strong id="r3">–</strong><span>Overdue</span></div><div><strong id="r4">–</strong><span>Delivered or closed</span></div></div>
+<div class="row"><label class="note" for="rf">Show</label><select id="rf" style="width:auto"><option value="open">Open requests</option><option value="">All requests</option></select>
+<input type="text" id="rs" placeholder="Search name, office, email or topic" style="flex:1 1 220px;width:auto">
+<button class="alt" id="rref">Refresh</button></div>
+<div class="scroll" style="margin-top:10px"><table id="rq"></table></div>
+</section>
+<section class="card" id="rdet" hidden></section>
+</main>
+
+<main id="pane-users" hidden>
+<section class="card">
+<h2>Add a user</h2>
+<p class="note">They sign in with a code sent to this email. Privileges apply the moment you save, and removing someone signs them out on their next click.</p>
+<form id="uadd" class="grid2" style="align-items:end">
+<div><label class="note" for="uemail">Email</label><input type="email" id="uemail" required maxlength="254"></div>
+<div><label class="note" for="uname">Name</label><input type="text" id="uname" maxlength="80"></div>
+<div style="grid-column:1/-1"><div class="perms" id="uperms"></div></div>
+<div><button type="submit">Add user</button></div>
+</form>
+<p id="ulog2" role="status" style="font-weight:600;min-height:1.5em"></p>
+</section>
+<section class="card">
+<h2>Users <small id="ucount"></small></h2>
+<div class="scroll"><table id="ut"></table></div>
+<p class="note">The owner account (<span id="owners"></span>) always has every privilege and can't be changed here. Only the owner can give or take away "Manage users".</p>
+</section>
+</main>
+
+<main id="pane-audit" hidden>
+<section class="card">
+<h2>Activity <small>last 200 actions</small></h2>
+<div class="row"><button class="alt" id="aref">Refresh</button></div>
+<div class="scroll" style="margin-top:10px"><table id="at"></table></div>
+</section>
+</main>
+
+<main id="pane-data" hidden>
+
+<section class="card">
+<h2>Current website data</h2>
+<div class="status"><span class="dot" id="sdot"></span><span id="stext">Loading the live data file…</span></div>
+<div class="scroll"><table id="cur"></table></div>
+<div class="row" style="margin-top:12px">
+<button id="xlsx">Download all data as Excel</button>
+<select id="csvsel" aria-label="Dataset to download as CSV" style="width:auto"></select>
+<button class="alt" id="csv">Download as CSV</button>
+<button class="alt" id="reload">Reload from website</button>
+</div>
+<p class="note">Easiest workflow: download the Excel workbook, change the numbers in the sheet you need (keep the column headers), save, and drop it below. Each sheet name matches a dataset.</p>
+</section>
+
+<section class="card">
+<h2>1. Drop updated files</h2>
+<div id="drop" tabindex="0" role="button" aria-label="Drop CSV or Excel files here, or press Enter to choose files"><strong>Drop CSV or Excel files here</strong><span class="mute">or click to choose · .csv, .xlsx, .xls · one dataset per file or per sheet</span></div>
+<input type="file" id="pick" accept=".csv,.xlsx,.xls" multiple hidden>
+<p class="note">Only summary (aggregate) numbers belong here. Files with student-level fields such as names, IDs, emails or birth dates are refused, because the website is public.</p>
+<div id="items"></div>
+</section>
+
+<section class="card">
+<h2>2. Publish <small id="pendn">no changes yet</small></h2>
+<div class="grid2">
+<div>
+<label for="msg" class="note">Change note (saved with the update)</label>
+<input type="text" id="msg" placeholder="e.g. Fall 2025 census enrollment from Registrar">
+<div class="row" style="margin-top:12px">
+<button id="pub" disabled>Publish to website</button>
+<button class="alt" id="dl" disabled>Download data.json instead</button>
+</div>
+<p id="log" role="status"></p>
+</div>
+<div>
+<p class="note" id="pubwho">Publishing goes through your request server, which holds the GitHub key. Nobody needs a GitHub key in this page.</p>
+<p class="note">Every publish is a separate commit, recorded with your name, so any update can be rolled back from the repository's history on GitHub.</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<details><summary>Dataset reference: file names and columns</summary>
+<div class="scroll"><table id="ref"></table></div>
+<p class="note">Rates are percents (79, not 0.79). Money is whole dollars. Rows are matched on the first column, so an existing year is updated and a new year is added. Rows you leave out of a file are removed only if you tick "Replace the whole dataset".</p>
+</details>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" integrity="sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+// ---- Sign-in, privileges and tabs ----
+if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(e){}document.documentElement.style.display='none'}
+{
+const $=q=>document.querySelector(q);
+const SS=(()=>{try{return window.sessionStorage}catch(e){return null}})(),LS=(()=>{try{return window.localStorage}catch(e){return null}})();
+const hosted=location.protocol!=='file:';
+const API_HOST=/\.vercel\.app$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://rs-tech-api.vercel.app';
+if(!hosted){$('#gsrv').hidden=false;try{const u=LS?.getItem('irdm-api');if(u)$('#gurl').value=u}catch(e){}}
+const IR=window.IR={user:null,token:null,perms:{}};
+IR.base=()=>hosted?API_HOST:$('#gurl').value.trim().replace(/\/+$/,'');
+IR.can=p=>!!IR.user?.perms?.includes(p);
+IR.api=async(path,method='GET',body)=>{
+ let r;try{r=await fetch(IR.base()+path,{method,headers:{Authorization:'Bearer '+(IR.token||''),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'})}
+ catch(e){throw new Error('Could not reach the server. Check your connection.')}
+ const j=await r.json().catch(()=>({}));
+ if(r.status===401&&IR.token){IR.end('Your session ended. Please sign in again.');throw new Error('Please sign in again.')}
+ if(!r.ok)throw new Error(j.message||('Server error '+r.status));return j};
+const glog=(t,ok)=>{$('#glog').textContent=t;$('#glog').className=ok===false?'bad':ok?'ok':''};
+const panes=['gate','pane-data','pane-req','pane-users','pane-audit'];
+IR.show=id=>{panes.forEach(p=>$('#'+p).hidden=p!==id);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.pane===id));document.dispatchEvent(new CustomEvent('ir-pane',{detail:id}))};
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>IR.show(b.dataset.pane));
+IR.start=(user)=>{IR.user=user;$('#whoname').textContent=user.name||user.email;$('#whorole').textContent=user.owner?'(owner)':'';$('#who').hidden=false;$('#tabs').hidden=false;
+ document.querySelectorAll('#tabs button[data-perm]').forEach(b=>b.hidden=!IR.can(b.dataset.perm));
+ $('#pubwho').textContent=IR.can('data.publish')?`Publishing goes through your request server, which holds the GitHub key. Each publish is recorded as ${user.email}.`:"You can review and download data, but publishing needs the Publish website data privilege.";
+ IR.show('pane-data');document.dispatchEvent(new CustomEvent('ir-ready'))};
+IR.end=(msg)=>{IR.user=null;IR.token=null;try{SS?.removeItem('irdm-session')}catch(e){}$('#who').hidden=true;$('#tabs').hidden=true;$('#g1').hidden=false;$('#g2').hidden=true;IR.show('gate');glog(msg||'',msg?false:null)};
+$('#signout').onclick=async()=>{try{await IR.api('/api/admin?a=logout','POST')}catch(e){}IR.end('Signed out.')};
+let EM='';
+$('#g1').onsubmit=async e=>{e.preventDefault();EM=$('#gemail').value.trim().toLowerCase();if(!hosted)try{LS?.setItem('irdm-api',IR.base())}catch(e){}
+ $('#g1b').disabled=true;glog('Sending…');
+ try{const j=await IR.api('/api/admin?a=login','POST',{email:EM});glog(j.message,true);$('#g1').hidden=true;$('#g2').hidden=false;$('#gcode').value='';$('#gcode').focus()}
+ catch(err){glog(err.message,false)}finally{$('#g1b').disabled=false}};
+$('#gback').onclick=()=>{$('#g2').hidden=true;$('#g1').hidden=false;glog('')};
+$('#g2').onsubmit=async e=>{e.preventDefault();$('#g2b').disabled=true;glog('Checking…');
+ try{const j=await IR.api('/api/admin?a=verify','POST',{email:EM,code:$('#gcode').value.trim()});IR.token=j.token;IR.perms=j.perms;try{SS?.setItem('irdm-session',j.token)}catch(e){}glog('');IR.start(j.user)}
+ catch(err){glog(err.message,false)}finally{$('#g2b').disabled=false}};
+(async()=>{const t=SS?.getItem('irdm-session');if(!t){IR.show('gate');return}IR.token=t;
+ try{const j=await IR.api('/api/admin?a=me');IR.perms=j.perms;IR.start(j.user)}catch(e){IR.end()}})();
+}
+</script>
+
+<script>
+{
+const REPO='Tiggidy33/rs-tech-site',PATH='ir-dashboard/data.json',BRANCH='main';
+const RAW=`https://raw.githubusercontent.com/${REPO}/${BRANCH}/${PATH}`,API=`https://api.github.com/repos/${REPO}/contents/${PATH}`;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>typeof n==='number'?n.toLocaleString('en-US'):String(n??'');
+const YEARS=new Set(['fall','cohort','fiscal_year']);const cell=(c,v)=>YEARS.has(c)?String(v??''):fmt(v);
+const SCHEMA={
+ enrollment:{t:'Fall enrollment',key:'fall',cols:{fall:'int',undergraduate:'int',ug_full_time:'int',ug_part_time:'int',first_time:'int',graduate:'int'}},
+ demographics:{t:'Undergraduates by race/ethnicity',key:'group',cols:{group:'text',count:'int'}},
+ retention:{t:'First-year retention',key:'cohort',cols:{cohort:'int',rate:'pct'}},
+ graduation:{t:'Six-year graduation',key:'cohort',cols:{cohort:'int',cohort_size:'int',completers:'int',rate:'pct'}},
+ admissions:{t:'Admissions funnel',key:'fall',cols:{fall:'int',applied:'int',admitted:'int',enrolled:'int'}},
+ degrees:{t:'Degrees awarded',key:['level','field'],cols:{level:'text',field:'text',awards:'int'}},
+ tuition:{t:'Tuition and fees',key:'level',cols:{level:'text',in_state:'num',out_of_state:'num'}},
+ herd:{t:'NSF HERD R&D spending',key:'fiscal_year',cols:{fiscal_year:'int',total:'num',federal:'num?',state_local:'num?'}},
+ finance:{t:'IPEDS Finance',key:['section','label'],cols:{section:'text',label:'text',amount:'num'}},
+ salaries:{t:'Faculty salaries',key:'rank',cols:{rank:'text',faculty:'int',average_salary:'num'}},
+ library:{t:'Library survey',key:'label',cols:{label:'text',value:'any'}},
+ outcomes:{t:'Outcome Measures',key:'group',cols:{group:'text',rate:'pct'}},
+ alumni:{t:'Alumni outcomes',key:'label',cols:{label:'text',value:'any'}},
+ rankings:{t:'U.S. News rankings',key:'list',cols:{rank:'text',list:'text',note:'text?'}},
+ plan:{t:'Strategic plan',key:'indicator',cols:{indicator:'text',unit:'text?',baseline:'num',baseline_label:'text',current:'num',current_label:'text',target:'num'}},
+ settings:{t:'Labels and notes',key:'key',cols:{key:'text',value:'any'}}
+};
+const BLOCK=/(^|_)(student_?id|ssn|social|name|first_?name|last_?name|email|e_?mail|dob|birth|address|phone|banner_?id|gpa_individual)($|_)/i;
+let LIVE=null,LIVESHA=null,ITEMS=[],uid=0;
+const norm=h=>String(h??'').trim().toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+const keyOf=(ds,r)=>{const k=SCHEMA[ds].key;return Array.isArray(k)?k.map(c=>String(r[c]).trim().toLowerCase()).join('|'):String(r[k]).trim().toLowerCase()};
+
+function status(ok,text){$('#sdot').className='dot '+(ok?'ok':'bad');$('#stext').textContent=text}
+async function loadLive(){
+ status(null,'Loading the live data file…');
+ try{const r=await fetch(RAW+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);LIVE=await r.json();
+  status(true,`Connected. Live data last updated ${LIVE._meta?.updated||'unknown'}${LIVE._meta?.updated_by?' — '+LIVE._meta.updated_by:''}.`);}
+ catch(e){LIVE=null;status(false,'Could not reach the live data file. Check your internet connection and use Reload.');}
+ renderCur();revalidate();
+}
+function latest(ds,rows){if(!rows?.length)return '—';const k=SCHEMA[ds].key;if(typeof k==='string'&&SCHEMA[ds].cols[k]==='int'){const m=Math.max(...rows.map(r=>+r[k]));return String(m)}return rows.length+' rows'}
+function renderCur(){
+ const ds=Object.keys(SCHEMA);
+ $('#cur').innerHTML='<thead><tr><th>Dataset</th><th>File / sheet name</th><th>Rows</th><th>Latest</th></tr></thead><tbody>'+ds.map(d=>`<tr><td>${esc(SCHEMA[d].t)}</td><td><code>${d}</code></td><td>${LIVE?(LIVE[d]||[]).length:'—'}</td><td>${LIVE?esc(latest(d,LIVE[d])):'—'}</td></tr>`).join('')+'</tbody>';
+ $('#csvsel').innerHTML=ds.map(d=>`<option value="${d}">${esc(SCHEMA[d].t)}</option>`).join('');
+ $('#ref').innerHTML='<thead><tr><th>Name</th><th>Columns (first one identifies the row)</th></tr></thead><tbody>'+ds.map(d=>`<tr><td><code>${d}</code></td><td>${Object.entries(SCHEMA[d].cols).map(([c,t])=>`<code>${c}</code>${t.endsWith('?')?' (optional)':''}`).join(', ')}</td></tr>`).join('')+'</tbody>';
+}
+function save(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function sheetRows(ds){const cols=Object.keys(SCHEMA[ds].cols);return (LIVE?.[ds]||[]).map(r=>Object.fromEntries(cols.map(c=>[c,r[c]??''])))}
+$('#xlsx').onclick=()=>{if(!window.XLSX){alertLog('The Excel library did not load. Check your internet connection.',false);return}const wb=XLSX.utils.book_new();for(const d of Object.keys(SCHEMA)){const ws=XLSX.utils.json_to_sheet(sheetRows(d),{header:Object.keys(SCHEMA[d].cols)});XLSX.utils.book_append_sheet(wb,ws,d)}XLSX.writeFile(wb,`ir-dashboard-data-${new Date().toISOString().slice(0,10)}.xlsx`)};
+$('#csv').onclick=()=>{const d=$('#csvsel').value,cols=Object.keys(SCHEMA[d].cols);const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};save(`${d}.csv`,new Blob([[cols.join(','),...sheetRows(d).map(r=>cols.map(c=>q(r[c])).join(','))].join('\n')],{type:'text/csv'}))};
+$('#reload').onclick=loadLive;
+
+// ---- Import ----
+function parseCSV(text){const out=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);out.push(row)}return out.filter(r=>r.some(x=>String(x).trim()!==''))}
+function detect(name,headers){const base=norm(name.replace(/\.[^.]+$/,''));if(SCHEMA[base])return base;const hit=Object.keys(SCHEMA).find(d=>base.includes(d));if(hit)return hit;let best=null,score=0;for(const d of Object.keys(SCHEMA)){const req=Object.entries(SCHEMA[d].cols).filter(([,t])=>!t.endsWith('?')).map(([c])=>c);const s=req.filter(c=>headers.includes(c)).length/req.length;if(s>score){score=s;best=d}}return score>=.99?best:''}
+async function addFile(file){
+ const ext=file.name.split('.').pop().toLowerCase();
+ try{
+  if(ext==='csv'){const g=parseCSV(await file.text());addTable(file.name,g)}
+  else if(ext==='xlsx'||ext==='xls'){if(!window.XLSX)throw new Error('The Excel library did not load; save the sheet as CSV or check your connection.');const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});for(const sn of wb.SheetNames){const g=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:true});if(g.length>1)addTable(`${file.name} › ${sn}`,g,sn)}}
+  else throw new Error('Only .csv, .xlsx and .xls files can be imported.');
+ }catch(e){ITEMS.push({id:++uid,name:file.name,ds:'',grid:[],errs:[e.message]});}
+ renderItems();
+}
+function addTable(name,grid,sheet){const headers=(grid[0]||[]).map(norm);ITEMS.push({id:++uid,name,headers,grid,ds:detect(sheet||name,headers),replace:false,include:true});}
+function coerce(v,t){if(t==='any')return typeof v==='number'?v:(String(v).trim()!==''&&!isNaN(+String(v).replace(/,/g,''))&&!/[$%–-]/.test(String(v).slice(1))?+String(v).replace(/,/g,''):String(v).trim());if(t.startsWith('text'))return String(v??'').trim();const s=String(v??'').replace(/[$,\s]/g,'');let n=s.endsWith('%')?+s.slice(0,-1):+s;if(t==='pct'&&!s.endsWith('%')&&n>0&&n<=1)n=Math.round(n*1000)/10;return n}
+function validate(it){
+ it.errs=it.errs?.filter(e=>e.startsWith('Only')||e.startsWith('The Excel'))||[];it.warn=[];it.rows=[];
+ if(!it.grid?.length){if(!it.errs.length)it.errs.push('The file is empty.');return}
+ const bad=it.headers.filter(h=>BLOCK.test(h));if(bad.length){it.errs.push(`Refused: column${bad.length>1?'s':''} ${bad.join(', ')} look like student-level data. Only aggregate numbers can go on the public website.`);return}
+ if(!it.ds){it.errs.push('Choose which dataset this file updates.');return}
+ const sc=SCHEMA[it.ds],cols=Object.entries(sc.cols);
+ const missing=cols.filter(([c,t])=>!t.endsWith('?')&&!it.headers.includes(c)).map(([c])=>c);if(missing.length){it.errs.push(`Missing column${missing.length>1?'s':''}: ${missing.join(', ')}. Download the template to see the exact headers.`);return}
+ const extra=it.headers.filter(h=>h&&!sc.cols[h]);if(extra.length)it.warn.push(`Ignored column${extra.length>1?'s':''}: ${extra.join(', ')}.`);
+ it.grid.slice(1).forEach((r,i)=>{const o={};let rowBad=[];for(const [c,t] of cols){const j=it.headers.indexOf(c);const raw=j<0?'':r[j];const base=t.replace('?','');if(String(raw??'').trim()===''){if(!t.endsWith('?'))rowBad.push(`${c} is blank`);o[c]='';continue}const v=coerce(raw,base);if((base==='int'||base==='num'||base==='pct')&&!isFinite(v))rowBad.push(`${c} "${raw}" is not a number`);else if(base==='int'&&!Number.isInteger(v))rowBad.push(`${c} should be a whole number`);else if(base==='pct'&&(v<0||v>100))rowBad.push(`${c} ${v} is outside 0–100`);o[c]=v}if(rowBad.length)it.errs.push(`Row ${i+2}: ${rowBad.join('; ')}.`);else it.rows.push(o)});
+ const seen=new Set();for(const r of it.rows){const k=keyOf(it.ds,r);if(seen.has(k))it.errs.push(`Duplicate row for "${k}".`);seen.add(k)}
+ if(!it.rows.length&&!it.errs.length)it.errs.push('No data rows found under the header.');
+ if(it.ds==='enrollment')for(const r of it.rows){if(r.ug_full_time+r.ug_part_time!==r.undergraduate)it.warn.push(`Fall ${r.fall}: full-time + part-time (${fmt(r.ug_full_time+r.ug_part_time)}) does not equal undergraduate (${fmt(r.undergraduate)}).`)}
+ if(it.ds==='admissions')for(const r of it.rows){if(r.admitted>r.applied||r.enrolled>r.admitted)it.errs.push(`Fall ${r.fall}: admitted or enrolled is larger than the step before it.`)}
+ if(it.ds==='graduation')for(const r of it.rows){if(r.cohort_size&&Math.abs(r.completers/r.cohort_size*100-r.rate)>1.5)it.warn.push(`Cohort ${r.cohort}: rate ${r.rate}% differs from completers ÷ cohort (${(r.completers/r.cohort_size*100).toFixed(1)}%).`)}
+ if(it.ds==='finance')for(const r of it.rows){if(!['expense','highlight'].includes(String(r.section).toLowerCase()))it.errs.push(`"${r.label}": section must be expense or highlight.`);r.section=String(r.section).toLowerCase()}
+ if(LIVE&&LIVE[it.ds]?.length&&it.rows.length&&it.ds!=='settings'){const kc=typeof sc.key==='string'?sc.key:null;if(kc&&sc.cols[kc]==='int'){const liveMax=Math.max(...LIVE[it.ds].map(r=>+r[kc]));for(const r of it.rows){if(r[kc]>liveMax+2)it.warn.push(`${kc} ${r[kc]} is more than two years past the latest on the site (${liveMax}). Check it is not a typo.`)}}
+  for(const r of it.rows){const old=LIVE[it.ds].find(x=>keyOf(it.ds,x)===keyOf(it.ds,r));if(!old)continue;for(const [c,t] of cols){if(['int','num'].includes(t.replace('?',''))&&+old[c]>0&&+r[c]>0){const ch=Math.abs(r[c]/old[c]-1);if(ch>.5)it.warn.push(`${keyOf(it.ds,r)} ${c}: ${fmt(+old[c])} → ${fmt(r[c])} is a ${Math.round(ch*100)}% change.`)}}}}
+}
+function merged(ds,itemsFor){let rows=(LIVE?.[ds]||[]).map(r=>({...r}));for(const it of itemsFor){if(it.replace){rows=it.rows.map(r=>({...r}));continue}for(const r of it.rows){const k=keyOf(ds,r),i=rows.findIndex(x=>keyOf(ds,x)===k);if(i>=0)rows[i]={...rows[i],...r};else rows.push({...r})}}const k=SCHEMA[ds].key;if(typeof k==='string'&&SCHEMA[ds].cols[k]==='int')rows.sort((a,b)=>a[k]-b[k]);return rows}
+function diffTable(it){
+ const ds=it.ds,cols=Object.keys(SCHEMA[ds].cols),live=LIVE?.[ds]||[],after=merged(ds,[it]);
+ let add=0,chg=0,rem=0;
+ const body=after.map(r=>{const old=live.find(x=>keyOf(ds,x)===keyOf(ds,r));if(!old)add++;let rowChg=false;const tds=cols.map(c=>{const isNew=!old,isChg=old&&String(old[c]??'')!==String(r[c]??'');if(isChg)rowChg=true;return `<td class="${isNew?'new':isChg?'chg':''}" title="${isChg?'was '+esc(old[c]):''}">${esc(cell(c,r[c]))}</td>`}).join('');if(rowChg)chg++;return `<tr>${tds}</tr>`});
+ const gone=live.filter(x=>!after.some(r=>keyOf(ds,r)===keyOf(ds,x)));rem=gone.length;
+ const goneRows=gone.map(r=>`<tr class="gone">${cols.map(c=>`<td>${esc(cell(c,r[c]))}</td>`).join('')}</tr>`);
+ it.summary={add,chg,rem};
+ return `<div class="scroll"><table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${body.join('')}${goneRows.join('')}</tbody></table></div><p class="note">${add} new row${add===1?'':'s'} (green), ${chg} changed (gold; hover to see the old value)${rem?`, ${rem} removed (struck through)`:''}. This is the dataset as it will look after publishing.</p>`;
+}
+function revalidate(){ITEMS.forEach(validate);renderItems()}
+function renderItems(){
+ ITEMS.forEach(it=>{if(!it.rows)validate(it)});
+ $('#items').innerHTML=ITEMS.map(it=>{const ok=!it.errs.length;const head=`<h3><span>${esc(it.name)}</span>${ok?'<span class="pill ok">Ready</span>':'<span class="pill bad">Needs fixing</span>'}${it.warn?.length?`<span class="pill warn">${it.warn.length} to check</span>`:''}</h3>`;
+  const sel=`<div class="row" style="margin-top:10px"><label class="note" for="ds${it.id}">Updates</label><select id="ds${it.id}" data-id="${it.id}" data-k="ds" style="width:auto"><option value="">Choose a dataset…</option>${Object.keys(SCHEMA).map(d=>`<option value="${d}"${d===it.ds?' selected':''}>${esc(SCHEMA[d].t)} (${d})</option>`).join('')}</select>${it.grid?.length?`<label class="row note"><input type="checkbox" data-id="${it.id}" data-k="replace"${it.replace?' checked':''} style="width:20px;min-height:20px"> Replace the whole dataset</label><label class="row note"><input type="checkbox" data-id="${it.id}" data-k="include"${it.include!==false?' checked':''} style="width:20px;min-height:20px"> Include in publish</label>`:''}<button class="alt" data-id="${it.id}" data-k="remove">Remove</button></div>`;
+  const msgs=[...(it.errs||[]).map(e=>`<li class="bad">${esc(e)}</li>`),...(it.warn||[]).map(w=>`<li class="warn">${esc(w)}</li>`)].join('');
+  return `<div class="item">${head}${sel}${msgs?`<ul class="msgs">${msgs}</ul>`:''}${ok&&it.ds?diffTable(it):''}</div>`}).join('');
+ const ready=ITEMS.filter(it=>!it.errs.length&&it.ds&&it.include!==false);
+ const blocked=ITEMS.some(it=>it.errs.length&&it.include!==false);
+ $('#pendn').textContent=ready.length?`${ready.length} file${ready.length>1?'s':''} ready${blocked?' · fix or remove the files marked Needs fixing':''}`:'no changes yet';
+ $('#dl').disabled=!ready.length||blocked||!LIVE;$('#pub').disabled=$('#dl').disabled||!IR.can('data.publish');$('#pub').title=IR.can('data.publish')?'':'Needs the Publish website data privilege';
+}
+$('#items').addEventListener('change',e=>{const it=ITEMS.find(x=>x.id==e.target.dataset.id);if(!it)return;const k=e.target.dataset.k;if(k==='ds'){it.ds=e.target.value;validate(it)}else if(k==='replace'||k==='include'){it[k]=e.target.checked}renderItems()});
+$('#items').addEventListener('click',e=>{if(e.target.dataset.k==='remove'){ITEMS=ITEMS.filter(x=>x.id!=e.target.dataset.id);renderItems()}});
+const drop=$('#drop');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{[...e.dataTransfer.files].forEach(addFile)});
+drop.addEventListener('click',()=>$('#pick').click());drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#pick').click()}});
+$('#pick').addEventListener('change',e=>{[...e.target.files].forEach(addFile);e.target.value=''});
+
+// ---- Publish ----
+function build(){const out=JSON.parse(JSON.stringify(LIVE));const ready=ITEMS.filter(it=>!it.errs.length&&it.ds&&it.include!==false);const by={};ready.forEach(it=>(by[it.ds]=by[it.ds]||[]).push(it));const changed=[];for(const ds of Object.keys(by)){out[ds]=merged(ds,by[ds]);changed.push(SCHEMA[ds].t)}const note=$('#msg').value.trim();out._meta={updated:new Date().toLocaleDateString('en-CA'),updated_by:note||('Updated '+changed.join(', '))};return {out,changed,note}}
+function alertLog(t,ok){$('#log').textContent=t;$('#log').className=ok===true?'ok':ok===false?'bad':''}
+const b64=s=>{const b=new TextEncoder().encode(s);let bin='';for(let i=0;i<b.length;i+=8192)bin+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(bin)};
+$('#dl').onclick=()=>{const {out}=build();save('data.json',new Blob([JSON.stringify(out,null,1)],{type:'application/json'}));alertLog('Downloaded data.json. Upload it to ir-dashboard/ in your repository to publish it.',true)};
+$('#pub').onclick=async()=>{
+ if(!IR.can('data.publish')){alertLog("Your account doesn't have the Publish website data privilege.",false);return}
+ const {out,changed,note}=build();
+ if(!confirm(`Publish changes to ${changed.join(', ')} on the live website?`))return;
+ $('#pub').disabled=true;alertLog('Publishing…');
+ try{const res=await IR.api('/api/ir-data','PUT',{data:out,message:`Update IR dashboard data: ${note||changed.join(', ')}`});
+  alertLog(`Published. The website updates within a few minutes. Commit ${res.commit||''}.`,true);
+  ITEMS=[];$('#msg').value='';await loadLive();
+ }catch(e){alertLog(e.message,false);$('#pub').disabled=false}
+};
+window.addEventListener('beforeunload',e=>{if(ITEMS.some(it=>it.rows?.length)){e.preventDefault();e.returnValue=''}});
+loadLive();
+}
+</script>
+<script>
+// ---- Data requests ----
+{
+const $=q=>document.querySelector(q);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let RQ=[],STATUSES=['New','In progress','Waiting on requester','Delivered','Closed'],SEL=null;
+const DONE=new Set(['Delivered','Closed']);
+const day=d=>{const x=new Date();x.setDate(x.getDate()+d);return x.toISOString().slice(0,10)};
+const when=iso=>new Date(iso).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const due=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const setS=(ok,t)=>{$('#rdot').className='dot'+(ok===true?' ok':ok===false?' bad':'');$('#rtext').textContent=t};
+async function load(){if(!IR.can('requests.view'))return;setS(null,'Loading requests…');
+ try{const j=await IR.api('/api/ir-requests');RQ=j.requests||[];STATUSES=j.statuses||STATUSES;setS(true,`${RQ.length} request${RQ.length===1?'':'s'}`);$('#rqwhen').textContent='updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});render();if(SEL)detail(SEL,false)}
+ catch(e){setS(false,e.message)}}
+function render(){
+ const t=day(0),wk=day(7),open=RQ.filter(r=>!DONE.has(r.status));
+ $('#r1').textContent=open.length;$('#r2').textContent=open.filter(r=>r.due>=t&&r.due<=wk).length;$('#r3').textContent=open.filter(r=>r.due<t).length;$('#r4').textContent=RQ.length-open.length;
+ const nn=RQ.filter(r=>r.status==='New').length;$('#t-new').textContent=nn?`(${nn} new)`:'';
+ const f=$('#rf').value,q=$('#rs').value.toLowerCase();
+ const rows=RQ.filter(r=>(f!=='open'||!DONE.has(r.status))&&(!q||[r.id,r.name,r.unit,r.email,r.type,r.desc].join(' ').toLowerCase().includes(q)));
+ $('#rq').innerHTML='<thead><tr><th>Request</th><th>Requester</th><th>Needed by</th><th>Status</th><th>Last update</th></tr></thead><tbody>'+(rows.length?rows.map(r=>`<tr data-id="${esc(r.id)}" tabindex="0" class="${r.id===SEL?'sel':''}"><td><b>${esc(r.id)}</b> · ${esc(r.type)}<div class="note">${esc(r.desc.length>90?r.desc.slice(0,90)+'…':r.desc)}</div></td><td>${esc(r.name)}<div class="note">${esc(r.unit)}</div></td><td class="${!DONE.has(r.status)&&r.due<t?'late':''}">${esc(due(r.due))}</td><td><span class="st ${esc(r.status.replace(/ /g,''))}">${esc(r.status)}</span></td><td class="note">${esc(when(r.updated))}</td></tr>`).join(''):`<tr><td colspan="5" class="mute">${RQ.length?'No requests match.':'No requests yet. They appear here as soon as someone submits the form on the website.'}</td></tr>`)+'</tbody>'}
+$('#rf').onchange=render;$('#rs').oninput=render;$('#rref').onclick=load;
+$('#rq').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)detail(tr.dataset.id,true)});
+$('#rq').addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-id]');if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();detail(tr.dataset.id,true)}});
+function detail(id,scroll){
+ const r=RQ.find(x=>x.id===id);if(!r)return;SEL=id;render();const d=$('#rdet');d.hidden=false;const can=IR.can('requests.update');
+ d.innerHTML=`<h2>${esc(r.id)} · ${esc(r.type)} <small>${esc(r.status)}</small></h2>
+ <div class="grid2"><div><dl class="kv"><dt>Requester</dt><dd>${esc(r.name)}, ${esc(r.unit)}</dd><dt>Email</dt><dd><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></dd><dt>Needed by</dt><dd>${esc(due(r.due))}</dd><dt>Intended use</dt><dd>${esc(r.use)}</dd><dt>Format</dt><dd>${esc(r.fmt)}</dd><dt>Submitted</dt><dd>${esc(when(r.created))}</dd></dl>
+ <p style="white-space:pre-wrap">${esc(r.desc)}</p>
+ <h3 style="font-size:16px;margin:14px 0 0">History</h3><ul class="hist">${[...(r.history||[])].reverse().map(h=>`<li><b>${esc(h.status)}</b><span class="note">${esc(when(h.at))}${h.by&&h.by!=='requester'?' · '+esc(h.by)+(h.emailed?' · emailed to requester':' · not emailed'):(h.emailed?' · confirmation emailed':'')}</span>${h.note?`<div>${esc(h.note)}</div>`:''}</li>`).join('')}</ul></div>
+ ${can?`<form id="upd"><label class="note" for="ust">Status</label><select id="ust">${STATUSES.map(s=>`<option${s===r.status?' selected':''}>${esc(s)}</option>`).join('')}</select>
+ <label class="note" for="unote" style="display:block;margin-top:10px">Note for the requester (optional)</label><textarea id="unote" rows="4" maxlength="1000" placeholder="e.g. Pulled the census file; formatting the table now."></textarea>
+ <label class="row note" style="margin-top:8px"><input type="checkbox" id="umail" checked style="width:20px;min-height:20px"> Email ${esc(r.name)} about this update</label>
+ <div class="row" style="margin-top:12px"><button type="submit" id="ugo">Save and email</button><button type="button" class="alt" id="uclose">Close</button></div>
+ <p id="ulog" role="status" style="font-weight:600"></p></form>`:`<div><p class="note">You can view this request. Updating it needs the "Update requests and email requesters" privilege.</p><button type="button" class="alt" id="uclose">Close</button></div>`}</div>`;
+ $('#uclose').onclick=()=>{SEL=null;d.hidden=true;render()};
+ if(can){const sync=()=>{$('#ugo').textContent=$('#umail').checked?'Save and email':'Save without emailing'};$('#umail').onchange=sync;
+ $('#upd').onsubmit=async e=>{e.preventDefault();const st=$('#ust').value,note=$('#unote').value.trim(),log=$('#ulog');
+  if(st===r.status&&!note){log.className='bad';log.textContent='Change the status or add a note first.';return}
+  $('#ugo').disabled=true;log.className='';log.textContent='Saving…';
+  try{const j=await IR.api('/api/ir-requests','PATCH',{id:r.id,status:st,note,notify:$('#umail').checked});
+   RQ[RQ.findIndex(x=>x.id===r.id)]=j.request;detail(r.id,false);const L=$('#ulog');
+   L.className=j.emailError?'bad':'ok';L.textContent=j.emailError?`Saved, but the email didn't send (${j.emailError}). You may want to contact ${j.request.email} directly.`:(j.emailed?`Saved. ${j.request.name} has been emailed.`:'Saved. No email sent.')}
+  catch(err){log.className='bad';log.textContent=err.message;$('#ugo').disabled=false}}}
+ if(scroll)d.scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('ir-ready',()=>{RQ=[];SEL=null;$('#rdet').hidden=true;load()});
+document.addEventListener('ir-pane',e=>{if(e.detail==='pane-req')load()});
+setInterval(()=>{if(!$('#pane-req').hidden&&!document.hidden)load()},120000);
+}
+// ---- Users ----
+{
+const $=q=>document.querySelector(q);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let U=[],P={};
+const boxes=(name,on,lockMgr)=>Object.entries(P).map(([k,l])=>`<label><input type="checkbox" name="${name}" value="${esc(k)}"${on.includes(k)?' checked':''}${k==='users.manage'&&lockMgr?' disabled':''}> ${esc(l)}</label>`).join('');
+const msg=(t,ok)=>{$('#ulog2').textContent=t;$('#ulog2').className=ok?'ok':'bad'};
+async function load(){if(!IR.can('users.manage'))return;
+ try{const j=await IR.api('/api/admin?a=users');U=j.users;P=j.perms;$('#owners').textContent=j.owners.join(', ');render()}catch(e){msg(e.message,false)}}
+function render(){
+ const owner=IR.user?.owner;
+ $('#uperms').innerHTML=boxes('np',['requests.view'],!owner);
+ $('#ucount').textContent=`${U.length} user${U.length===1?'':'s'}`;
+ $('#ut').innerHTML='<thead><tr><th>User</th><th>Privileges</th><th></th></tr></thead><tbody>'+(U.length?U.map(u=>{const lock=!owner&&u.perms.includes('users.manage');return `<tr data-email="${esc(u.email)}"><td><b>${esc(u.name)}</b><div class="note">${esc(u.email)}</div><div class="note">Added ${esc(new Date(u.added).toLocaleDateString('en-US'))} by ${esc(u.added_by)}</div></td><td><div class="perms">${boxes('p-'+esc(u.email),u.perms,!owner||lock)}</div></td><td><div class="row"><button class="alt" data-act="save"${lock?' disabled':''}>Save</button><button class="alt" data-act="del"${lock?' disabled':''}>Remove</button></div></td></tr>`}).join(''):'<tr><td colspan="3" class="mute">No users yet. Add someone above.</td></tr>')+'</tbody>';
+ if(!owner)document.querySelectorAll('#ut tr[data-email]').forEach(tr=>{if(!tr.querySelector('[data-act=save]').disabled)tr.querySelectorAll('input').forEach(i=>{if(i.value!=='users.manage')i.disabled=false})})}
+$('#uadd').onsubmit=async e=>{e.preventDefault();const perms=[...document.querySelectorAll('#uperms input:checked')].map(i=>i.value);
+ try{await IR.api('/api/admin?a=users','POST',{email:$('#uemail').value,name:$('#uname').value,perms});msg(`Added ${$('#uemail').value}. They can sign in now with a code sent to that email.`,true);$('#uemail').value='';$('#uname').value='';load()}catch(err){msg(err.message,false)}};
+$('#ut').addEventListener('click',async e=>{const b=e.target.closest('button[data-act]');if(!b)return;const tr=b.closest('tr'),email=tr.dataset.email;
+ try{if(b.dataset.act==='del'){if(!confirm(`Remove ${email}? They lose access immediately.`))return;await IR.api('/api/admin?a=users','DELETE',{email});msg(`Removed ${email}.`,true)}
+ else{const perms=[...tr.querySelectorAll('input:checked')].map(i=>i.value);await IR.api('/api/admin?a=users','POST',{email,perms});msg(`Saved privileges for ${email}.`,true)}
+ load()}catch(err){msg(err.message,false)}});
+document.addEventListener('ir-pane',e=>{if(e.detail==='pane-users')load()});
+}
+// ---- Activity ----
+{
+const $=q=>document.querySelector(q);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(){if(!IR.can('users.manage'))return;
+ try{const j=await IR.api('/api/admin?a=audit');$('#at').innerHTML='<thead><tr><th>When</th><th>Who</th><th>What</th></tr></thead><tbody>'+(j.entries.length?j.entries.map(a=>`<tr><td class="note" style="white-space:nowrap">${esc(new Date(a.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</td><td>${esc(a.by)}</td><td><b>${esc(a.action)}</b>${a.detail?`<div class="note">${esc(a.detail)}</div>`:''}</td></tr>`).join(''):'<tr><td colspan="3" class="mute">No activity yet.</td></tr>')+'</tbody>'}
+ catch(e){$('#at').innerHTML=`<tr><td class="bad">${esc(e.message)}</td></tr>`}}
+$('#aref').onclick=load;document.addEventListener('ir-pane',e=>{if(e.detail==='pane-audit')load()});
+}
+</script>
+</body>
+</html>
