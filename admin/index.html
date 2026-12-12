@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IR Admin Portal</title>
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bZ8QnT7eALKJwCfoB3AXWHpKhR7trJHXf0jCRGWoATc=' 'sha256-KpD79D/ioxjdbVWOzBvBOss500EW2Xye/iDu/yq46pE=' 'sha256-eVpNuaGTNbMOfQAz4cplT7ejtPV/Lo3iTKaV3QoR5Tc=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FI4rm/vPWB+zjmXqiyOdeTdvaEYiJDD2VC6QJIWO4FI=' 'sha256-KpD79D/ioxjdbVWOzBvBOss500EW2Xye/iDu/yq46pE=' 'sha256-fUK5RLKh75qHDj4uBnyCoBlpJ18RsulQ/ISHl/UwASw=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -62,14 +62,14 @@ dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:
 <div class="tabs" role="tablist" id="tabs" hidden>
 <button role="tab" data-pane="pane-data" data-perm="data.publish" aria-selected="true">Website data</button>
 <button role="tab" data-pane="pane-req" data-perm="requests.view" aria-selected="false">Data requests <span id="t-new"></span></button>
-<button role="tab" data-pane="pane-users" data-perm="users.manage" aria-selected="false">Users</button>
+<button role="tab" data-pane="pane-users" data-perm="users.manage" aria-selected="false">Users <span id="t-areq"></span></button>
 <button role="tab" data-pane="pane-audit" data-perm="users.manage" aria-selected="false">Activity</button>
 </div></header>
 
 <main id="gate">
 <section class="card">
 <h2>Sign in</h2>
-<p class="mute" id="g1t">Enter your email. If it has access, we'll send a 6-digit code.</p>
+<p class="mute" id="g1t">Only emails on the admin list can sign in here. Enter yours and we'll send a 6-digit code.</p>
 <form id="g1"><label class="note" for="gemail">Email</label><input type="email" id="gemail" required autocomplete="email" maxlength="254"><button type="submit" id="g1b">Email me a code</button></form>
 <form id="g2" hidden><label class="note" for="gcode">6-digit code</label><input type="text" id="gcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required><div class="row"><button type="submit" id="g2b">Sign in</button><button type="button" class="alt" id="gback">Use a different email</button></div></form>
 <p id="glog" role="status" style="font-weight:600;min-height:1.5em"></p>
@@ -92,8 +92,14 @@ dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:
 
 <main id="pane-users" hidden>
 <section class="card">
+<h2>Dashboard access requests <small id="aqcount"></small></h2>
+<p class="note">People ask for access from the dashboard sign-in page. Nobody gets a sign-in code until you approve them. Approving gives them "View the FVSU dashboard" only, and they get an email saying they can sign in.</p>
+<div id="aq"><p class="mute">Loading…</p></div>
+<p id="aqlog" role="status" style="font-weight:600;min-height:1.5em"></p>
+</section>
+<section class="card">
 <h2>Add a user</h2>
-<p class="note">They sign in with a code sent to this email. Privileges apply the moment you save, and removing someone signs them out on their next click.</p>
+<p class="note">They sign in with a code sent to this email. Only people with "Admin portal access" can sign in to this portal; everyone else can only use the dashboard. Privileges apply the moment you save, and removing someone signs them out on their next click.</p>
 <form id="uadd" class="grid2" style="align-items:end">
 <div><label class="note" for="uemail">Email</label><input type="email" id="uemail" required maxlength="254"></div>
 <div><label class="note" for="uname">Name</label><input type="text" id="uname" maxlength="80"></div>
@@ -105,7 +111,7 @@ dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:
 <section class="card">
 <h2>Users <small id="ucount"></small></h2>
 <div class="scroll"><table id="ut"></table></div>
-<p class="note">The owner account (<span id="owners"></span>) always has every privilege and can't be changed here. Only the owner can give or take away "Manage users".</p>
+<p class="note">The owner account (<span id="owners"></span>) always has every privilege and can't be changed here. Only the owner can give or take away "Admin portal access" and "Manage users". Admin privileges do nothing without "Admin portal access".</p>
 </section>
 </main>
 
@@ -211,7 +217,7 @@ $('#signout').onclick=async()=>{try{await IR.api('/api/admin?a=logout','POST')}c
 let EM='';
 $('#g1').onsubmit=async e=>{e.preventDefault();EM=$('#gemail').value.trim().toLowerCase();if(!hosted)try{LS?.setItem('irdm-api',IR.base())}catch(e){}
  $('#g1b').disabled=true;glog('Sending…');
- try{const j=await IR.api('/api/admin?a=login','POST',{email:EM});glog(j.message,true);$('#g1').hidden=true;$('#g2').hidden=false;$('#gcode').value='';$('#gcode').focus()}
+ try{const j=await IR.api('/api/admin?a=login','POST',{email:EM,portal:'admin'});glog(j.message,true);$('#g1').hidden=true;$('#g2').hidden=false;$('#gcode').value='';$('#gcode').focus()}
  catch(err){glog(err.message,false)}finally{$('#g1b').disabled=false}};
 $('#gback').onclick=()=>{$('#g2').hidden=true;$('#g1').hidden=false;glog('')};
 $('#g2').onsubmit=async e=>{e.preventDefault();$('#g2b').disabled=true;glog('Checking…');
@@ -417,23 +423,42 @@ setInterval(()=>{if(!$('#pane-req').hidden&&!document.hidden)load()},120000);
 const $=q=>document.querySelector(q);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let U=[],P={};
-const boxes=(name,on,lockMgr)=>Object.entries(P).map(([k,l])=>`<label><input type="checkbox" name="${name}" value="${esc(k)}"${on.includes(k)?' checked':''}${k==='users.manage'&&lockMgr?' disabled':''}> ${esc(l)}</label>`).join('');
+const OWNER_ONLY=['admin.access','users.manage'],ADMIN=['requests.view','requests.update','data.publish','users.manage'];
+const boxes=(name,on,lockMgr)=>Object.entries(P).map(([k,l])=>`<label><input type="checkbox" name="${name}" value="${esc(k)}"${on.includes(k)?' checked':''}${OWNER_ONLY.includes(k)&&lockMgr?' disabled':''}> ${esc(l)}</label>`).join('');
 const msg=(t,ok)=>{$('#ulog2').textContent=t;$('#ulog2').className=ok?'ok':'bad'};
 async function load(){if(!IR.can('users.manage'))return;
  try{const j=await IR.api('/api/admin?a=users');U=j.users;P=j.perms;$('#owners').textContent=j.owners.join(', ');render()}catch(e){msg(e.message,false)}}
 function render(){
  const owner=IR.user?.owner;
- $('#uperms').innerHTML=boxes('np',['requests.view'],!owner);
+ $('#uperms').innerHTML=boxes('np',['dashboard.view'],!owner);
  $('#ucount').textContent=`${U.length} user${U.length===1?'':'s'}`;
- $('#ut').innerHTML='<thead><tr><th>User</th><th>Privileges</th><th></th></tr></thead><tbody>'+(U.length?U.map(u=>{const lock=!owner&&u.perms.includes('users.manage');return `<tr data-email="${esc(u.email)}"><td><b>${esc(u.name)}</b><div class="note">${esc(u.email)}</div><div class="note">Added ${esc(new Date(u.added).toLocaleDateString('en-US'))} by ${esc(u.added_by)}</div></td><td><div class="perms">${boxes('p-'+esc(u.email),u.perms,!owner||lock)}</div></td><td><div class="row"><button class="alt" data-act="save"${lock?' disabled':''}>Save</button><button class="alt" data-act="del"${lock?' disabled':''}>Remove</button></div></td></tr>`}).join(''):'<tr><td colspan="3" class="mute">No users yet. Add someone above.</td></tr>')+'</tbody>';
- if(!owner)document.querySelectorAll('#ut tr[data-email]').forEach(tr=>{if(!tr.querySelector('[data-act=save]').disabled)tr.querySelectorAll('input').forEach(i=>{if(i.value!=='users.manage')i.disabled=false})})}
+ $('#ut').innerHTML='<thead><tr><th>User</th><th>Privileges</th><th></th></tr></thead><tbody>'+(U.length?U.map(u=>{const lock=!owner&&u.perms.some(p=>OWNER_ONLY.includes(p));return `<tr data-email="${esc(u.email)}"><td><b>${esc(u.name)}</b><div class="note">${esc(u.email)}</div><div class="note">Added ${esc(new Date(u.added).toLocaleDateString('en-US'))} by ${esc(u.added_by)}</div></td><td><div class="perms">${boxes('p-'+esc(u.email),u.perms,!owner||lock)}</div></td><td><div class="row"><button class="alt" data-act="save"${lock?' disabled':''}>Save</button><button class="alt" data-act="del"${lock?' disabled':''}>Remove</button></div></td></tr>`}).join(''):'<tr><td colspan="3" class="mute">No users yet. Add someone above.</td></tr>')+'</tbody>';
+ if(!owner)document.querySelectorAll('#ut tr[data-email]').forEach(tr=>{if(!tr.querySelector('[data-act=save]').disabled)tr.querySelectorAll('input').forEach(i=>{if(!OWNER_ONLY.includes(i.value))i.disabled=false})})}
 $('#uadd').onsubmit=async e=>{e.preventDefault();const perms=[...document.querySelectorAll('#uperms input:checked')].map(i=>i.value);
  try{await IR.api('/api/admin?a=users','POST',{email:$('#uemail').value,name:$('#uname').value,perms});msg(`Added ${$('#uemail').value}. They can sign in now with a code sent to that email.`,true);$('#uemail').value='';$('#uname').value='';load()}catch(err){msg(err.message,false)}};
 $('#ut').addEventListener('click',async e=>{const b=e.target.closest('button[data-act]');if(!b)return;const tr=b.closest('tr'),email=tr.dataset.email;
  try{if(b.dataset.act==='del'){if(!confirm(`Remove ${email}? They lose access immediately.`))return;await IR.api('/api/admin?a=users','DELETE',{email});msg(`Removed ${email}.`,true)}
  else{const perms=[...tr.querySelectorAll('input:checked')].map(i=>i.value);await IR.api('/api/admin?a=users','POST',{email,perms});msg(`Saved privileges for ${email}.`,true)}
  load()}catch(err){msg(err.message,false)}});
-document.addEventListener('ir-pane',e=>{if(e.detail==='pane-users')load()});
+// Ticking an admin privilege also ticks "Admin portal access"; unticking that clears the admin privileges.
+document.addEventListener('change',e=>{const i=e.target;if(!i.matches('.perms input[type=checkbox]'))return;const box=i.closest('.perms'),acc=box.querySelector('input[value="admin.access"]');
+ if(!acc||acc.disabled)return;if(i.checked&&ADMIN.includes(i.value))acc.checked=true;if(i===acc&&!i.checked)box.querySelectorAll('input').forEach(x=>{if(ADMIN.includes(x.value)&&!x.disabled)x.checked=false})});
+// ---- Dashboard access requests ----
+const amsg=(t,ok)=>{$('#aqlog').textContent=t;$('#aqlog').className=ok?'ok':'bad'};
+let AQ=[];
+async function loadReq(){if(!IR.can('users.manage'))return;
+ try{const j=await IR.api('/api/access?a=list');AQ=j.requests;$('#t-areq').textContent=AQ.length?`(${AQ.length} waiting)`:'';$('#aqcount').textContent=AQ.length?`${AQ.length} waiting`:'';
+  $('#aq').innerHTML=AQ.length?'<div class="scroll"><table><thead><tr><th>Person</th><th>Reason</th><th></th></tr></thead><tbody>'+AQ.map(r=>`<tr data-email="${esc(r.email)}"><td><b>${esc(r.name)}</b><div class="note">${esc(r.email)}</div><div class="note">${esc(r.org)}</div><div class="note">Asked ${esc(new Date(r.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</div></td><td style="max-width:320px">${r.reason?esc(r.reason):'<span class="mute">None given</span>'}</td><td><div class="row"><button data-act="yes">Approve</button><button class="alt" data-act="no">Decline</button></div><label class="note" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" data-notify checked style="width:18px;min-height:18px"> Email them</label></td></tr>`).join('')+'</tbody></table></div>':'<p class="mute">No requests waiting.</p>'}
+ catch(e){$('#aq').innerHTML='';amsg(e.message,false)}}
+$('#aq').addEventListener('click',async e=>{const b=e.target.closest('button[data-act]');if(!b)return;const tr=b.closest('tr'),email=tr.dataset.email,yes=b.dataset.act==='yes',notify=tr.querySelector('[data-notify]').checked;
+ let message='';if(!yes){const m=prompt(`Decline ${email}? You can add a short note for their email (optional).`,'');if(m===null)return;message=m}
+ else if(!confirm(`Approve ${email}? They'll be able to sign in to the dashboard.`))return;
+ tr.querySelectorAll('button').forEach(x=>x.disabled=true);
+ try{const j=await IR.api('/api/access?a=decide','POST',{email,approve:yes,notify,message});amsg(`${yes?'Approved':'Declined'} ${email}.${notify?(j.mailed?' They were emailed.':' The email could not be sent.'):''}`,true);loadReq();if(yes)load()}
+ catch(err){amsg(err.message,false);tr.querySelectorAll('button').forEach(x=>x.disabled=false)}});
+document.addEventListener('ir-pane',e=>{if(e.detail==='pane-users'){load();loadReq()}});
+document.addEventListener('ir-ready',loadReq);
+setInterval(()=>{if(IR.user&&!document.hidden)loadReq()},120000);
 }
 // ---- Activity ----
 {
