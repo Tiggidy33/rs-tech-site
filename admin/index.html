@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IR Admin Portal</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5eAkXspuTwgx/3AYMHOVInBoilesX2FGSRSWMfASWT0=' 'sha256-zsvyQ9rhmBshw7yxzv352S23P16MqmOSzY0wZptaUD0=' 'sha256-eVpNuaGTNbMOfQAz4cplT7ejtPV/Lo3iTKaV3QoR5Tc=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bZ8QnT7eALKJwCfoB3AXWHpKhR7trJHXf0jCRGWoATc=' 'sha256-KpD79D/ioxjdbVWOzBvBOss500EW2Xye/iDu/yq46pE=' 'sha256-eVpNuaGTNbMOfQAz4cplT7ejtPV/Lo3iTKaV3QoR5Tc=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -57,9 +58,9 @@ dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:
 </head>
 <body>
 <header><h1>IR Admin Portal</h1><p>Private. Manages the numbers, data requests and users for randstechnology.tech/ir-dashboard.</p>
-<div class="who" id="who" hidden><span>Signed in as <b id="whoname"></b> <span id="whorole"></span></span><button id="signout">Sign out</button></div>
+<div class="who" id="who" hidden><span>Signed in as <b id="whoname"></b> <span id="whorole"></span></span><a id="todash" href="/ir-dashboard/" hidden style="color:#fff;font-weight:600;border:2px solid #d6e1f3;border-radius:6px;padding:4px 12px;text-decoration:none">View dashboard</a><button id="signout">Sign out</button></div>
 <div class="tabs" role="tablist" id="tabs" hidden>
-<button role="tab" data-pane="pane-data" aria-selected="true">Website data</button>
+<button role="tab" data-pane="pane-data" data-perm="data.publish" aria-selected="true">Website data</button>
 <button role="tab" data-pane="pane-req" data-perm="requests.view" aria-selected="false">Data requests <span id="t-new"></span></button>
 <button role="tab" data-pane="pane-users" data-perm="users.manage" aria-selected="false">Users</button>
 <button role="tab" data-pane="pane-audit" data-perm="users.manage" aria-selected="false">Activity</button>
@@ -158,6 +159,13 @@ dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:
 </div>
 </section>
 
+<section class="card" id="histcard">
+<h2>Recent versions <small>the last 20 publishes, newest first</small></h2>
+<p class="note">Each publish keeps the version it replaced. Restore puts that version back on the dashboard right away, and the version you replace is kept too, so a restore can be undone.</p>
+<div class="scroll"><table id="hist"></table></div>
+<p id="hlog" role="status" style="font-weight:600;min-height:1.5em"></p>
+</section>
+
 <section class="card">
 <details><summary>Dataset reference: file names and columns</summary>
 <div class="scroll"><table id="ref"></table></div>
@@ -191,8 +199,13 @@ IR.show=id=>{panes.forEach(p=>$('#'+p).hidden=p!==id);document.querySelectorAll(
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>IR.show(b.dataset.pane));
 IR.start=(user)=>{IR.user=user;$('#whoname').textContent=user.name||user.email;$('#whorole').textContent=user.owner?'(owner)':'';$('#who').hidden=false;$('#tabs').hidden=false;
  document.querySelectorAll('#tabs button[data-perm]').forEach(b=>b.hidden=!IR.can(b.dataset.perm));
- $('#pubwho').textContent=IR.can('data.publish')?`Publishing goes through your request server, which holds the GitHub key. Each publish is recorded as ${user.email}.`:"You can review and download data, but publishing needs the Publish website data privilege.";
- IR.show('pane-data');document.dispatchEvent(new CustomEvent('ir-ready'))};
+ $('#pubwho').textContent=`Publishing updates the private dashboard immediately. Each publish is recorded as ${user.email}, and the version it replaces is kept below.`;
+ $('#todash').hidden=!IR.can('dashboard.view');
+ const ADMIN=['requests.view','requests.update','data.publish','users.manage'];
+ if(!user.perms.some(p=>ADMIN.includes(p))&&IR.can('dashboard.view')&&location.protocol!=='file:'){location.replace('/ir-dashboard/');return}
+ const first=[...document.querySelectorAll('#tabs button')].find(b=>!b.hidden);
+ if(!first){IR.show('gate');glog("You're signed in, but your account has no privileges yet. Ask the owner to add some.",false);$('#g1').hidden=true;return}
+ IR.show(first.dataset.pane);document.dispatchEvent(new CustomEvent('ir-ready'))};
 IR.end=(msg)=>{IR.user=null;IR.token=null;try{SS?.removeItem('irdm-session')}catch(e){}$('#who').hidden=true;$('#tabs').hidden=true;$('#g1').hidden=false;$('#g2').hidden=true;IR.show('gate');glog(msg||'',msg?false:null)};
 $('#signout').onclick=async()=>{try{await IR.api('/api/admin?a=logout','POST')}catch(e){}IR.end('Signed out.')};
 let EM='';
@@ -243,9 +256,9 @@ const keyOf=(ds,r)=>{const k=SCHEMA[ds].key;return Array.isArray(k)?k.map(c=>Str
 function status(ok,text){$('#sdot').className='dot '+(ok?'ok':'bad');$('#stext').textContent=text}
 async function loadLive(){
  status(null,'Loading the live data file…');
- try{const r=await fetch(RAW+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);LIVE=await r.json();
+ try{const j=await IR.api('/api/dashboard?a=data');LIVE=j.data;renderHist(j.history||[]);
   status(true,`Connected. Live data last updated ${LIVE._meta?.updated||'unknown'}${LIVE._meta?.updated_by?' — '+LIVE._meta.updated_by:''}.`);}
- catch(e){LIVE=null;status(false,'Could not reach the live data file. Check your internet connection and use Reload.');}
+ catch(e){LIVE=null;status(false,'Could not load the dashboard data: '+e.message);}
  renderCur();revalidate();
 }
 function latest(ds,rows){if(!rows?.length)return '—';const k=SCHEMA[ds].key;if(typeof k==='string'&&SCHEMA[ds].cols[k]==='int'){const m=Math.max(...rows.map(r=>+r[k]));return String(m)}return rows.length+' rows'}
@@ -340,7 +353,14 @@ $('#pub').onclick=async()=>{
  }catch(e){alertLog(e.message,false);$('#pub').disabled=false}
 };
 window.addEventListener('beforeunload',e=>{if(ITEMS.some(it=>it.rows?.length)){e.preventDefault();e.returnValue=''}});
-loadLive();
+function renderHist(H){
+ $('#hist').innerHTML='<thead><tr><th>Replaced on</th><th>By</th><th>Change</th><th></th></tr></thead><tbody>'+(H.length?H.map(h=>`<tr><td class="note" style="white-space:nowrap">${esc(new Date(h.at).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}))}</td><td>${esc(h.by)}</td><td>${esc(h.message.replace(/^Before: /,'Version before: '))}</td><td><button class="alt" data-restore="${h.index}" style="min-height:36px">Restore</button></td></tr>`).join(''):'<tr><td colspan="4" class="mute">No earlier versions yet. They appear after your first publish.</td></tr>')+'</tbody>'}
+$('#hist').addEventListener('click',async e=>{const b=e.target.closest('button[data-restore]');if(!b)return;
+ if(!confirm('Put this earlier version back on the dashboard? The current version will be kept in this list.'))return;
+ b.disabled=true;$('#hlog').textContent='Restoring…';
+ try{await IR.api('/api/ir-data','POST',{restore:+b.dataset.restore});$('#hlog').textContent='Restored. The dashboard shows this version now.';await loadLive()}
+ catch(err){$('#hlog').textContent=err.message;b.disabled=false}});
+document.addEventListener('ir-ready',()=>{if(IR.can('data.publish'))loadLive()});
 }
 </script>
 <script>
