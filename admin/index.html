@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IR Admin Portal</title>
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gwp2DQjiftR58Q9oqab7ZBrNbmTxrXTWXc2mp4KJiLw=' 'sha256-KpD79D/ioxjdbVWOzBvBOss500EW2Xye/iDu/yq46pE=' 'sha256-fUK5RLKh75qHDj4uBnyCoBlpJ18RsulQ/ISHl/UwASw=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gwp2DQjiftR58Q9oqab7ZBrNbmTxrXTWXc2mp4KJiLw=' 'sha256-KpD79D/ioxjdbVWOzBvBOss500EW2Xye/iDu/yq46pE=' 'sha256-7vpzF8sPUhR80Ef6ZQzzWCivvpZIqDY4p/8zs3BSMZc=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -112,7 +112,7 @@ dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:
 <section class="card">
 <h2>Users <small id="ucount"></small></h2>
 <div class="scroll"><table id="ut"></table></div>
-<p class="note">The owner account (<span id="owners"></span>) always has every privilege and can't be changed here. Only the owner can give or take away "Admin portal access" and "Manage users". Admin privileges do nothing without "Admin portal access".</p>
+<p class="note">The owner account (<span id="owners"></span>) always has every privilege and can't be changed here. Only the owner can give or take away "Admin portal access", "Manage users" and help desk access. Admin privileges do nothing without "Admin portal access".</p>
 </section>
 </main>
 
@@ -423,7 +423,7 @@ setInterval(()=>{if(!$('#pane-req').hidden&&!document.hidden)load()},120000);
 const $=q=>document.querySelector(q);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let U=[],P={};
-const OWNER_ONLY=['admin.access','users.manage'],ADMIN=['requests.view','requests.update','data.publish','users.manage'];
+const OWNER_ONLY=['admin.access','users.manage','tickets.view','tickets.update'],ADMIN=['requests.view','requests.update','data.publish','users.manage'];
 const boxes=(name,on,lockMgr)=>Object.entries(P).map(([k,l])=>`<label><input type="checkbox" name="${name}" value="${esc(k)}"${on.includes(k)?' checked':''}${OWNER_ONLY.includes(k)&&lockMgr?' disabled':''}> ${esc(l)}</label>`).join('');
 const msg=(t,ok)=>{$('#ulog2').textContent=t;$('#ulog2').className=ok?'ok':'bad'};
 async function load(){if(!IR.can('users.manage'))return;
