@@ -6,16 +6,18 @@
 <title>IR Admin Portal</title>
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gwp2DQjiftR58Q9oqab7ZBrNbmTxrXTWXc2mp4KJiLw=' 'sha256-KpD79D/ioxjdbVWOzBvBOss500EW2Xye/iDu/yq46pE=' 'sha256-7vpzF8sPUhR80Ef6ZQzzWCivvpZIqDY4p/8zs3BSMZc=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="theme-color" content="#205097">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f7fc,#0a1630);--card:light-dark(#fff,#10203f);--ink:light-dark(#0f2347,#e8eef9);--mute:light-dark(#4a5a75,#a3b3cc);--line:light-dark(#d5ddea,#25395f);--blue:#205097;--gold:#f2c442;--ok:light-dark(#1d7a3e,#6fd394);--bad:light-dark(#b42318,#ff8a80);--warn:light-dark(#8a6400,#f2c442)}
+:root{color-scheme:light dark;--bg:light-dark(#f3f7fd,#091931);--card:light-dark(#fff,#11233e);--ink:light-dark(#0f2546,#e9eff8);--mute:light-dark(#495b76,#a3b3cb);--line:light-dark(#d5dde9,#243c60);--blue:#205097;--gold:#f2c342;--ok:light-dark(#1b7c3d,#6fd392);--bad:light-dark(#b32218,#fd8981);--warn:light-dark(#8b6600,#f2c342)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 header{background:var(--blue);color:#fff;border-bottom:4px solid var(--gold);padding:18px max(4vw,16px)}
-header h1{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.1}header p{margin:4px 0 0;color:#d6e1f3;font-size:14px}
+header h1{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.1}header p{margin:4px 0 0;color:#d6e2f4;font-size:14px}
 main{max-width:1180px;margin:auto;padding:20px max(4vw,16px) 60px;display:grid;gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(14px,2vw,22px)}
 h2{font-size:21px;margin:0 0 6px}h2 small{font-weight:600;color:var(--mute);font-size:14px;margin-left:8px}
@@ -41,8 +43,8 @@ td.new{background:color-mix(in srgb,var(--ok) 14%,transparent)}td.chg{background
 #log{font-size:14px;font-weight:600;min-height:1.5em}#log.ok{color:var(--ok)}#log.bad{color:var(--bad)}
 details summary{cursor:pointer;font-weight:600}
 code{font-size:13px;background:color-mix(in srgb,var(--blue) 10%,transparent);padding:1px 5px;border-radius:4px}
-.tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.tabs button{background:transparent;border-color:#d6e1f3;color:#fff;min-height:40px}.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#0f2347}
-.who{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px;color:#d6e1f3}.who button{min-height:34px;padding:0 12px;background:transparent;border-color:#d6e1f3;color:#fff}
+.tabs{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.tabs button{background:transparent;border-color:#d6e2f4;color:#fff;min-height:40px}.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#0f2546}
+.who{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px;color:#d6e2f4}.who button{min-height:34px;padding:0 12px;background:transparent;border-color:#d6e2f4;color:#fff}
 #gate{max-width:440px;margin:40px auto}#gate input{margin:4px 0 10px}
 .stats{display:flex;gap:28px;flex-wrap:wrap;margin:4px 0 12px}.stats strong{display:block;font-size:30px;font-weight:800;line-height:1}.stats span{font-size:13px;color:var(--mute)}
 #rq tbody tr{cursor:pointer}#rq tbody tr:hover td{background:color-mix(in srgb,var(--blue) 7%,transparent)}#rq tbody tr.sel td{background:color-mix(in srgb,var(--gold) 22%,transparent)}
@@ -54,11 +56,21 @@ dl.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:
 .perms{display:flex;flex-wrap:wrap;gap:6px 16px}.perms label{display:flex;gap:6px;align-items:center;font-size:14px}.perms input{width:18px;min-height:18px}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
 [hidden]{display:none!important}
+/* polish rules */
+button,.who a{white-space:nowrap}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;font-variant-numeric:slashed-zero;font-feature-settings:"zero" 1}
+mark{background:color-mix(in srgb,var(--gold) 45%,var(--card));color:inherit;padding:0 .25em;margin:0 -.25em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* urgency is said in words, not only shown in red or amber */
+.msgs li.bad::before{content:"Needs fixing: ";font-weight:700}.msgs li.warn::before{content:"Check: ";font-weight:700}
+.late::after{content:" · Overdue";font-weight:700}
+/* tables wrap their text instead of scrolling sideways */
+.scroll{overflow-x:visible}th,td{overflow-wrap:anywhere}
+
 </style>
 </head>
 <body>
 <header><h1>IR Admin Portal</h1><p>Private. Manages the numbers, data requests and users for randstechnology.tech/ir-dashboard.</p>
-<div class="who" id="who" hidden><span>Signed in as <b id="whoname"></b> <span id="whorole"></span></span><a id="todash" href="/ir-dashboard/" hidden style="color:#fff;font-weight:600;border:2px solid #d6e1f3;border-radius:6px;padding:4px 12px;text-decoration:none">View dashboard</a><button id="signout">Sign out</button></div>
+<div class="who" id="who" hidden><span>Signed in as <b id="whoname"></b> <span id="whorole"></span></span><a id="todash" href="/ir-dashboard/" hidden style="color:#fff;font-weight:600;border:2px solid #d6e2f4;border-radius:6px;padding:4px 12px;text-decoration:none">View dashboard</a><button id="signout">Sign out</button></div>
 <div class="tabs" role="tablist" id="tabs" hidden>
 <button role="tab" data-pane="pane-data" data-perm="data.publish" aria-selected="true">Website data</button>
 <button role="tab" data-pane="pane-req" data-perm="requests.view" aria-selected="false">Data requests <span id="t-new"></span></button>
