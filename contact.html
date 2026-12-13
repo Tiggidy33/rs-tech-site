@@ -173,7 +173,7 @@
                 const result = await response.json();
 
                 if (response.ok) {
-                    status.textContent = 'Your request was submitted successfully. We will follow up within 24 hours.';
+                    status.textContent = result.message || 'Your request was submitted successfully. We will follow up within 24 hours.';
                     form.reset();
                     return;
                 }
