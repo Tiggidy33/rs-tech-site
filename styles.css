@@ -1,21 +1,57 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap');
 
 :root {
-  --bg: #f4f7fb;
+  --bg: #f5f7fa;
   --bg-soft: #ffffff;
   --surface: rgba(255, 255, 255, 0.9);
   --brand: #0f4ea8;
-  --brand-strong: #0a376f;
-  --brand-soft: #e8f1ff;
-  --accent: #2f89ff;
-  --text: #152033;
-  --text-muted: #52607a;
-  --border: #d8e1ef;
-  --border-strong: #b7c6dd;
-  --success: #1d7f49;
-  --warning: #9f5a00;
-  --shadow-sm: 0 10px 25px rgba(15, 37, 74, 0.06);
-  --shadow: 0 24px 60px rgba(15, 37, 74, 0.12);
+  --brand-strong: #0a3470;
+  --brand-soft: #e8f1fe;
+  --accent: #2e84ff;
+  --text: #132135;
+  --text-muted: #556377;
+  --border: #d9e2ef;
+  --border-strong: #b9c7db;
+  --brand-deep: #0f3975;
+  --navy: #0b2e60;
+  --night: #071a35;
+  --sky: #f9fbfe;
+  --mist: #eef3fa;
+  --on-dark: rgba(255, 255, 255, 0.86);
+  --on-dark-muted: rgba(255, 255, 255, 0.78);
+  --on-dark-line: rgba(255, 255, 255, 0.14);
+  --kicker-on-dark: #bbd7ff;
+  --note-border: #d0e3fe;
+  --success: #1e7e46;
+  --success-soft: #def6e8;
+  --warning: #a06000;
+  --warning-soft: #ffefd7;
+  --info-soft: #dceafe;
+  --neutral-soft: #edeff2;
+  --neutral-ink: #606976;
+  /* Shadows are tinted with the brand hue, never plain black or grey. */
+  --shadow-sm: 0 10px 25px rgba(15, 40, 76, 0.06);
+  --shadow: 0 24px 60px rgba(15, 40, 76, 0.12);
+  /* Colour-tinted shadows: a coloured card casts a shadow in its own colour... */
+  --shadow-brand: 0 24px 60px rgba(16, 79, 169, 0.28);
+  --shadow-brand-sm: 0 16px 36px rgba(16, 79, 169, 0.22);
+  /* ...and anything sitting on a dark blue background casts a deeper navy shadow. */
+  --shadow-on-dark: 0 24px 60px rgba(3, 17, 37, 0.5);
+  --shadow-on-dark-sm: 0 14px 30px rgba(3, 17, 37, 0.4);
+  --focus-ring: 3px solid var(--accent);
+  --code-font: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace;
+  /* Gradients use eased stops (ease-in-out), not straight linear blends, so there is no visible banding. */
+  --grad-brand: linear-gradient(135deg, var(--brand) 0%, color-mix(in oklab, var(--brand), var(--accent) 2%) 10%, color-mix(in oklab, var(--brand), var(--accent) 8.2%) 20%, color-mix(in oklab, var(--brand), var(--accent) 18.7%) 30%, color-mix(in oklab, var(--brand), var(--accent) 33.2%) 40%, color-mix(in oklab, var(--brand), var(--accent) 50%) 50%, color-mix(in oklab, var(--brand), var(--accent) 66.8%) 60%, color-mix(in oklab, var(--brand), var(--accent) 81.3%) 70%, color-mix(in oklab, var(--brand), var(--accent) 91.8%) 80%, color-mix(in oklab, var(--brand), var(--accent) 98%) 90%, var(--accent) 100%);
+  --grad-band: linear-gradient(135deg, var(--brand-strong) 0%, color-mix(in oklab, var(--brand-strong), var(--brand) 2%) 10%, color-mix(in oklab, var(--brand-strong), var(--brand) 8.2%) 20%, color-mix(in oklab, var(--brand-strong), var(--brand) 18.7%) 30%, color-mix(in oklab, var(--brand-strong), var(--brand) 33.2%) 40%, color-mix(in oklab, var(--brand-strong), var(--brand) 50%) 50%, color-mix(in oklab, var(--brand-strong), var(--brand) 66.8%) 60%, color-mix(in oklab, var(--brand-strong), var(--brand) 81.3%) 70%, color-mix(in oklab, var(--brand-strong), var(--brand) 91.8%) 80%, color-mix(in oklab, var(--brand-strong), var(--brand) 98%) 90%, var(--brand) 100%);
+  --grad-hero: linear-gradient(135deg, rgba(9, 34, 70, 0.96) 0%, color-mix(in oklab, rgba(9, 34, 70, 0.96), rgba(19, 82, 172, 0.9) 2%) 10%, color-mix(in oklab, rgba(9, 34, 70, 0.96), rgba(19, 82, 172, 0.9) 8.2%) 20%, color-mix(in oklab, rgba(9, 34, 70, 0.96), rgba(19, 82, 172, 0.9) 18.7%) 30%, color-mix(in oklab, rgba(9, 34, 70, 0.96), rgba(19, 82, 172, 0.9) 33.2%) 40%, color-mix(in oklab, rgba(9, 34, 70, 0.96), rgba(19, 82, 172, 0.9) 50%) 50%, color-mix(in oklab, rgba(9, 34, 70, 0.96), rgba(19, 82, 172, 0.9) 66.8%) 60%, color-mix(in oklab, rgba(9, 34, 70, 0.96), rgba(19, 82, 172, 0.9) 81.3%) 70%, color-mix(in oklab, rgba(9, 34, 70, 0.96), rgba(19, 82, 172, 0.9) 91.8%) 80%, color-mix(in oklab, rgba(9, 34, 70, 0.96), rgba(19, 82, 172, 0.9) 98%) 90%, rgba(19, 82, 172, 0.9) 100%);
+  --grad-cta: linear-gradient(135deg, var(--brand-strong) 0%, color-mix(in oklab, var(--brand-strong), var(--brand) 2%) 5.8%, color-mix(in oklab, var(--brand-strong), var(--brand) 8.2%) 11.6%, color-mix(in oklab, var(--brand-strong), var(--brand) 18.7%) 17.4%, color-mix(in oklab, var(--brand-strong), var(--brand) 33.2%) 23.2%, color-mix(in oklab, var(--brand-strong), var(--brand) 50%) 29%, color-mix(in oklab, var(--brand-strong), var(--brand) 66.8%) 34.8%, color-mix(in oklab, var(--brand-strong), var(--brand) 81.3%) 40.6%, color-mix(in oklab, var(--brand-strong), var(--brand) 91.8%) 46.4%, color-mix(in oklab, var(--brand-strong), var(--brand) 98%) 52.2%, var(--brand) 58%, color-mix(in oklab, var(--brand), #1b6ee5 2%) 62.2%, color-mix(in oklab, var(--brand), #1b6ee5 8.2%) 66.4%, color-mix(in oklab, var(--brand), #1b6ee5 18.7%) 70.6%, color-mix(in oklab, var(--brand), #1b6ee5 33.2%) 74.8%, color-mix(in oklab, var(--brand), #1b6ee5 50%) 79%, color-mix(in oklab, var(--brand), #1b6ee5 66.8%) 83.2%, color-mix(in oklab, var(--brand), #1b6ee5 81.3%) 87.4%, color-mix(in oklab, var(--brand), #1b6ee5 91.8%) 91.6%, color-mix(in oklab, var(--brand), #1b6ee5 98%) 95.8%, #1b6ee5 100%);
+  --grad-desk: linear-gradient(135deg, var(--navy) 0%, color-mix(in oklab, var(--navy), var(--brand) 2%) 10%, color-mix(in oklab, var(--navy), var(--brand) 8.2%) 20%, color-mix(in oklab, var(--navy), var(--brand) 18.7%) 30%, color-mix(in oklab, var(--navy), var(--brand) 33.2%) 40%, color-mix(in oklab, var(--navy), var(--brand) 50%) 50%, color-mix(in oklab, var(--navy), var(--brand) 66.8%) 60%, color-mix(in oklab, var(--navy), var(--brand) 81.3%) 70%, color-mix(in oklab, var(--navy), var(--brand) 91.8%) 80%, color-mix(in oklab, var(--navy), var(--brand) 98%) 90%, var(--brand) 100%);
+  --grad-icon: linear-gradient(135deg, var(--brand-soft) 0%, color-mix(in oklab, var(--brand-soft), var(--sky) 2%) 10%, color-mix(in oklab, var(--brand-soft), var(--sky) 8.2%) 20%, color-mix(in oklab, var(--brand-soft), var(--sky) 18.7%) 30%, color-mix(in oklab, var(--brand-soft), var(--sky) 33.2%) 40%, color-mix(in oklab, var(--brand-soft), var(--sky) 50%) 50%, color-mix(in oklab, var(--brand-soft), var(--sky) 66.8%) 60%, color-mix(in oklab, var(--brand-soft), var(--sky) 81.3%) 70%, color-mix(in oklab, var(--brand-soft), var(--sky) 91.8%) 80%, color-mix(in oklab, var(--brand-soft), var(--sky) 98%) 90%, var(--sky) 100%);
+  --grad-page: linear-gradient(180deg, var(--sky) 0%, color-mix(in oklab, var(--sky), var(--mist) 2%) 10%, color-mix(in oklab, var(--sky), var(--mist) 8.2%) 20%, color-mix(in oklab, var(--sky), var(--mist) 18.7%) 30%, color-mix(in oklab, var(--sky), var(--mist) 33.2%) 40%, color-mix(in oklab, var(--sky), var(--mist) 50%) 50%, color-mix(in oklab, var(--sky), var(--mist) 66.8%) 60%, color-mix(in oklab, var(--sky), var(--mist) 81.3%) 70%, color-mix(in oklab, var(--sky), var(--mist) 91.8%) 80%, color-mix(in oklab, var(--sky), var(--mist) 98%) 90%, var(--mist) 100%);
+  --glow-accent: radial-gradient(circle at top right, rgba(46, 132, 255, 0.14) 0%, color-mix(in srgb, rgba(46, 132, 255, 0.14), transparent 2%) 3.2%, color-mix(in srgb, rgba(46, 132, 255, 0.14), transparent 8.2%) 6.4%, color-mix(in srgb, rgba(46, 132, 255, 0.14), transparent 18.7%) 9.6%, color-mix(in srgb, rgba(46, 132, 255, 0.14), transparent 33.2%) 12.8%, color-mix(in srgb, rgba(46, 132, 255, 0.14), transparent 50%) 16%, color-mix(in srgb, rgba(46, 132, 255, 0.14), transparent 66.8%) 19.2%, color-mix(in srgb, rgba(46, 132, 255, 0.14), transparent 81.3%) 22.4%, color-mix(in srgb, rgba(46, 132, 255, 0.14), transparent 91.8%) 25.6%, color-mix(in srgb, rgba(46, 132, 255, 0.14), transparent 98%) 28.8%, transparent 32%);
+  --glow-brand: radial-gradient(circle at bottom left, rgba(16, 79, 169, 0.1) 0%, color-mix(in srgb, rgba(16, 79, 169, 0.1), transparent 2%) 2.8%, color-mix(in srgb, rgba(16, 79, 169, 0.1), transparent 8.2%) 5.6%, color-mix(in srgb, rgba(16, 79, 169, 0.1), transparent 18.7%) 8.4%, color-mix(in srgb, rgba(16, 79, 169, 0.1), transparent 33.2%) 11.2%, color-mix(in srgb, rgba(16, 79, 169, 0.1), transparent 50%) 14%, color-mix(in srgb, rgba(16, 79, 169, 0.1), transparent 66.8%) 16.8%, color-mix(in srgb, rgba(16, 79, 169, 0.1), transparent 81.3%) 19.6%, color-mix(in srgb, rgba(16, 79, 169, 0.1), transparent 91.8%) 22.4%, color-mix(in srgb, rgba(16, 79, 169, 0.1), transparent 98%) 25.2%, transparent 28%);
+  --glow-white: radial-gradient(circle at top right, rgba(255, 255, 255, 0.14) 0%, color-mix(in srgb, rgba(255, 255, 255, 0.14), transparent 2%) 3.4%, color-mix(in srgb, rgba(255, 255, 255, 0.14), transparent 8.2%) 6.8%, color-mix(in srgb, rgba(255, 255, 255, 0.14), transparent 18.7%) 10.2%, color-mix(in srgb, rgba(255, 255, 255, 0.14), transparent 33.2%) 13.6%, color-mix(in srgb, rgba(255, 255, 255, 0.14), transparent 50%) 17%, color-mix(in srgb, rgba(255, 255, 255, 0.14), transparent 66.8%) 20.4%, color-mix(in srgb, rgba(255, 255, 255, 0.14), transparent 81.3%) 23.8%, color-mix(in srgb, rgba(255, 255, 255, 0.14), transparent 91.8%) 27.2%, color-mix(in srgb, rgba(255, 255, 255, 0.14), transparent 98%) 30.6%, transparent 34%);
+  --glow-white-strong: radial-gradient(circle at top right, rgba(255, 255, 255, 0.16) 0%, color-mix(in srgb, rgba(255, 255, 255, 0.16), transparent 2%) 3.6%, color-mix(in srgb, rgba(255, 255, 255, 0.16), transparent 8.2%) 7.2%, color-mix(in srgb, rgba(255, 255, 255, 0.16), transparent 18.7%) 10.8%, color-mix(in srgb, rgba(255, 255, 255, 0.16), transparent 33.2%) 14.4%, color-mix(in srgb, rgba(255, 255, 255, 0.16), transparent 50%) 18%, color-mix(in srgb, rgba(255, 255, 255, 0.16), transparent 66.8%) 21.6%, color-mix(in srgb, rgba(255, 255, 255, 0.16), transparent 81.3%) 25.2%, color-mix(in srgb, rgba(255, 255, 255, 0.16), transparent 91.8%) 28.8%, color-mix(in srgb, rgba(255, 255, 255, 0.16), transparent 98%) 32.4%, transparent 36%);
   --radius-sm: 0.85rem;
   --radius: 1.35rem;
   --radius-lg: 2rem;
@@ -35,15 +71,14 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   font-family: 'Inter', sans-serif;
   line-height: 1.6;
   color: var(--text);
-  background:
-    radial-gradient(circle at top right, rgba(47, 137, 255, 0.14), transparent 32%),
-    radial-gradient(circle at bottom left, rgba(15, 78, 168, 0.1), transparent 28%),
-    linear-gradient(180deg, #f8fbff 0%, #eef3f9 100%);
+  background: var(--glow-accent), var(--glow-brand), var(--grad-page);
+  overflow-wrap: break-word;
 }
 
 img {
@@ -68,6 +103,7 @@ h4 {
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--text);
+  overflow-wrap: normal;
 }
 
 h1 {
@@ -108,6 +144,62 @@ li {
   color: var(--text-muted);
 }
 
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* On dark blue sections the ring turns white so it stays easy to see. */
+.hero :focus-visible,
+.cta :focus-visible,
+.portal-band :focus-visible,
+.desk-hero :focus-visible,
+footer :focus-visible {
+  outline-color: #fff;
+}
+
+button {
+  white-space: nowrap;
+}
+
+/* Code and IDs use slashed zeros so 0 and O can't be confused. */
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--code-font);
+  font-variant-numeric: slashed-zero;
+  font-feature-settings: 'zero' 1;
+}
+
+/* Highlights extend a little past the text on both sides, on every line. */
+mark {
+  padding: 0.05em 0.3em;
+  margin: 0 -0.3em;
+  border-radius: 0.3em;
+  background: var(--info-soft);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Quotes: add class="quote" to a blockquote that starts with a quote mark.
+   The opening mark hangs outside the text block so the words stay on the left edge. */
+blockquote.quote {
+  margin: 0;
+  hanging-punctuation: first last;
+}
+
+blockquote.quote p:first-child {
+  text-indent: -0.45em;
+}
+
+@supports (hanging-punctuation: first) {
+  blockquote.quote p:first-child {
+    text-indent: 0;
+  }
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -126,8 +218,9 @@ li {
 }
 
 header {
-  padding: 4.75rem 1.5rem 2rem;
-  text-align: center;
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 4.75rem 0 2rem;
 }
 
 .brand-mark {
@@ -140,13 +233,12 @@ header {
 }
 
 header h1 {
-  max-width: 12ch;
-  margin-inline: auto;
+  max-width: 15ch;
 }
 
 .header-note {
   max-width: 42rem;
-  margin: 1.25rem auto 0;
+  margin: 1.25rem 0 0;
   font-size: 1.15rem;
 }
 
@@ -166,7 +258,7 @@ nav {
 .nav-inner {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 1rem;
   padding: 0.65rem;
 }
@@ -174,7 +266,7 @@ nav {
 nav ul {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.35rem;
   list-style: none;
   margin: 0;
@@ -188,7 +280,8 @@ nav a {
   color: var(--text-muted);
   text-decoration: none;
   font-weight: 600;
-  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition);
 }
 
 nav a:hover,
@@ -199,8 +292,8 @@ nav a:focus-visible {
 
 nav a.active {
   color: #fff;
-  background: linear-gradient(135deg, var(--brand), var(--accent));
-  box-shadow: 0 10px 24px rgba(15, 78, 168, 0.25);
+  background: var(--grad-brand);
+  box-shadow: var(--shadow-brand-sm);
 }
 
 .nav-toggle {
@@ -224,7 +317,25 @@ main > div {
 }
 
 .animation-fade-up {
+  /* The whole section fades as one group (one layer), so overlapping parts never show through each other. */
   animation: fade-up 700ms ease both;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animation-fade-up {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }
 
 @keyframes fade-up {
@@ -252,15 +363,24 @@ button[type='submit'] {
   text-decoration: none;
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
-  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), color var(--transition);
+  white-space: nowrap;
+  /* Only transform, colour and background animate: no box-shadow or layout changes, so it stays smooth. */
+  transition: transform var(--transition), background-color var(--transition), color var(--transition);
   cursor: pointer;
 }
 
 .btn-primary,
 button[type='submit'] {
   color: #fff;
-  background: linear-gradient(135deg, var(--brand), var(--accent));
-  box-shadow: 0 16px 36px rgba(15, 78, 168, 0.22);
+  background: var(--grad-brand);
+  box-shadow: var(--shadow-brand-sm);
+}
+
+.hero .btn-primary,
+.cta .btn-primary,
+.portal-band .btn-primary,
+.desk-hero .btn-primary {
+  box-shadow: var(--shadow-on-dark-sm);
 }
 
 .btn-secondary {
@@ -304,10 +424,9 @@ button[type='submit']:focus-visible {
   align-items: center;
   overflow: hidden;
   padding: clamp(1.5rem, 4vw, 3rem);
-  background:
-    linear-gradient(135deg, rgba(8, 34, 70, 0.96), rgba(19, 86, 170, 0.9)),
-    #0e3b75;
+  background: var(--grad-hero), var(--brand-deep);
   color: #fff;
+  box-shadow: var(--shadow-brand);
 }
 
 .hero-content {
@@ -322,7 +441,7 @@ button[type='submit']:focus-visible {
 
 .hero p {
   max-width: 38rem;
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--on-dark);
   font-size: 1.08rem;
 }
 
@@ -336,8 +455,8 @@ button[type='submit']:focus-visible {
 .hero-image-container {
   overflow: hidden;
   border-radius: calc(var(--radius) - 0.2rem);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--on-dark-line);
+  box-shadow: var(--shadow-on-dark);
 }
 
 .hero-image-container img,
@@ -359,7 +478,6 @@ button[type='submit']:focus-visible {
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--border);
-  text-align: center;
 }
 
 .trust-item strong {
@@ -379,13 +497,11 @@ button[type='submit']:focus-visible {
 .page-intro,
 .page-header {
   padding: clamp(1.5rem, 4vw, 2.6rem);
-  text-align: center;
 }
 
 .page-intro p,
 .page-header p {
   max-width: 46rem;
-  margin-inline: auto;
 }
 
 .home-services-grid,
@@ -410,6 +526,12 @@ button[type='submit']:focus-visible {
   margin-bottom: 0.75rem;
 }
 
+/* Card headings sit in narrow columns: sized so whole words always fit (headings never split mid-word). */
+.about-card h2 {
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.15;
+}
+
 .service-icon {
   display: inline-flex;
   align-items: center;
@@ -418,7 +540,7 @@ button[type='submit']:focus-visible {
   height: 3.3rem;
   margin-bottom: 1rem;
   border-radius: 1rem;
-  background: linear-gradient(135deg, var(--brand-soft), #f7fbff);
+  background: var(--grad-icon);
 }
 
 .service-icon svg {
@@ -468,11 +590,9 @@ button[type='submit']:focus-visible {
   overflow: hidden;
   padding: clamp(2rem, 4vw, 3rem);
   border-radius: var(--radius-lg);
-  background:
-    radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 34%),
-    linear-gradient(135deg, #0a376f, #0f4ea8 58%, #1b74e4);
+  background: var(--glow-white), var(--grad-cta);
   color: #fff;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-brand);
 }
 
 .cta h2,
@@ -594,7 +714,7 @@ button[type='submit']:focus-visible {
   padding: 1rem 1.1rem;
   border-radius: 1rem;
   background: var(--brand-soft);
-  border: 1px solid #cfe0ff;
+  border: 1px solid var(--note-border);
 }
 
 form {
@@ -624,10 +744,11 @@ textarea {
   resize: vertical;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-  outline: 3px solid rgba(47, 137, 255, 0.16);
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 1px;
   border-color: var(--accent);
 }
 
@@ -641,7 +762,7 @@ textarea:focus {
 footer {
   margin-top: auto;
   padding: 3.5rem 1.5rem 2rem;
-  background: #081b33;
+  background: var(--night);
   border-top: 4px solid var(--accent);
 }
 
@@ -658,7 +779,7 @@ footer {
 .footer-col a,
 .footer-copy,
 .footer-col li {
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--on-dark-muted);
 }
 
 .footer-brand .brand-mark,
@@ -675,18 +796,15 @@ footer {
   width: min(1120px, 100%);
   margin: 0 auto;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  text-align: center;
+  border-top: 1px solid var(--on-dark-line);
 }
 
 .desk-hero {
   padding: clamp(1.7rem, 4vw, 2.5rem);
   border-radius: var(--radius-lg);
-  background:
-    radial-gradient(circle at top right, rgba(255, 255, 255, 0.16), transparent 36%),
-    linear-gradient(135deg, #0b325f, #0f4ea8);
+  background: var(--glow-white-strong), var(--grad-desk);
   color: #fff;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-brand);
 }
 
 .desk-hero h2,
@@ -712,7 +830,7 @@ footer {
   padding: 1rem;
   border-radius: 1rem;
   background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--on-dark-line);
 }
 
 .stat-card h3,
@@ -768,7 +886,6 @@ footer {
   border-left-color: var(--accent);
   box-shadow: var(--shadow-sm);
   transform: translateY(-1px);
-  outline: none;
 }
 
 .ticket-item-top,
@@ -799,24 +916,24 @@ footer {
 
 .status.open,
 .priority.medium {
-  background: #fff2d7;
+  background: var(--warning-soft);
   color: var(--warning);
 }
 
 .status.in-progress,
 .priority.high {
-  background: #dcecff;
+  background: var(--info-soft);
   color: var(--brand-strong);
 }
 
 .status.awaiting-customer,
 .priority.low {
-  background: #edeef2;
-  color: #5e6678;
+  background: var(--neutral-soft);
+  color: var(--neutral-ink);
 }
 
 .status.resolved {
-  background: #dff4e6;
+  background: var(--success-soft);
   color: var(--success);
 }
 
@@ -877,7 +994,7 @@ footer {
   }
 
   nav a {
-    text-align: center;
+    text-align: left;
   }
 
   .desk-layout {
@@ -887,9 +1004,11 @@ footer {
 
 @media (max-width: 640px) {
   header {
+    width: min(1120px, calc(100% - 1.25rem));
     padding-top: 3.5rem;
   }
 
+  nav,
   main {
     width: min(1120px, calc(100% - 1.25rem));
   }
@@ -924,13 +1043,12 @@ nav a.nav-login:focus-visible {
 }
 
 .portal-band {
-  width: min(1120px, calc(100% - 2rem));
-  margin: 0 auto 3rem;
+  margin: 0 0 2rem;
   padding: clamp(1.5rem, 4vw, 2.75rem);
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, var(--brand-strong), var(--brand));
+  background: var(--grad-band);
   color: #fff;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-brand);
 }
 
 .portal-band h2 {
@@ -942,7 +1060,7 @@ nav a.nav-login:focus-visible {
 
 .portal-band p,
 .portal-band li {
-  color: #e8f1ff;
+  color: var(--brand-soft);
   max-width: 62ch;
 }
 
@@ -959,7 +1077,7 @@ nav a.nav-login:focus-visible {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #bcd6ff !important;
+  color: var(--kicker-on-dark) !important;
 }
 
 .portal-band .btn-secondary {
@@ -997,7 +1115,7 @@ footer nav.footer-col a.nav-login {
   border-radius: 0;
   background: none;
   box-shadow: none;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--on-dark-muted);
 }
 
 footer nav.footer-col a:hover,
