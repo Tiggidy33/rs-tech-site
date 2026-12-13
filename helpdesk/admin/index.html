@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Desk · R &amp; S Technologies</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DhKe3lorYWo5sWkwkFk4lsh30npaAbiGU1FqXZah3gI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--top:#1f2a33;--top2:#2c3a45;--nav:#24313b;--navhi:#33444f;--navtxt:#d9e2e8;--accent:#5fb3a5;--bg:#eef1f3;--card:#fff;--ink:#1d2730;--mute:#5d6b76;--line:#d5dbe0;--line2:#e6eaed;--link:#1f6fb2;--hdr:#f4f6f7;--p1:#c83c3c;--p2:#e08a1e;--p3:#5c9bd6;--ok:#2e8540;--wn:#f7f1d9;--wnb:#e2c96b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",Arial,system-ui,sans-serif}
+input,textarea,select{-webkit-user-select:text;user-select:text;font:inherit;color:var(--ink)}
+img,a{-webkit-user-drag:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+[hidden]{display:none!important}
+/* top banner */
+.banner{height:50px;background:var(--top);color:#fff;display:flex;align-items:center;gap:14px;padding:0 14px;position:sticky;top:0;z-index:5;border-bottom:3px solid var(--accent)}
+.brand{font-weight:700;font-size:16px;letter-spacing:.2px;white-space:nowrap}.brand span{color:var(--accent);font-weight:600;margin-left:6px}
+.banner .sp{flex:1}
+.gsearch{width:min(320px,40vw);height:30px;border-radius:15px;border:1px solid #455663;background:var(--top2);color:#fff;padding:0 12px}
+.gsearch::placeholder{color:#a9b6bf}
+.bbtn{height:30px;padding:0 10px;border:1px solid #455663;background:transparent;color:#dfe7ec;border-radius:4px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
+.who{font-size:13px;color:#cfd9df;white-space:nowrap}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#10201d;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+/* shell */
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 53px)}
+nav.nav{background:var(--nav);color:var(--navtxt);padding:10px 0;position:sticky;top:53px;height:calc(100vh - 53px);overflow:auto}
+.nav input{display:block;width:calc(100% - 20px);margin:0 10px 10px;height:30px;border-radius:4px;border:1px solid #3d4f5b;background:#1b252d;color:#fff;padding:0 10px}
+.app{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:#8fa3af;padding:10px 16px 4px}
+.mod{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:transparent;color:var(--navtxt);padding:7px 16px 7px 26px;font-size:14px}
+.mod:hover{background:var(--navhi)}.mod.on{background:var(--navhi);box-shadow:inset 3px 0 0 var(--accent);color:#fff}
+.cnt{font-size:11px;background:#3b4d59;border-radius:9px;padding:0 7px;min-width:20px;text-align:center}.cnt.hot{background:var(--p1);color:#fff}
+main.work{padding:14px;min-width:0}
+/* panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:3px}
+.phead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--hdr)}
+.phead h1{font-size:16px;margin:0;font-weight:600}
+.phead .sp{flex:1}
+.btn{height:30px;padding:0 12px;border:1px solid #b9c3ca;background:#fff;border-radius:3px;color:var(--ink)}
+.btn:hover{background:#f2f5f7}
+.btn.pri{background:#2f6f62;border-color:#2f6f62;color:#fff}.btn.pri:hover{background:#285f54}
+.btn.red{color:var(--p1);border-color:#e0b3b3}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.crumb{padding:6px 12px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.crumb b{color:var(--link);font-weight:600}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}.live.bad i{background:var(--p1);animation:none}@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+select.sm,input.sm{height:30px;border:1px solid #b9c3ca;border-radius:3px;padding:0 8px;background:#fff}
+/* list */
+.lwrap{overflow-x:auto}
+table.list{border-collapse:collapse;width:100%;font-size:13px}
+table.list th{background:var(--hdr);text-align:left;font-weight:600;color:#36434d;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer}
+table.list th:hover{color:var(--link)}table.list th .ar{color:var(--mute);font-size:10px;margin-left:3px}
+table.list td{padding:7px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+table.list tbody tr:nth-child(even) td{background:#fafbfc}
+table.list tbody tr:hover td{background:#eaf3f1}
+table.list tr.unread td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.num{color:var(--link);font-weight:600;cursor:pointer;border:0;background:none;padding:0;white-space:nowrap}
+.num:hover{text-decoration:underline}
+.pri{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.pri i{width:9px;height:9px;border-radius:50%}
+.pri.High i{background:var(--p1)}.pri.Medium i{background:var(--p2)}.pri.Low i{background:var(--p3)}
+.state{white-space:nowrap}.state.New{font-weight:700}
+.late{color:var(--p1);font-weight:600}
+.lfoot{display:flex;justify-content:flex-end;padding:7px 12px;font-size:12px;color:var(--mute)}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+/* form */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;padding:16px 22px}
+@media (max-width:980px){.fgrid{grid-template-columns:1fr}.shell{grid-template-columns:1fr}nav.nav{position:static;height:auto}}
+.fld{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:10px;margin:5px 0}
+.fld label{text-align:right;color:#36434d;font-size:13px}
+.fld .ro,.fld input,.fld select,.fld textarea{width:100%;min-height:30px;border:1px solid #c6ced4;border-radius:3px;padding:5px 8px;background:#fff;font-size:13px}
+.fld .ro{background:#f3f5f6;color:#34414b;overflow-wrap:anywhere}
+.fld.wide{grid-column:1/-1;grid-template-columns:150px 1fr}
+.fld .ro.multi{white-space:pre-wrap;min-height:70px}
+.req::before{content:"*";color:var(--p1);margin-right:3px}
+.sect{margin:0 22px;border-top:1px solid var(--line);padding:12px 0 6px}
+.sect h2{font-size:14px;margin:0 0 8px;font-weight:600}
+.ntabs{display:flex;gap:0;border-bottom:1px solid var(--line)}
+.ntabs button{border:1px solid transparent;border-bottom:0;background:none;padding:7px 14px;color:var(--mute);border-radius:3px 3px 0 0}
+.ntabs button[aria-selected=true]{background:#fff;border-color:var(--line);color:var(--ink);font-weight:600;margin-bottom:-1px}
+.nbox{border:1px solid var(--line);border-top:0;padding:10px;background:#fff}
+.nbox textarea{width:100%;min-height:80px;border:1px solid #c6ced4;border-radius:3px;padding:8px;font-size:13px}
+.nbox.wn textarea{background:var(--wn);border-color:var(--wnb)}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#36434d}
+.msg{font-size:13px;font-weight:600;min-height:1.3em;margin:6px 0 0}.msg.ok{color:var(--ok)}.msg.bad{color:var(--p1)}
+/* activity */
+.act{list-style:none;margin:0;padding:0}
+.act li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.act .avatar{width:30px;height:30px;background:#c9d6dc;color:#26343e}
+.act .card{border:1px solid var(--line);border-radius:3px;padding:8px 10px;background:#fff}
+.act .card.wn{background:var(--wn);border-color:var(--wnb)}
+.act .meta{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--mute);margin-bottom:4px;flex-wrap:wrap}
+.act .meta b{color:var(--ink)}
+.act .tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.act .body{white-space:pre-wrap;font-size:13px}
+.act .chg{font-size:12px;color:#36434d}
+/* reports */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;padding:12px}
+.widget{border:1px solid var(--line);border-radius:3px;background:#fff}
+.widget h3{margin:0;padding:8px 12px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line2);background:var(--hdr)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:12px}
+.kpi{border:1px solid var(--line);border-radius:3px;background:#fff;padding:12px 14px;border-top:3px solid var(--accent)}
+.kpi strong{display:block;font-size:26px;font-weight:700;line-height:1.1}.kpi span{font-size:12px;color:var(--mute)}
+.bars{display:grid;gap:7px;padding:12px;font-size:13px}.bar{display:grid;grid-template-columns:minmax(90px,190px) 1fr 36px;gap:10px;align-items:center}.bar i{display:block;height:12px;border-radius:2px;background:#4f8f83}.bar b{text-align:right}
+.week{display:flex;align-items:flex-end;gap:6px;height:160px;padding:12px 12px 0;border-bottom:1px solid var(--line2)}.week div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px}.week i{display:block;width:100%;max-width:34px;background:#4f8f83;min-height:2px}
+.wkl{display:flex;gap:6px;padding:4px 12px 10px}.wkl span{flex:1;text-align:center;font-size:10px;color:var(--mute)}
+/* sign-in */
+.gate{min-height:calc(100vh - 53px);display:grid;place-items:center;padding:20px}
+.gate .panel{width:min(420px,100%)}
+.gate form{padding:16px}
+.gate label{display:block;font-size:13px;color:#36434d;margin-bottom:4px}
+.gate input{width:100%;height:34px;border:1px solid #b9c3ca;border-radius:3px;padding:0 10px;margin-bottom:10px}
+.gate p{margin:0 16px;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="banner">
+<div class="brand">R &amp; S Technologies<span>Service Desk</span></div>
+<div class="sp"></div>
+<input class="gsearch" id="gs" type="search" placeholder="Search incidents" aria-label="Search incidents" hidden>
+<button class="bbtn" id="alerts" type="button" hidden title="Desktop notification when a new incident arrives while this page is open">Alerts: off</button>
+<a class="bbtn" href="/admin/" id="toir" hidden>IR admin portal</a>
+<span class="who" id="whoname" hidden></span><span class="avatar" id="av" hidden></span>
+<button class="bbtn" id="signout" type="button" hidden>Sign out</button>
+</div>
+
+<div class="gate" id="gate">
+<div class="panel">
+<div class="phead"><h1>Admin verification</h1></div>
+<p style="margin-top:12px">A 6-digit code is emailed only to people the owner has approved for help desk access.</p>
+<form id="g1"><label for="gemail">Email</label><input type="email" id="gemail" required autocomplete="email" maxlength="254"><button class="btn pri" type="submit" id="g1b">Email me a code</button></form>
+<form id="g2" hidden><label for="gcode">6-digit code</label><input type="text" id="gcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required><button class="btn pri" type="submit" id="g2b">Sign in</button> <button class="btn" type="button" id="gback">Use a different email</button></form>
+<p id="glog" class="msg" role="status" style="margin-bottom:14px"></p>
+</div>
+</div>
+
+<div class="shell" id="shell" hidden>
+<nav class="nav" aria-label="Application navigator">
+<input id="nf" type="search" placeholder="Filter navigator" aria-label="Filter navigator">
+<div class="app">Incident</div>
+<button class="mod" data-v="new">Create New</button>
+<button class="mod" data-v="list" data-f="open">Open <span class="cnt" data-c="open"></span></button>
+<button class="mod" data-v="list" data-f="new">Open – Unanswered <span class="cnt hot" data-c="new"></span></button>
+<button class="mod" data-v="list" data-f="high">High priority <span class="cnt" data-c="high"></span></button>
+<button class="mod" data-v="list" data-f="wait">Waiting on customer <span class="cnt" data-c="wait"></span></button>
+<button class="mod" data-v="list" data-f="resolved">Resolved <span class="cnt" data-c="resolved"></span></button>
+<button class="mod" data-v="list" data-f="all">All <span class="cnt" data-c="all"></span></button>
+<div class="app">Reports</div>
+<button class="mod" data-v="reports">Overview</button>
+<button class="mod" id="csv" type="button">Export all to CSV</button>
+</nav>
+<main class="work" id="work"></main>
+</div>
+
+<script>
+// Nothing on the page can be selected, copied, dragged or right-clicked (typing in form boxes still works).
+const typing=e=>e.target.closest&&e.target.closest('input,textarea,select');
+['contextmenu','copy','cut','dragstart','selectstart'].forEach(ev=>document.addEventListener(ev,e=>{if(!typing(e))e.preventDefault()}));
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&(['s','p','u'].includes(k)||(['a','c','x'].includes(k)&&!typing(e))))e.preventDefault();if((e.ctrlKey||e.metaKey)&&e.shiftKey&&['i','j','c'].includes(k))e.preventDefault();if(e.key==='F12')e.preventDefault()});
+if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(e){}document.documentElement.style.display='none'}
+(()=>{
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SS=(()=>{try{return window.sessionStorage}catch(e){return null}})(),LS=(()=>{try{return window.localStorage}catch(e){return null}})();
+const API=/^localhost$|^127\.0\.0\.\d+$/.test(location.hostname)?(LS?.getItem('hd-api')||'http://localhost:9200'):'https://rs-tech-api.vercel.app';
+let TOKEN=null,USER=null,T=[],META={statuses:['New','In progress','Waiting on customer','Resolved','Closed'],priorities:['High','Medium','Low'],categories:[],sources:[]},SEEN=null,LIVEOK=true;
+let VIEW={v:'list',f:'open',sort:'created',dir:1,q:''};
+const DONE=new Set(['Resolved','Closed']);
+const can=p=>!!USER?.perms?.includes(p);
+async function api(path,method='GET',body){
+ let r;try{r=await fetch(API+path,{method,headers:{Authorization:'Bearer '+(TOKEN||''),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'})}
+ catch(e){throw new Error('Could not reach the server. Check your connection.')}
+ const j=await r.json().catch(()=>({}));
+ if(r.status===401&&TOKEN){end('Your session ended. Please sign in again.');throw new Error('Please sign in again.')}
+ if(!r.ok)throw new Error(j.message||('Server error '+r.status));return j}
+const say=(el,t,ok)=>{if(!el)return;el.textContent=t;el.className='msg'+(ok===true?' ok':ok===false?' bad':'')};
+
+// ---- Sign-in (same accounts and codes as the IR admin portal) ----
+function start(u){USER=u;
+ if(u.portal!=='admin'){end('Admin verification is required. Enter your email to get a code.');return}
+ if(!can('tickets.view')){end("Your account doesn't have help desk access. Only the owner can grant it.");return}
+ $('#gate').hidden=true;$('#shell').hidden=false;['#gs','#alerts','#whoname','#av','#signout'].forEach(s=>$(s).hidden=false);
+ $('#whoname').textContent=u.name||u.email;$('#av').textContent=(u.name||u.email).split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+ $('#toir').hidden=!u.perms.some(p=>['requests.view','data.publish','users.manage'].includes(p));
+ $$('.mod[data-v="new"]').forEach(b=>b.hidden=!can('tickets.update'));
+ const h=location.hash.match(/^#(RST-\d+)$/);load(true).then(()=>{if(h)go({v:'form',id:h[1]});else go({v:'list',f:'open'})})}
+function end(msg){USER=null;TOKEN=null;T=[];SEEN=null;try{SS?.removeItem('irdm-admin-session')}catch(e){}
+ $('#shell').hidden=true;$('#gate').hidden=false;['#gs','#alerts','#whoname','#av','#signout','#toir'].forEach(s=>$(s).hidden=true);$('#g1').hidden=false;$('#g2').hidden=true;say($('#glog'),msg||'',msg?false:null)}
+$('#signout').onclick=async()=>{try{await api('/api/admin?a=logout','POST')}catch(e){}end('Signed out.')};
+let EM='';
+$('#g1').onsubmit=async e=>{e.preventDefault();EM=$('#gemail').value.trim().toLowerCase();$('#g1b').disabled=true;say($('#glog'),'Sending…');
+ try{const j=await api('/api/admin?a=login','POST',{email:EM,portal:'admin'});say($('#glog'),j.message,true);$('#g1').hidden=true;$('#g2').hidden=false;$('#gcode').value='';$('#gcode').focus()}
+ catch(err){say($('#glog'),err.message,false)}finally{$('#g1b').disabled=false}};
+$('#gback').onclick=()=>{$('#g2').hidden=true;$('#g1').hidden=false;say($('#glog'),'')};
+$('#g2').onsubmit=async e=>{e.preventDefault();$('#g2b').disabled=true;say($('#glog'),'Checking…');
+ try{const j=await api('/api/admin?a=verify','POST',{email:EM,code:$('#gcode').value.trim()});TOKEN=j.token;try{SS?.setItem('irdm-admin-session',j.token)}catch(e){}say($('#glog'),'');start(j.user)}
+ catch(err){say($('#glog'),err.message,false)}finally{$('#g2b').disabled=false}};
+
+// ---- Helpers ----
+const when=iso=>iso?new Date(iso).toLocaleString('en-US',{year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',minute:'2-digit'}):'';
+function dur(ms){if(ms==null||!isFinite(ms))return '—';const m=ms/60000;if(m<60)return Math.max(1,Math.round(m))+' min';const h=m/60;if(h<48)return (h<10?h.toFixed(1):Math.round(h))+' hr';return (h/24).toFixed(1)+' days'}
+const short=t=>{const s=(t.notes||'').split('\n')[0].trim();return s?(s.length>80?s.slice(0,80)+'…':s):`${t.category} request`};
+const initials=s=>String(s||'?').split(/[\s@.]+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+const FILTERS={open:['Open','State is not Resolved or Closed',t=>!DONE.has(t.status)],new:['Open – Unanswered','State = New',t=>t.status==='New'],high:['High priority','Active = true AND Priority = High',t=>!DONE.has(t.status)&&t.priority==='High'],wait:['Waiting on customer','State = Waiting on customer',t=>t.status==='Waiting on customer'],resolved:['Resolved','State = Resolved OR Closed',t=>DONE.has(t.status)],all:['All','All incidents',()=>true]};
+function counts(){for(const [k,[, ,fn]] of Object.entries(FILTERS)){const n=T.filter(fn).length;$$(`[data-c="${k}"]`).forEach(c=>c.textContent=n||'')}
+ const n=T.filter(t=>t.status==='New').length;document.title=(n?`(${n}) `:'')+'Service Desk · R & S Technologies'}
+
+// ---- Data ----
+async function load(first){
+ try{const j=await api('/api/tickets');T=j.tickets||[];META={...META,...j};LIVEOK=true;
+  const ids=new Set(T.map(t=>t.id));if(SEEN){const fresh=T.filter(t=>!SEEN.has(t.id));if(fresh.length)notify(fresh)}SEEN=ids;
+  counts();if(!first)refreshView()}
+ catch(e){LIVEOK=false;if(!first)refreshView();else throw e}}
+function refreshView(){if(VIEW.v==='list')list();else if(VIEW.v==='reports')reports();else if(VIEW.v==='form')form(true)}
+function go(v){VIEW={...VIEW,...v};$$('.mod').forEach(b=>b.classList.toggle('on',(b.dataset.v===VIEW.v&&(VIEW.v!=='list'||b.dataset.f===VIEW.f))));
+ if(VIEW.v==='form')history.replaceState(null,'','#'+VIEW.id);else history.replaceState(null,'',location.pathname);
+ if(VIEW.v==='list')list();else if(VIEW.v==='form')form();else if(VIEW.v==='new')newForm();else reports();window.scrollTo(0,0)}
+$$('.mod[data-v]').forEach(b=>b.onclick=()=>go({v:b.dataset.v,...(b.dataset.f?{f:b.dataset.f,q:''}:{})}));
+$('#nf').oninput=e=>{const q=e.target.value.toLowerCase();$$('.mod').forEach(b=>b.style.display=!q||b.textContent.toLowerCase().includes(q)?'':'none')};
+$('#gs').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value.trim();const hit=T.find(t=>t.id.toLowerCase()===q.toLowerCase());if(hit)go({v:'form',id:hit.id});else go({v:'list',f:'all',q})}});
+const liveTag=()=>`<span class="live${LIVEOK?'':' bad'}"><i></i>${LIVEOK?'Live · refreshes every 30 seconds':'Connection problem · retrying'}</span>`;
+
+// ---- List view ----
+function list(){
+ const [title,crumb,fn]=FILTERS[VIEW.f];const q=VIEW.q.toLowerCase();
+ let rows=T.filter(fn).filter(t=>!q||[t.id,t.name,t.email,t.phone,t.device,t.category,t.notes,t.status].join(' ').toLowerCase().includes(q));
+ const rank={High:0,Medium:1,Low:2},key=VIEW.sort,dir=VIEW.dir;
+ rows.sort((a,b)=>{let x=a[key],y=b[key];if(key==='priority'){x=rank[x];y=rank[y]}if(key==='short'){x=short(a);y=short(b)}return (x>y?1:x<y?-1:0)*dir});
+ const cols=[['id','Number'],['created','Opened'],['short','Short description'],['name','Caller'],['priority','Priority'],['status','State'],['category','Category'],['updated','Updated']];
+ const day=Date.now()-864e5;
+ $('#work').innerHTML=`<div class="panel"><div class="phead"><h1>Incidents</h1><span class="sp"></span>${liveTag()}
+ <input class="sm" id="lq" type="search" placeholder="Search" value="${esc(VIEW.q)}" aria-label="Search this list" style="width:200px">
+ ${can('tickets.update')?'<button class="btn pri" id="lnew" type="button">New</button>':''}<button class="btn" id="lref" type="button">Refresh</button></div>
+ <div class="crumb">All &gt; <b>${esc(crumb)}</b>${VIEW.q?` &gt; <b>Keywords = ${esc(VIEW.q)}</b>`:''}</div>
+ <div class="lwrap"><table class="list"><thead><tr>${cols.map(([k,l])=>`<th data-k="${k}">${l}${VIEW.sort===k?`<span class="ar">${dir>0?'▲':'▼'}</span>`:''}</th>`).join('')}</tr></thead><tbody>
+ ${rows.length?rows.map(t=>{const late=t.status==='New'&&new Date(t.created)<day;return `<tr class="${t.status==='New'?'unread':''}"><td><button class="num" data-id="${esc(t.id)}">${esc(t.id)}</button></td><td style="white-space:nowrap" class="${late?'late':''}" title="${late?'Over 24 hours with no reply':''}">${esc(when(t.created))}</td><td>${esc(short(t))}</td><td>${esc(t.name)}</td><td><span class="pri ${esc(t.priority)}"><i></i>${esc(t.priority)}</span></td><td><span class="state ${esc(t.status.replace(/\s/g,''))}">${esc(t.status)}</span></td><td>${esc(t.category)}</td><td style="white-space:nowrap">${esc(when(t.updated))}</td></tr>`}).join(''):`<tr><td colspan="8" class="empty">${T.length?'No records to display.':'No incidents yet. They appear here as soon as someone submits the form on your website.'}</td></tr>`}
+ </tbody></table></div><div class="lfoot">${rows.length?`1 to ${rows.length} of ${rows.length}`:'0 records'}</div></div>`;
+ $('#work').querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;VIEW.dir=VIEW.sort===k?-VIEW.dir:(k==='created'||k==='updated'?-1:1);VIEW.sort=k;list()});
+ $('#work').querySelectorAll('.num').forEach(b=>b.onclick=()=>go({v:'form',id:b.dataset.id}));
+ const lq=$('#lq');lq.oninput=()=>{VIEW.q=lq.value;const pos=lq.selectionStart;list();const n=$('#lq');n.focus();n.setSelectionRange(pos,pos)};
+ $('#lref').onclick=()=>load();if($('#lnew'))$('#lnew').onclick=()=>go({v:'new'})}
+
+// ---- Form view (one incident) ----
+function form(soft){
+ const t=T.find(x=>x.id===VIEW.id);if(!t){$('#work').innerHTML='<div class="panel"><div class="empty">That incident no longer exists.</div></div>';return}
+ // Keep what's being typed when the page refreshes itself.
+ const keep=soft&&$('#ac')?{ac:$('#ac').value,wn:$('#wnote').value,st:$('#fst').value,pr:$('#fpr').value,tab:$('#ntabs [aria-selected=true]')?.dataset.t,mail:$('#fmail').checked}:null;
+ const ed=can('tickets.update'),ro=v=>`<div class="ro">${esc(v||'')}</div>`;
+ const fld=(l,v,cls='')=>`<div class="fld ${cls}"><label>${l}</label>${v}</div>`;
+ const sel=(id,opts,cur)=>ed?`<select id="${id}">${opts.map(o=>`<option${o===cur?' selected':''}>${esc(o)}</option>`).join('')}</select>`:ro(cur);
+ const hist=[...(t.history||[])].reverse();
+ $('#work').innerHTML=`<div class="panel"><div class="phead"><button class="btn" id="fback" type="button" title="Back to list">‹ Back</button><h1>Incident <span style="font-weight:400">${esc(t.id)}</span></h1><span class="sp"></span>${liveTag()}
+ ${ed?`<button class="btn pri" id="fupd" type="button">Update</button>${DONE.has(t.status)?'':'<button class="btn" id="fres" type="button">Resolve</button>'}<button class="btn red" id="fdel" type="button">Delete</button>`:''}</div>
+ <div class="fgrid"><div>
+ ${fld('Number',ro(t.id))}${fld('Caller',ro(t.name))}${fld('Email',t.email?`<div class="ro"><a href="mailto:${esc(t.email)}?subject=${encodeURIComponent('Your ticket '+t.id)}">${esc(t.email)}</a></div>`:ro('—'))}${fld('Phone',t.phone?`<div class="ro"><a href="tel:${esc(t.phone.replace(/[^\d+]/g,''))}">${esc(t.phone)}</a></div>`:ro('—'))}${fld('Category',ro(t.category))}${fld('Device or platform',ro(t.device||'—'))}${fld('Channel',ro(t.source||'Website'))}
+ </div><div>
+ ${fld('Opened',ro(when(t.created)))}${fld('State',sel('fst',META.statuses,t.status))}${fld('Priority',sel('fpr',META.priorities,t.priority))}${fld('First response',ro(t.firstResponse?dur(new Date(t.firstResponse)-new Date(t.created))+' after opened':'Not yet'))}${fld('Resolved',ro(t.resolved?when(t.resolved)+' ('+dur(new Date(t.resolved)-new Date(t.created))+')':''))}${fld('Updated',ro(when(t.updated)))}
+ </div>
+ ${fld('Short description',ro(short(t)),'wide')}${fld('Description',`<div class="ro multi">${esc(t.notes||'No details given.')}</div>`,'wide')}
+ </div>
+ ${ed?`<div class="sect"><h2>Notes</h2><div class="ntabs" id="ntabs" role="tablist"><button type="button" role="tab" data-t="ac" aria-selected="true">Additional comments (Customer visible)</button><button type="button" role="tab" data-t="wn" aria-selected="false">Work notes</button></div>
+ <div class="nbox" id="box-ac"><textarea id="ac" maxlength="2000" placeholder="Reply to ${esc(t.name)}. This is emailed to the customer when you click Update."></textarea><label class="chk" style="margin-top:6px"><input type="checkbox" id="fmail" ${t.email?'checked':'disabled'}> Email the customer about this update${t.email?'':' (no email on file)'}</label></div>
+ <div class="nbox wn" id="box-wn" hidden><textarea id="wnote" maxlength="2000" placeholder="Internal only. The customer never sees work notes."></textarea></div>
+ <p id="flog" class="msg" role="status"></p></div>`:''}
+ <div class="sect"><h2>Activity</h2><ul class="act">${hist.map(h=>{const who=h.by==='customer'?t.name:h.by;const kind=h.internal?'Work notes':h.by==='customer'?'Created':'Additional comments';
+  return `<li><span class="avatar">${esc(initials(who))}</span><div class="card ${h.internal?'wn':''}"><div class="meta"><span><b>${esc(who)}</b> · <span class="tag">${kind}</span></span><span>${esc(when(h.at))}${h.internal?'':h.emailed?' · Email sent':h.by==='customer'?'':' · Not emailed'}</span></div>
+  <div class="chg">State: ${esc(h.status)}${h.priority?' · Priority: '+esc(h.priority):''}</div>${h.note?`<div class="body">${esc(h.note)}</div>`:''}</div></li>`}).join('')}</ul></div></div>`;
+ $('#fback').onclick=()=>go({v:'list'});
+ if(!ed)return;
+ const tab=k=>{$$('#ntabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));$('#box-ac').hidden=k!=='ac';$('#box-wn').hidden=k!=='wn'};
+ $$('#ntabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+ if(keep){$('#ac').value=keep.ac;$('#wnote').value=keep.wn;$('#fst').value=keep.st;$('#fpr').value=keep.pr;$('#fmail').checked=keep.mail&&!!t.email;tab(keep.tab||'ac')}
+ const save=async(forceState)=>{const L=$('#flog'),st=forceState||$('#fst').value,pr=$('#fpr').value,ac=$('#ac').value.trim(),wn=$('#wnote').value.trim(),mail=$('#fmail').checked;
+  if(st===t.status&&pr===t.priority&&!ac&&!wn){say(L,'Nothing changed. Change the state or priority, or add a note.',false);return}
+  $$('.phead .btn').forEach(b=>b.disabled=true);say(L,'Saving…');let emailed=false,err=null;
+  try{
+   if(st!==t.status||pr!==t.priority||ac){const j=await api('/api/tickets','PATCH',{id:t.id,status:st,priority:pr,note:ac,internal:false,notify:mail});T[T.findIndex(x=>x.id===t.id)]=j.ticket;emailed=j.emailed;err=j.emailError}
+   if(wn){const j=await api('/api/tickets','PATCH',{id:t.id,note:wn,internal:true});T[T.findIndex(x=>x.id===t.id)]=j.ticket}
+   counts();form();say($('#flog'),err?`Saved, but the email didn't send (${err}). Contact ${t.email} directly.`:emailed?`Updated. ${t.name} has been emailed.`:'Updated.',!err)}
+  catch(e){say(L,e.message,false);$$('.phead .btn').forEach(b=>b.disabled=false)}};
+ $('#fupd').onclick=()=>save();if($('#fres'))$('#fres').onclick=()=>save('Resolved');
+ $('#fdel').onclick=async()=>{if(!confirm(`Delete ${t.id} from ${t.name}? It's removed from the list and reports and can't be brought back. Use this only for spam or tests.`))return;
+  try{await api('/api/tickets','DELETE',{id:t.id});T=T.filter(x=>x.id!==t.id);counts();go({v:'list'})}catch(e){say($('#flog'),e.message,false)}}}
+
+// ---- New incident (phone, email, walk-in) ----
+function newForm(){
+ const f=(l,h,req)=>`<div class="fld"><label class="${req?'req':''}">${l}</label>${h}</div>`;
+ $('#work').innerHTML=`<div class="panel"><div class="phead"><button class="btn" id="nback" type="button">‹ Back</button><h1>Incident <span style="font-weight:400">New record</span></h1><span class="sp"></span><button class="btn pri" id="nsub" type="button">Submit</button></div>
+ <div class="fgrid"><div>${f('Caller','<input id="ln" maxlength="80">',1)}${f('Phone','<input id="lph" type="tel" maxlength="30">')}${f('Email','<input id="lem" type="email" maxlength="254" placeholder="Customer gets updates if given">')}${f('Device or platform','<input id="ldv" maxlength="120">')}</div>
+ <div>${f('Channel',`<select id="lso">${META.sources.map(s=>`<option>${esc(s)}</option>`).join('')}</select>`)}${f('Category',`<select id="lca">${META.categories.map(s=>`<option>${esc(s)}</option>`).join('')}</select>`)}${f('Priority','<select id="lpr"><option>Medium</option><option>High</option><option>Low</option></select>')}</div>
+ <div class="fld wide"><label>Description</label><textarea id="lno" maxlength="2000" rows="5"></textarea></div></div><p id="nlog" class="msg" role="status" style="margin:0 22px 14px"></p></div>`;
+ $('#nback').onclick=()=>go({v:'list'});
+ $('#nsub').onclick=async()=>{const L=$('#nlog');say(L,'Saving…');
+  try{const j=await api('/api/tickets','POST',{name:$('#ln').value,phone:$('#lph').value,email:$('#lem').value,device:$('#ldv').value,priority:$('#lpr').value,category:$('#lca').value,source:$('#lso').value,notes:$('#lno').value});
+   T.unshift(j.ticket);SEEN?.add(j.ticket.id);counts();go({v:'form',id:j.ticket.id})}catch(e){say(L,e.message,false)}}}
+
+// ---- Reports ----
+function bars(map){const e=Object.entries(map).sort((a,b)=>b[1]-a[1]),max=Math.max(1,...e.map(x=>x[1]));
+ return e.length?e.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${(v/max*100).toFixed(1)}%"></i><b>${v}</b></div>`).join(''):'<div class="empty">No incidents in this period.</div>'}
+let RANGE=90;
+function reports(){
+ const from=RANGE?Date.now()-RANGE*864e5:0,R=T.filter(t=>new Date(t.created)>=from);
+ const fr=R.filter(t=>t.firstResponse).map(t=>new Date(t.firstResponse)-new Date(t.created));
+ const ans=R.filter(t=>t.firstResponse||Date.now()-new Date(t.created)>864e5);
+ const rs=R.filter(t=>t.resolved).map(t=>new Date(t.resolved)-new Date(t.created));
+ const avg=a=>a.length?dur(a.reduce((x,y)=>x+y,0)/a.length):'—';
+ const count=f=>R.reduce((m,t)=>{const k=f(t)||'Not given';m[k]=(m[k]||0)+1;return m},{});
+ const mon=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+ const w0=mon(Date.now()),W=[];for(let i=11;i>=0;i--){const s=new Date(w0);s.setDate(s.getDate()-7*i);W.push({s,n:0})}
+ for(const t of T){const m=+mon(t.created),w=W.find(x=>+x.s===m);if(w)w.n++}const wm=Math.max(1,...W.map(w=>w.n));
+ $('#work').innerHTML=`<div class="panel"><div class="phead"><h1>Service Desk Overview</h1><span class="sp"></span><label class="chk" for="rr">Period</label><select class="sm" id="rr"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option><option value="0">All time</option></select></div>
+ <div class="kpis"><div class="kpi"><strong>${R.length}</strong><span>Incidents opened</span></div><div class="kpi"><strong>${T.filter(t=>!DONE.has(t.status)).length}</strong><span>Open right now</span></div><div class="kpi"><strong>${avg(fr)}</strong><span>Average first response</span></div><div class="kpi"><strong>${ans.length?Math.round(ans.filter(t=>t.firstResponse&&new Date(t.firstResponse)-new Date(t.created)<=864e5).length/ans.length*100)+'%':'—'}</strong><span>Answered within 24 hours</span></div><div class="kpi"><strong>${avg(rs)}</strong><span>Average time to resolve</span></div><div class="kpi"><strong>${R.length?Math.round(R.filter(t=>DONE.has(t.status)).length/R.length*100)+'%':'—'}</strong><span>Resolved or closed</span></div></div>
+ <div class="wgrid">
+ <div class="widget" style="grid-column:1/-1"><h3>Incidents opened per week (last 12 weeks)</h3><div class="week">${W.map(w=>`<div title="Week of ${w.s.toLocaleDateString('en-US',{month:'short',day:'numeric'})}: ${w.n}"><b>${w.n||''}</b><i style="height:${(w.n/wm*85).toFixed(1)}%"></i></div>`).join('')}</div><div class="wkl">${W.map(w=>`<span>${w.s.toLocaleDateString('en-US',{month:'numeric',day:'numeric'})}</span>`).join('')}</div></div>
+ <div class="widget"><h3>By state</h3><div class="bars">${bars(count(t=>t.status))}</div></div>
+ <div class="widget"><h3>By priority</h3><div class="bars">${bars(count(t=>t.priority))}</div></div>
+ <div class="widget"><h3>By category</h3><div class="bars">${bars(count(t=>t.category))}</div></div>
+ <div class="widget"><h3>By device or platform</h3><div class="bars">${bars(count(t=>t.device))}</div></div>
+ <div class="widget"><h3>By channel</h3><div class="bars">${bars(count(t=>t.source||'Website'))}</div></div>
+ </div><p class="msg" style="margin:0 12px 12px;font-weight:400;color:var(--mute)">First response is the first customer email or the first move out of New. Resolve time runs until the incident is marked Resolved or Closed.</p></div>`;
+ $('#rr').value=String(RANGE);$('#rr').onchange=e=>{RANGE=+e.target.value;reports()}}
+$('#csv').onclick=()=>{const cols=['id','created','name','email','phone','device','category','priority','status','source','firstResponse','resolved','updated','notes'];
+ const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const blob=new Blob([[cols.join(','),...T.map(t=>cols.map(c=>q(t[c])).join(','))].join('\n')],{type:'text/csv'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`incidents-${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+
+// ---- Live: refresh every 30 seconds, optional desktop alerts ----
+function alertsLabel(){$('#alerts').textContent='Alerts: '+(('Notification' in window)&&Notification.permission==='granted'&&LS?.getItem('hd-alerts')==='1'?'on':'off')}
+$('#alerts').onclick=async()=>{if(!('Notification' in window))return;
+ if(LS?.getItem('hd-alerts')==='1'&&Notification.permission==='granted')LS?.setItem('hd-alerts','0');else{const p=await Notification.requestPermission();if(p==='granted')LS?.setItem('hd-alerts','1')}alertsLabel()};
+alertsLabel();
+function notify(fresh){if(!('Notification' in window)||Notification.permission!=='granted'||LS?.getItem('hd-alerts')!=='1')return;
+ for(const t of fresh.slice(0,3)){try{const n=new Notification(`New incident ${t.id}${t.priority==='High'?' · High priority':''}`,{body:`${t.name}: ${short(t)}`,tag:t.id});n.onclick=()=>{window.focus();go({v:'form',id:t.id});n.close()}}catch(e){}}}
+setInterval(()=>{if(USER&&!document.hidden)load()},30000);
+document.addEventListener('visibilitychange',()=>{if(USER&&!document.hidden)load()});
+
+// Resume a session from this tab (shared with the IR admin portal).
+(async()=>{const t=SS?.getItem('irdm-admin-session');if(!t)return;TOKEN=t;
+ try{const j=await api('/api/admin?a=me');start(j.user)}catch(e){end()}})();
+})();
+</script>
+</body>
+</html>
