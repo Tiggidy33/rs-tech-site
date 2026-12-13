@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Service Desk · R &amp; S Technologies</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CvufsgShSd/dGlre2tQE7qoZJi42/Kj10dZDHA0DTQk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KjqKEFkmeVK1wJSNbgeIPgsZaLF3MtFalmn+VvKAwmk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <style>
@@ -58,6 +58,11 @@ table.list td{padding:7px 10px;border-bottom:1px solid var(--line2);vertical-ali
 table.list tbody tr:nth-child(even) td{background:#fafbfc}
 table.list tbody tr:hover td{background:#eaf3f1}
 table.list tr.unread td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+table.list th.ck,table.list td.ck{width:34px;padding-right:0;cursor:default}
+table.list .ck input{width:16px;height:16px;margin:0;cursor:pointer;accent-color:var(--link)}
+table.list tbody tr.sel td{background:#e3eefc}
+.bulk{display:flex;align-items:center;gap:8px;padding:8px 22px;background:#e3eefc;border-bottom:1px solid var(--line);font-size:13px}
+.bulk b{margin-right:6px}
 .num{color:var(--link);font-weight:600;cursor:pointer;border:0;background:none;padding:0;white-space:nowrap}
 .num:hover{text-decoration:underline}
 .pri{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.pri i{width:9px;height:9px;border-radius:50%}
@@ -166,7 +171,7 @@ const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SS=(()=>{try{return window.sessionStorage}catch(e){return null}})(),LS=(()=>{try{return window.localStorage}catch(e){return null}})();
 const API=/^localhost$|^127\.0\.0\.\d+$/.test(location.hostname)?(LS?.getItem('hd-api')||'http://localhost:9200'):'https://rs-tech-api.vercel.app';
-let TOKEN=null,USER=null,T=[],META={statuses:['New','In progress','Waiting on customer','Resolved','Closed'],priorities:['High','Medium','Low'],categories:[],sources:[]},SEEN=null,LIVEOK=true;
+let TOKEN=null,USER=null,T=[],META={statuses:['New','In progress','Waiting on customer','Resolved','Closed'],priorities:['High','Medium','Low'],categories:[],sources:[]},SEEN=null,LIVEOK=true,SEL=new Set();
 let VIEW={v:'list',f:'open',sort:'created',dir:1,q:''};
 const DONE=new Set(['Resolved','Closed']);
 const can=p=>!!USER?.perms?.includes(p);
@@ -187,7 +192,7 @@ function start(u){USER=u;
  $('#toir').hidden=!u.perms.some(p=>['requests.view','data.publish','users.manage'].includes(p));
  $$('.mod[data-v="new"]').forEach(b=>b.hidden=!can('tickets.update'));
  const h=location.hash.match(/^#(RST-\d+)$/);load(true).then(()=>{if(h)go({v:'form',id:h[1]});else go({v:'list',f:'open'})})}
-function end(msg){USER=null;TOKEN=null;T=[];SEEN=null;try{SS?.removeItem('irdm-admin-session')}catch(e){}
+function end(msg){USER=null;TOKEN=null;T=[];SEEN=null;SEL.clear();try{SS?.removeItem('irdm-admin-session')}catch(e){}
  $('#shell').hidden=true;$('#gate').hidden=false;['#gs','#alerts','#whoname','#av','#signout','#toir'].forEach(s=>$(s).hidden=true);$('#g1').hidden=false;$('#g2').hidden=true;say($('#glog'),msg||'',msg?false:null)}
 $('#signout').onclick=async()=>{try{await api('/api/admin?a=logout','POST')}catch(e){}end('Signed out.')};
 let EM='';
@@ -230,16 +235,29 @@ function list(){
  const rank={High:0,Medium:1,Low:2},key=VIEW.sort,dir=VIEW.dir;
  rows.sort((a,b)=>{let x=a[key],y=b[key];if(key==='priority'){x=rank[x];y=rank[y]}if(key==='short'){x=short(a);y=short(b)}return (x>y?1:x<y?-1:0)*dir});
  const cols=[['id','Number'],['created','Opened'],['short','Short description'],['name','Caller'],['priority','Priority'],['status','State'],['category','Category'],['updated','Updated']];
- const day=Date.now()-864e5;
+ const day=Date.now()-864e5,ed=can('tickets.update');
+ for(const id of [...SEL])if(!T.some(t=>t.id===id))SEL.delete(id);
+ const allOn=rows.length>0&&rows.every(t=>SEL.has(t.id));
  $('#work').innerHTML=`<div class="panel"><div class="phead"><h1>Incidents</h1><span class="sp"></span>${liveTag()}
  <input class="sm" id="lq" type="search" placeholder="Search" value="${esc(VIEW.q)}" aria-label="Search this list" style="width:200px">
  ${can('tickets.update')?'<button class="btn pri" id="lnew" type="button">New</button>':''}<button class="btn" id="lref" type="button">Refresh</button></div>
  <div class="crumb">All &gt; <b>${esc(crumb)}</b>${VIEW.q?` &gt; <b>Keywords = ${esc(VIEW.q)}</b>`:''}</div>
- <div class="lwrap"><table class="list"><thead><tr>${cols.map(([k,l])=>`<th data-k="${k}">${l}${VIEW.sort===k?`<span class="ar">${dir>0?'▲':'▼'}</span>`:''}</th>`).join('')}</tr></thead><tbody>
- ${rows.length?rows.map(t=>{const late=t.status==='New'&&new Date(t.created)<day;return `<tr class="${t.status==='New'?'unread':''}"><td><button class="num" data-id="${esc(t.id)}">${esc(t.id)}</button></td><td style="white-space:nowrap" class="${late?'late':''}" title="${late?'Over 24 hours with no reply':''}">${esc(when(t.created))}</td><td>${esc(short(t))}</td><td>${esc(t.name)}</td><td><span class="pri ${esc(t.priority)}"><i></i>${esc(t.priority)}</span></td><td><span class="state ${esc(t.status.replace(/\s/g,''))}">${esc(t.status)}</span></td><td>${esc(t.category)}</td><td style="white-space:nowrap">${esc(when(t.updated))}</td></tr>`}).join(''):`<tr><td colspan="8" class="empty">${T.length?'No records to display.':'No incidents yet. They appear here as soon as someone submits the form on your website.'}</td></tr>`}
- </tbody></table></div><div class="lfoot">${rows.length?`1 to ${rows.length} of ${rows.length}`:'0 records'}</div></div>`;
+ ${ed&&SEL.size?`<div class="bulk" role="region" aria-label="Selected incidents"><b>${SEL.size} selected</b><button class="btn red" id="bdel" type="button">Delete</button><button class="btn red" id="bspam" type="button" title="Delete, block these senders, and remove their other new tickets">Spam</button><button class="btn" id="bclr" type="button">Clear selection</button><span id="blog" class="msg" role="status"></span></div>`:''}
+ <div class="lwrap"><table class="list"><thead><tr>${ed?`<th class="ck"><input type="checkbox" id="ckall" aria-label="Select all ${rows.length} incidents in this list" ${allOn?'checked':''}></th>`:''}${cols.map(([k,l])=>`<th data-k="${k}">${l}${VIEW.sort===k?`<span class="ar">${dir>0?'▲':'▼'}</span>`:''}</th>`).join('')}</tr></thead><tbody>
+ ${rows.length?rows.map(t=>{const late=t.status==='New'&&new Date(t.created)<day;return `<tr class="${t.status==='New'?'unread':''}${SEL.has(t.id)?' sel':''}">${ed?`<td class="ck"><input type="checkbox" class="rck" data-id="${esc(t.id)}" aria-label="Select ${esc(t.id)}" ${SEL.has(t.id)?'checked':''}></td>`:''}<td><button class="num" data-id="${esc(t.id)}">${esc(t.id)}</button></td><td style="white-space:nowrap" class="${late?'late':''}" title="${late?'Over 24 hours with no reply':''}">${esc(when(t.created))}</td><td>${esc(short(t))}</td><td>${esc(t.name)}</td><td><span class="pri ${esc(t.priority)}"><i></i>${esc(t.priority)}</span></td><td><span class="state ${esc(t.status.replace(/\s/g,''))}">${esc(t.status)}</span></td><td>${esc(t.category)}</td><td style="white-space:nowrap">${esc(when(t.updated))}</td></tr>`}).join(''):`<tr><td colspan="${ed?9:8}" class="empty">${T.length?'No records to display.':'No incidents yet. They appear here as soon as someone submits the form on your website.'}</td></tr>`}
+ </tbody></table></div><div class="lfoot">${rows.length?`1 to ${rows.length} of ${rows.length}`:'0 records'} <span id="lfmsg" class="msg" role="status"></span></div></div>`;
  $('#work').querySelectorAll('th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;VIEW.dir=VIEW.sort===k?-VIEW.dir:(k==='created'||k==='updated'?-1:1);VIEW.sort=k;list()});
  $('#work').querySelectorAll('.num').forEach(b=>b.onclick=()=>go({v:'form',id:b.dataset.id}));
+ if(ed){const ca=$('#ckall');if(ca){ca.indeterminate=!allOn&&rows.some(t=>SEL.has(t.id));ca.onchange=()=>{rows.forEach(t=>ca.checked?SEL.add(t.id):SEL.delete(t.id));list()}}
+  $$('#work .rck').forEach(c=>c.onchange=()=>{c.checked?SEL.add(c.dataset.id):SEL.delete(c.dataset.id);list()});
+  if($('#bclr'))$('#bclr').onclick=()=>{SEL.clear();list()};
+  const bulk=async spam=>{const ids=[...SEL],n=ids.length;
+   if(!confirm(spam?`Mark ${n} incident${n>1?'s':''} as spam? ${n>1?'They are':'It is'} deleted now, the senders can't open tickets anymore, and their other new tickets are deleted too. This can't be undone.`:`Delete ${n} incident${n>1?'s':''}? ${n>1?'They are':'It is'} removed from the list and reports and can't be brought back.`))return;
+   $$('.bulk .btn').forEach(b=>b.disabled=true);say($('#blog'),'Deleting…');
+   try{const j=await api('/api/tickets','DELETE',{ids,spam});const gone=new Set(j.removed||ids);T=T.filter(x=>!gone.has(x.id));SEL.clear();counts();list();
+    say($('#lfmsg'),`Deleted ${gone.size} incident${gone.size>1?'s':''}${spam&&j.blocked?` and blocked ${j.blocked} sender${j.blocked>1?'s':''}`:''}.`,true)}
+   catch(e){say($('#blog'),e.message,false);$$('.bulk .btn').forEach(b=>b.disabled=false)}};
+  if($('#bdel'))$('#bdel').onclick=()=>bulk(false);if($('#bspam'))$('#bspam').onclick=()=>bulk(true)}
  const lq=$('#lq');lq.oninput=()=>{VIEW.q=lq.value;const pos=lq.selectionStart;list();const n=$('#lq');n.focus();n.setSelectionRange(pos,pos)};
  $('#lref').onclick=()=>load();if($('#lnew'))$('#lnew').onclick=()=>go({v:'new'})}
 
