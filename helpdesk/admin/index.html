@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Service Desk · R &amp; S Technologies</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DhKe3lorYWo5sWkwkFk4lsh30npaAbiGU1FqXZah3gI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CvufsgShSd/dGlre2tQE7qoZJi42/Kj10dZDHA0DTQk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://rs-tech-api.vercel.app; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <style>
@@ -253,7 +253,7 @@ function form(soft){
  const sel=(id,opts,cur)=>ed?`<select id="${id}">${opts.map(o=>`<option${o===cur?' selected':''}>${esc(o)}</option>`).join('')}</select>`:ro(cur);
  const hist=[...(t.history||[])].reverse();
  $('#work').innerHTML=`<div class="panel"><div class="phead"><button class="btn" id="fback" type="button" title="Back to list">‹ Back</button><h1>Incident <span style="font-weight:400">${esc(t.id)}</span></h1><span class="sp"></span>${liveTag()}
- ${ed?`<button class="btn pri" id="fupd" type="button">Update</button>${DONE.has(t.status)?'':'<button class="btn" id="fres" type="button">Resolve</button>'}<button class="btn red" id="fdel" type="button">Delete</button>`:''}</div>
+ ${ed?`<button class="btn pri" id="fupd" type="button">Update</button>${DONE.has(t.status)?'':'<button class="btn" id="fres" type="button">Resolve</button>'}<button class="btn red" id="fspam" type="button" title="Delete, block this sender, and remove their other new tickets">Spam</button><button class="btn red" id="fdel" type="button">Delete</button>`:''}</div>
  <div class="fgrid"><div>
  ${fld('Number',ro(t.id))}${fld('Caller',ro(t.name))}${fld('Email',t.email?`<div class="ro"><a href="mailto:${esc(t.email)}?subject=${encodeURIComponent('Your ticket '+t.id)}">${esc(t.email)}</a></div>`:ro('—'))}${fld('Phone',t.phone?`<div class="ro"><a href="tel:${esc(t.phone.replace(/[^\d+]/g,''))}">${esc(t.phone)}</a></div>`:ro('—'))}${fld('Category',ro(t.category))}${fld('Device or platform',ro(t.device||'—'))}${fld('Channel',ro(t.source||'Website'))}
  </div><div>
@@ -282,8 +282,10 @@ function form(soft){
    counts();form();say($('#flog'),err?`Saved, but the email didn't send (${err}). Contact ${t.email} directly.`:emailed?`Updated. ${t.name} has been emailed.`:'Updated.',!err)}
   catch(e){say(L,e.message,false);$$('.phead .btn').forEach(b=>b.disabled=false)}};
  $('#fupd').onclick=()=>save();if($('#fres'))$('#fres').onclick=()=>save('Resolved');
- $('#fdel').onclick=async()=>{if(!confirm(`Delete ${t.id} from ${t.name}? It's removed from the list and reports and can't be brought back. Use this only for spam or tests.`))return;
-  try{await api('/api/tickets','DELETE',{id:t.id});T=T.filter(x=>x.id!==t.id);counts();go({v:'list'})}catch(e){say($('#flog'),e.message,false)}}}
+ $('#fdel').onclick=async()=>{if(!confirm(`Delete ${t.id} from ${t.name}? It's removed from the list and reports and can't be brought back. Use Spam instead if it's junk, so the sender is blocked.`))return;
+  try{await api('/api/tickets','DELETE',{id:t.id});T=T.filter(x=>x.id!==t.id);counts();go({v:'list'})}catch(e){say($('#flog'),e.message,false)}};
+ $('#fspam').onclick=async()=>{if(!confirm(`Mark ${t.id} as spam? It's deleted now, ${t.email||'this sender'} can't open tickets anymore, and their other new tickets are deleted too. This can't be undone.`))return;
+  try{const j=await api('/api/tickets','DELETE',{id:t.id,spam:true});const gone=new Set(j.removed||[t.id]);T=T.filter(x=>!gone.has(x.id));counts();go({v:'list'})}catch(e){say($('#flog'),e.message,false)}}}
 
 // ---- New incident (phone, email, walk-in) ----
 function newForm(){
