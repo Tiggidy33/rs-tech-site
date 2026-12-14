@@ -1432,3 +1432,89 @@ label.choice input {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* Selected work cards on the Data Readiness Review page (added Dec 2026) */
+.work-intro {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+}
+
+.work-grid {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.work-card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.25rem;
+}
+
+.work-card > p {
+  margin: 0 0 1rem;
+}
+
+.work-type {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin: 0 0 0.5rem !important;
+}
+
+.work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.work-tags li {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.work-link {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background var(--transition);
+}
+
+.work-link:hover,
+.work-link:focus-visible {
+  background: var(--brand-strong);
+  color: #fff;
+}
+
+.work-private {
+  margin: auto 0 0 !important;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+#work {
+  scroll-margin-top: 7rem;
+}
