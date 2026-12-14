@@ -7,6 +7,7 @@
 - [FAQ](faq.html) - Frequently asked questions about support hours, remote/on-site help, platforms.
 - [Contact](contact.html) - Contact information, form, service area, response time.
 - [Ticket Desk](helpdesk.html) - Interactive front-end mockup of a helpdesk ticketing workflow.
+- [Data Readiness Review](assessment.html) - Read-only data readiness review for college IR, admissions and enrollment offices, with the 5-minute readiness check form.
 
 ## Additional Pages (if needed)
 - Privacy Policy (future)

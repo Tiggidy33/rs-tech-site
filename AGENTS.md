@@ -13,6 +13,7 @@ You are helping build a website for R & S Technologies.
 - User training
 - Microsoft 365 and Google Workspace help
 - Data portals and dashboards (added December 2026 at the owner's request: private sign-in dashboards, request tracking with email updates, user privileges). No prices.
+- Data Readiness Review (added December 2026 at the owner's request): a read-only review of how a college's data moves from source systems into reports, with an 8-question readiness check form on assessment.html (API: api/assessment.js). No prices.
 
 ## Rules
 - Use the PRD document as the source of truth.
