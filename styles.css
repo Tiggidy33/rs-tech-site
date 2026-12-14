@@ -1396,3 +1396,39 @@ label.choice input {
     transition: none;
   }
 }
+
+/* Services page on phones: Data Portals and Dashboards comes first, right under the menu */
+@media (max-width: 760px) {
+  .services-main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .services-main > .service-list {
+    display: contents;
+  }
+
+  .services-main #data-portals {
+    order: -1;
+    margin-bottom: 2rem;
+  }
+
+  .services-main .service-list-note {
+    margin: 0 0 0.75rem;
+  }
+
+  .services-main .service-drops {
+    margin-bottom: 2rem;
+  }
+}
+
+/* Long service names wrap instead of running off the card */
+.service-toggle {
+  white-space: normal;
+  height: auto;
+}
+
+.service-toggle > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
