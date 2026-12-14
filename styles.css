@@ -1518,3 +1518,37 @@ label.choice input {
 #work {
   scroll-margin-top: 7rem;
 }
+
+/* View-only protections for public pages (paired with site-protect.js) */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+@media print {
+  body > * {
+    display: none !important;
+  }
+
+  body::after {
+    content: "This page can't be printed. Visit randstechnology.tech to view it.";
+    display: block;
+    padding: 48px;
+    font: 16px/1.5 sans-serif;
+    color: #000;
+  }
+}
