@@ -40,7 +40,7 @@
         'expired-callback': function () { token = ''; submitButton.disabled = true; },
         'error-callback': function () {
           token = ''; submitButton.disabled = true;
-          status.textContent = 'The security check could not load. Refresh the page, or email tysondjoseph@gmail.com.';
+          status.textContent = 'The security check could not load. Refresh the page, or email contact@randstechnology.tech.';
         }
       });
     };
@@ -149,11 +149,11 @@
         resetCheck();
         return;
       }
-      status.textContent = result.message || 'We could not send your answers right now. Please email tysondjoseph@gmail.com.';
+      status.textContent = result.message || 'We could not send your answers right now. Please email contact@randstechnology.tech.';
       resetCheck();
     } catch (error) {
       console.error(error);
-      status.textContent = 'We could not send your answers right now. Please email tysondjoseph@gmail.com.';
+      status.textContent = 'We could not send your answers right now. Please email contact@randstechnology.tech.';
       resetCheck();
     }
   });
